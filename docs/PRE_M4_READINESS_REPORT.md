@@ -36,7 +36,9 @@ Recommended next step, requiring explicit approval:
 
 ## 5. Git baseline commit hash
 
-Recorded after the baseline commit is created. See the final preparation response for the hash if the commit succeeds.
+`03b314ef29e88be8d19c1fd99f0f497c58114da1`
+
+Message: `chore: establish verified M0-M3 baseline before M4`
 
 ## 6. Files staged and committed
 
@@ -136,7 +138,7 @@ Tests not executable due to missing infrastructure: none; Compose Postgres, Redi
 - IDEM-01 retention remains provisional.
 - Live flags remain false.
 - Production readiness and live launch gates remain incomplete.
-- Git commit identity may be unset on this machine; if the baseline commit cannot be created, the owner must configure Git identity locally. This task did not change Git config.
+- No Git remote is configured, so remote CI cannot run yet.
 
 ## 14. Remaining manual steps before M4
 
