@@ -1,16 +1,25 @@
 import type { DataSourceOptions } from 'typeorm';
 
 import {
+  AdminIdentityEntity,
   AuditEventEntity,
   ConsumerInboxEntity,
   FeatureFlagEntity,
   IdempotencyRecordEntity,
   OperationJobEntity,
   OutboxEventEntity,
+  PermissionEntity,
+  RoleEntity,
+  RoleGrantEntity,
+  RolePermissionEntity,
+  SessionAuditEntity,
+  SessionEntity,
+  UserProfileEntity,
 } from './entities';
 import { BootstrapPlatform1730000000001 } from './migrations/1730000000001-BootstrapPlatform';
 import { PlatformFoundation1730000000002 } from './migrations/1730000000002-PlatformFoundation';
 import { ApiFoundation1730000000003 } from './migrations/1730000000003-ApiFoundation';
+import { IdentityFoundation1730000000004 } from './migrations/1730000000004-IdentityFoundation';
 
 export interface TypeOrmConnectionConfig {
   databaseUrl: string;
@@ -48,11 +57,20 @@ export function createTypeOrmOptions(
       OperationJobEntity,
       AuditEventEntity,
       ConsumerInboxEntity,
+      UserProfileEntity,
+      RoleEntity,
+      PermissionEntity,
+      RolePermissionEntity,
+      RoleGrantEntity,
+      AdminIdentityEntity,
+      SessionEntity,
+      SessionAuditEntity,
     ],
     migrations: [
       BootstrapPlatform1730000000001,
       PlatformFoundation1730000000002,
       ApiFoundation1730000000003,
+      IdentityFoundation1730000000004,
     ],
     migrationsTableName: 'typeorm_migrations',
     extra: {

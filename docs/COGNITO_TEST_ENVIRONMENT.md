@@ -1,24 +1,26 @@
 # Cognito test environment preparation
 
-**Status:** Preparation only. M4 identity implementation has not started.  
-**Scope:** Dedicated non-production Cognito configuration for later M4 work.  
+**Status:** M4 backend JWT verification is implemented. Live Cognito integration is still unverified because no dedicated test User Pool is configured.  
+**Scope:** Dedicated non-production Cognito configuration for M4 and later identity work.  
 **Out of scope:** Production User Pools, real customer identities, AWS resource creation, and storing tokens in Git.
 
 ## Required application configuration
 
-M4 will need these values from a dedicated development/test User Pool. They are placeholders in `.env.example` and are not yet validated by the runtime schema:
+M4 needs these values from a dedicated development/test User Pool when `AUTH_MODE=cognito`. They remain placeholders in `.env.example` and are rejected in staging/production:
 
 | Variable | Purpose |
 |---|---|
 | `AWS_REGION` | Cognito region; current local default is `ap-south-1` |
 | `COGNITO_USER_POOL_ID` | Test User Pool identifier |
 | `COGNITO_ISSUER` | Expected JWT issuer, typically `https://cognito-idp.<region>.amazonaws.com/<pool-id>` |
-| `COGNITO_CLIENT_ID` | Test app client ID used as audience |
+| `COGNITO_CLIENT_ID` | Buyer/Seller app client ID; access tokens use `client_id` |
+| `COGNITO_ADMIN_CLIENT_ID` | Separate Admin app client ID |
 | `COGNITO_JWKS_URI` | JWKS URL used to validate token signatures |
+| `AUTH_MODE` | `local` for signed test tokens; `cognito` for a real test pool |
 
 Do not put access tokens, refresh tokens, client secrets, or production pool IDs in Git.
 
-Admin authentication remains a separate pool/client from Buyer/Seller mobile identity, per LLD §3.8. That split is an M4 implementation concern.
+Admin authentication remains a separate pool/client from Buyer/Seller mobile identity, per LLD §3.8. M4 enforces separate mobile and Admin client IDs.
 
 ## Local mocked tests versus real Cognito integration tests
 
@@ -45,5 +47,6 @@ These are manual AWS console/CLI steps for an authorized operator. This reposito
 
 - Dedicated test User Pool and app client do not exist in this repository.
 - No AWS credentials for Cognito administration are stored here.
-- Runtime env validation does not yet require Cognito variables; that belongs to M4.
+- Runtime env validation requires Cognito variables in staging/production and when `AUTH_MODE=cognito`.
 - P-16 Cognito/phone-recovery evidence remains pending.
+- Local M4 tests used mocked JWKS and signed test tokens.

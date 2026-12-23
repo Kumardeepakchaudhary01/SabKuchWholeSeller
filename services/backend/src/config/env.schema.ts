@@ -24,6 +24,20 @@ export const envSchema = z
     MEILISEARCH_URL: z.string().url().optional(),
     MEILISEARCH_API_KEY: z.string().optional(),
     AWS_REGION: z.string().min(1).default('ap-south-1'),
+    AUTH_MODE: z.enum(['local', 'cognito']).default('local'),
+    AUTH_LOCAL_ISSUER: z.string().min(1).default('https://auth.local.sabkuch.invalid'),
+    AUTH_LOCAL_MOBILE_CLIENT_ID: z.string().min(1).default('sabkuch-local-mobile'),
+    AUTH_LOCAL_ADMIN_CLIENT_ID: z.string().min(1).default('sabkuch-local-admin'),
+    AUTH_LOCAL_JWKS_URI: z.string().min(1).optional(),
+    COGNITO_USER_POOL_ID: z.string().min(1).optional(),
+    COGNITO_ISSUER: z.string().min(1).optional(),
+    COGNITO_CLIENT_ID: z.string().min(1).optional(),
+    COGNITO_ADMIN_CLIENT_ID: z.string().min(1).optional(),
+    COGNITO_JWKS_URI: z.string().min(1).optional(),
+    AUTH_JWKS_CACHE_TTL_MS: z.coerce.number().int().positive().max(3_600_000).default(600_000),
+    AUTH_JWKS_COOLDOWN_MS: z.coerce.number().int().positive().max(300_000).default(30_000),
+    AUTH_JWKS_FETCH_TIMEOUT_MS: z.coerce.number().int().positive().max(15_000).default(3_000),
+    AUTH_CLOCK_TOLERANCE_SEC: z.coerce.number().int().min(0).max(30).default(5),
     S3_ENDPOINT: z.string().url().optional(),
     SQS_ENDPOINT: z.string().url().optional(),
     IDEMPOTENCY_RETENTION_DAYS: z.coerce.number().int().positive().max(30).default(7),
@@ -58,6 +72,65 @@ export const envSchema = z
         message:
           'Live commerce/provider flags cannot be enabled until LLD decision and provider gates are evidenced.',
       });
+    }
+
+    const placeholder = (candidate: string | undefined): boolean =>
+      !candidate || candidate.startsWith('your-test-');
+
+    if (value.APP_ENV === 'staging' || value.APP_ENV === 'production') {
+      if (value.AUTH_MODE !== 'cognito') {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['AUTH_MODE'],
+          message: 'AUTH_MODE must be cognito outside local/development.',
+        });
+      }
+      if (
+        placeholder(value.COGNITO_USER_POOL_ID) ||
+        placeholder(value.COGNITO_ISSUER) ||
+        placeholder(value.COGNITO_CLIENT_ID) ||
+        placeholder(value.COGNITO_ADMIN_CLIENT_ID) ||
+        placeholder(value.COGNITO_JWKS_URI)
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['COGNITO_USER_POOL_ID'],
+          message: 'Cognito configuration is required and must not use placeholder values.',
+        });
+      }
+      const expectedIssuer = `https://cognito-idp.${value.AWS_REGION}.amazonaws.com/${value.COGNITO_USER_POOL_ID ?? ''}`;
+      if (value.COGNITO_ISSUER && value.COGNITO_ISSUER !== expectedIssuer) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['COGNITO_ISSUER'],
+          message: 'COGNITO_ISSUER must match the configured region and user pool.',
+        });
+      }
+      if (value.COGNITO_JWKS_URI && !value.COGNITO_JWKS_URI.startsWith('https://')) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['COGNITO_JWKS_URI'],
+          message: 'COGNITO_JWKS_URI must use HTTPS.',
+        });
+      }
+    }
+
+    if (
+      value.AUTH_MODE === 'cognito' &&
+      (value.APP_ENV === 'local' || value.APP_ENV === 'development')
+    ) {
+      if (
+        placeholder(value.COGNITO_USER_POOL_ID) ||
+        placeholder(value.COGNITO_CLIENT_ID) ||
+        placeholder(value.COGNITO_ADMIN_CLIENT_ID) ||
+        placeholder(value.COGNITO_JWKS_URI)
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['AUTH_MODE'],
+          message: 'AUTH_MODE=cognito requires real non-placeholder Cognito configuration.',
+        });
+      }
     }
 
     if (value.APP_ENV !== 'local' && value.APP_ENV !== 'development') {

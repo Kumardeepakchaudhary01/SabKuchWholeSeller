@@ -3,3 +3,7 @@ export { bootstrapApi } from './bootstrap-api';
 export { configureHttpApp } from './common/http/configure-http-app';
 export { AppConfigService } from './config/app-config.service';
 export { loadEnv } from './config/env.schema';
+export { Public } from './modules/identity/presentation/auth.decorators';
+export { IdentityAdminService } from './modules/identity/application/identity-admin.service';
+export { JWKS_PROVIDER } from './modules/identity/domain/identity.ports';
+export { StaticJwksProvider } from './modules/identity/infrastructure/jwks.providers';

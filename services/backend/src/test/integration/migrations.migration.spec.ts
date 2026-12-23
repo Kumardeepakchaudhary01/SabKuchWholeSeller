@@ -9,6 +9,14 @@ async function resetDatabase(migrationUrl: string): Promise<void> {
   await client.connect();
   try {
     await client.query(`
+      DROP TABLE IF EXISTS identity.session_audit CASCADE;
+      DROP TABLE IF EXISTS identity.session CASCADE;
+      DROP TABLE IF EXISTS identity.admin_identity CASCADE;
+      DROP TABLE IF EXISTS identity.role_grant CASCADE;
+      DROP TABLE IF EXISTS identity.role_permission CASCADE;
+      DROP TABLE IF EXISTS identity.permission CASCADE;
+      DROP TABLE IF EXISTS identity.role CASCADE;
+      DROP TABLE IF EXISTS identity.user_profile CASCADE;
       DROP TABLE IF EXISTS audit.audit_event CASCADE;
       DROP TABLE IF EXISTS platform.consumer_inbox CASCADE;
       DROP TABLE IF EXISTS platform.operation_job CASCADE;
@@ -45,6 +53,7 @@ describe('TypeORM migrations', () => {
         'BootstrapPlatform1730000000001',
         'PlatformFoundation1730000000002',
         'ApiFoundation1730000000003',
+        'IdentityFoundation1730000000004',
       ]);
       expect(await dataSource.showMigrations()).toBe(false);
 
@@ -55,9 +64,10 @@ describe('TypeORM migrations', () => {
       await afterRollback.connect();
       try {
         const missing = await afterRollback.query(
-          `SELECT to_regclass('platform.consumer_inbox') AS inbox, to_regclass('platform.outbox_event') AS outbox, to_regclass('platform.schema_bootstrap') AS bootstrap`,
+          `SELECT to_regclass('identity.user_profile') AS identity, to_regclass('platform.consumer_inbox') AS inbox, to_regclass('platform.outbox_event') AS outbox, to_regclass('platform.schema_bootstrap') AS bootstrap`,
         );
-        expect(missing.rows[0]?.inbox).toBeNull();
+        expect(missing.rows[0]?.identity).toBeNull();
+        expect(missing.rows[0]?.inbox).toMatch(/consumer_inbox$/);
         expect(missing.rows[0]?.outbox).toMatch(/outbox_event$/);
         expect(missing.rows[0]?.bootstrap).toMatch(/schema_bootstrap$/);
       } finally {
@@ -79,7 +89,7 @@ describe('TypeORM migrations', () => {
       const tables = await client.query<{ table_name: string }>(
         `SELECT table_schema || '.' || table_name AS table_name
          FROM information_schema.tables
-         WHERE table_schema IN ('platform', 'audit')
+         WHERE table_schema IN ('platform', 'audit', 'identity')
          ORDER BY 1`,
       );
       expect(tables.rows.map((row) => row.table_name)).toEqual(
@@ -91,6 +101,10 @@ describe('TypeORM migrations', () => {
           'platform.consumer_inbox',
           'platform.outbox_event',
           'platform.schema_bootstrap',
+          'identity.user_profile',
+          'identity.role_grant',
+          'identity.session',
+          'identity.admin_identity',
         ]),
       );
 

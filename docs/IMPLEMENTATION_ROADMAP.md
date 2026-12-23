@@ -41,6 +41,8 @@ Do not start with payment complexity. First establish secure identity, tenancy, 
 
 **Exit criteria**: unauthorized object tests fail closed; Seller A cannot read Seller B; Buyer A cannot read Buyer B; direct browser calls to private Admin backend routes fail; refresh replay revokes the relevant session family.
 
+M4 delivered the backend JWT, principal, RBAC, session and audit foundation. M5 delivered the private NestJS Admin API boundary, Admin identity guard and permission-aware navigation. OTP/refresh reuse, Next.js cookie BFF/CSRF, attestation and RLS remain later Phase 2 work.
+
 ## Phase 3 — API contracts, database physical design and event foundation
 
 1. Generate and commit OpenAPI 3.x for implemented route groups.

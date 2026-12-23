@@ -59,6 +59,20 @@ Use one path per operation. Canonical names:
 
 Do not publish aliases such as `/payment-attempts`, `/seller/pos`, `/seller/purchase-orders`, bare `/webhooks/razorpay`, bare `/webhooks/razorpayx`, `/webhooks/delivery/{provider}` or `/webhooks/av/{provider}`. Seller PO lists return only `SENT_TO_SELLER` or later. Payment attempts remain internal child records. The starter OpenAPI file remains partial; full route coverage is P-18. See `docs/DECISION_LOG.md` CONF-04.
 
+## Admin API boundary
+
+Private Admin routes implemented in M5:
+
+- `GET /api/v1/admin/me`
+- `GET /api/v1/admin/navigation`
+- `GET /api/v1/admin/overview`
+
+These routes require a valid Admin access token, an active Admin session, `identity_kind=ADMIN` and an `ADMIN` grant. `GET /api/v1/admin/overview` also requires `admin.dashboard.read`. Buyer and Seller tokens are rejected.
+
+The canonical browser path remains Admin browser → Next.js BFF → private NestJS Admin APIs. The Next.js cookie session, CSRF and private workload authentication are not implemented in M5. Admin clients must send `Authorization: Bearer`, `X-Request-Id` and `X-Correlation-Id`. Success responses use `{ data, meta.requestId, meta.serverTime }`. Errors use RFC 7807 problem+json.
+
+Admin list queries, when later list endpoints exist, use cursor pagination with default page size 50 and maximum 200. Sort fields must be allow-listed.
+
 ## Webhooks
 
 - Preserve raw bytes before parsing.

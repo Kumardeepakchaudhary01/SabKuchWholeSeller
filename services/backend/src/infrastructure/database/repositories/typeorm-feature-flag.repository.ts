@@ -32,4 +32,19 @@ export class TypeOrmFeatureFlagRepository implements FeatureFlagRepository {
       effectiveAt: row.effectiveAt,
     };
   }
+
+  async listAll(): Promise<FeatureFlagRecord[]> {
+    const manager = this.unitOfWork.getQueryRunner()?.manager ?? this.dataSource.manager;
+    const rows = await manager.find(FeatureFlagEntity, { order: { flagKey: 'ASC' } });
+    return rows.map((row) => ({
+      flagId: row.flagId,
+      flagKey: row.flagKey,
+      enabled: row.enabled,
+      version: row.version,
+      owner: row.owner,
+      reason: row.reason,
+      approvalEvidenceRef: row.approvalEvidenceRef,
+      effectiveAt: row.effectiveAt,
+    }));
+  }
 }

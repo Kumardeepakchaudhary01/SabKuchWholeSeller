@@ -59,6 +59,10 @@ jobs:
       OBD_LIVE_ENABLED: false
       AGORA_LIVE_ENABLED: false
       DOCUMENT_REVIEW_ENABLED: false
+      AUTH_MODE: local
+      AUTH_LOCAL_ISSUER: https://auth.local.sabkuch.invalid
+      AUTH_LOCAL_MOBILE_CLIENT_ID: sabkuch-local-mobile
+      AUTH_LOCAL_ADMIN_CLIENT_ID: sabkuch-local-admin
 
     steps:
       - uses: actions/checkout@v4

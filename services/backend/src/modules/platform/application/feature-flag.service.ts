@@ -10,4 +10,9 @@ export class FeatureFlagService {
     const flag = await this.flags.findByKey(flagKey);
     return flag?.enabled === true;
   }
+
+  async listFlags(): Promise<Array<{ flagKey: string; enabled: boolean }>> {
+    const flags = await this.flags.listAll();
+    return flags.map((flag) => ({ flagKey: flag.flagKey, enabled: flag.enabled }));
+  }
 }

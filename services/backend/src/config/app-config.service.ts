@@ -86,6 +86,53 @@ export class AppConfigService {
     return this.env.APP_UPGRADE_MODE;
   }
 
+  get authMode(): AppEnv['AUTH_MODE'] {
+    return this.env.AUTH_MODE;
+  }
+
+  get jwksUri(): string | undefined {
+    return this.env.AUTH_MODE === 'cognito'
+      ? this.env.COGNITO_JWKS_URI
+      : this.env.AUTH_LOCAL_JWKS_URI;
+  }
+
+  get jwksCacheTtlMs(): number {
+    return this.env.AUTH_JWKS_CACHE_TTL_MS;
+  }
+
+  get jwksCooldownMs(): number {
+    return this.env.AUTH_JWKS_COOLDOWN_MS;
+  }
+
+  get jwksFetchTimeoutMs(): number {
+    return this.env.AUTH_JWKS_FETCH_TIMEOUT_MS;
+  }
+
+  get jwtVerification(): {
+    issuer: string;
+    mobileClientId: string;
+    adminClientId: string;
+    clockToleranceSec: number;
+  } {
+    if (this.env.AUTH_MODE === 'cognito') {
+      const poolId = this.env.COGNITO_USER_POOL_ID ?? '';
+      return {
+        issuer:
+          this.env.COGNITO_ISSUER ??
+          `https://cognito-idp.${this.env.AWS_REGION}.amazonaws.com/${poolId}`,
+        mobileClientId: this.env.COGNITO_CLIENT_ID ?? '',
+        adminClientId: this.env.COGNITO_ADMIN_CLIENT_ID ?? '',
+        clockToleranceSec: this.env.AUTH_CLOCK_TOLERANCE_SEC,
+      };
+    }
+    return {
+      issuer: this.env.AUTH_LOCAL_ISSUER,
+      mobileClientId: this.env.AUTH_LOCAL_MOBILE_CLIENT_ID,
+      adminClientId: this.env.AUTH_LOCAL_ADMIN_CLIENT_ID,
+      clockToleranceSec: this.env.AUTH_CLOCK_TOLERANCE_SEC,
+    };
+  }
+
   get liveFlags(): Record<string, boolean> {
     return {
       commerce: this.env.COMMERCE_LIVE_ENABLED,

@@ -9,8 +9,10 @@ import { ConfigModule } from './config/config.module';
 import { DatabaseModule } from './infrastructure/database/database.module';
 import { LoggerModule } from './infrastructure/observability/logger.module';
 import { RedisModule } from './infrastructure/redis/redis.module';
+import { AdminBffModule } from './modules/admin-bff/admin-bff.module';
 import { AppConfigModule } from './modules/app-config/app-config.module';
 import { HealthModule } from './modules/health/health.module';
+import { IdentityModule } from './modules/identity/identity.module';
 import { PlatformModule } from './modules/platform/platform.module';
 
 @Module({
@@ -22,6 +24,8 @@ import { PlatformModule } from './modules/platform/platform.module';
     HealthModule,
     PlatformModule,
     AppConfigModule,
+    IdentityModule,
+    AdminBffModule,
   ],
   providers: [
     {

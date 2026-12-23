@@ -6,6 +6,7 @@ import request from 'supertest';
 
 import { AppModule } from '../../app.module';
 import { configureHttpApp } from '../../common/http/configure-http-app';
+import { Public } from '../../modules/identity/presentation/auth.decorators';
 import { loadLocalEnv } from '../load-local-env';
 
 class FoundationCommandDto {
@@ -14,6 +15,7 @@ class FoundationCommandDto {
   quantity!: number;
 }
 
+@Public()
 @Controller('foundation-test')
 class FoundationTestController {
   @Post()

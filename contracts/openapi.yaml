@@ -18,6 +18,7 @@ tags:
   - name: Health
   - name: AppConfig
   - name: Identity
+  - name: Admin
   - name: Buyer
   - name: Seller
 paths:
@@ -116,6 +117,20 @@ paths:
           description: Current user metadata
         '401':
           $ref: '#/components/responses/Unauthorized'
+  /auth/logout:
+    post:
+      tags: [Identity]
+      operationId: logoutCurrentSession
+      summary: Revoke the current application session
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: Current session revoked; the already-issued JWT remains independently verifiable until expiry
+        '401':
+          $ref: '#/components/responses/Unauthorized'
   /session/active-role:
     post:
       tags: [Identity]
@@ -140,6 +155,82 @@ paths:
       responses:
         '200':
           description: Role context selected after server-side grant validation
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/me:
+    get:
+      tags: [Admin]
+      operationId: getAdminMe
+      summary: Get the authenticated Admin identity summary
+      security:
+        - CognitoBearer: []
+      responses:
+        '200':
+          description: Safe Admin identity and permission summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminMeSuccess'
+        '400':
+          description: Unexpected query parameters
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/navigation:
+    get:
+      tags: [Admin]
+      operationId: getAdminNavigation
+      summary: Get permission-filtered canonical Admin navigation
+      security:
+        - CognitoBearer: []
+      responses:
+        '200':
+          description: Navigation items permitted by current Admin grants
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminNavigationSuccess'
+        '400':
+          description: Unexpected query parameters
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/overview:
+    get:
+      tags: [Admin]
+      operationId: getAdminOverview
+      summary: Get supported Admin overview read model without fabricated commerce metrics
+      security:
+        - CognitoBearer: []
+      parameters:
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: sort
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Identity and feature-flag facts plus explicitly deferred metrics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminOverviewSuccess'
+        '400':
+          description: Invalid query parameters
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
 components:
@@ -277,6 +368,88 @@ components:
         serverTime:
           type: string
           format: date-time
+    AdminMeSuccess:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: [userId, identityKind, status, permissions, roleVersion]
+          properties:
+            userId: { type: string, format: uuid }
+            identityKind: { type: string, enum: [ADMIN] }
+            status: { type: string }
+            permissions:
+              type: array
+              items: { type: string }
+            roleVersion: { type: integer }
+        meta:
+          $ref: '#/components/schemas/SuccessMeta'
+    AdminNavigationSuccess:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: [items]
+          properties:
+            items:
+              type: array
+              items:
+                type: object
+                additionalProperties: false
+                required: [id, label]
+                properties:
+                  id: { type: string }
+                  label: { type: string }
+        meta:
+          $ref: '#/components/schemas/SuccessMeta'
+    AdminOverviewSuccess:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: [generatedAt, identity, featureFlags, deferredMetrics]
+          properties:
+            generatedAt: { type: string, format: date-time }
+            identity:
+              type: object
+              required: [available, adminPrincipalCount, activeAdminPrincipalCount, mobilePrincipalCount]
+              properties:
+                available: { type: boolean }
+                adminPrincipalCount: { type: integer }
+                activeAdminPrincipalCount: { type: integer }
+                mobilePrincipalCount: { type: integer }
+            featureFlags:
+              type: object
+              required: [available, flags]
+              properties:
+                available: { type: boolean }
+                flags:
+                  type: array
+                  items:
+                    type: object
+                    required: [flagKey, enabled]
+                    properties:
+                      flagKey: { type: string }
+                      enabled: { type: boolean }
+            deferredMetrics:
+              type: array
+              items:
+                type: object
+                required: [metric, reason]
+                properties:
+                  metric: { type: string }
+                  reason: { type: string }
+        meta:
+          $ref: '#/components/schemas/SuccessMeta'
     OtpRequest:
       type: object
       additionalProperties: false

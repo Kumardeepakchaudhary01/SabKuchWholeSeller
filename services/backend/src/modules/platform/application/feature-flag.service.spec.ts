@@ -4,6 +4,7 @@ import type { FeatureFlagRepository } from '../domain/platform.ports';
 describe('FeatureFlagService', () => {
   it('fails closed when a flag is missing or disabled', async () => {
     const repository: FeatureFlagRepository = {
+      listAll: async () => [],
       findByKey: async (flagKey) =>
         flagKey === 'PAYMENTS_LIVE_ENABLED'
           ? {

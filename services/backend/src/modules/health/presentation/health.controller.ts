@@ -1,9 +1,11 @@
 import { Controller, Get, ServiceUnavailableException } from '@nestjs/common';
 
+import { Public } from '../../identity/presentation/auth.decorators';
 import { GetDependenciesUseCase } from '../application/get-dependencies.use-case';
 import { GetLivenessUseCase } from '../application/get-liveness.use-case';
 import { GetReadinessUseCase } from '../application/get-readiness.use-case';
 
+@Public()
 @Controller('health')
 export class HealthController {
   constructor(

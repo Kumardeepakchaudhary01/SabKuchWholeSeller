@@ -10,6 +10,7 @@ import { catchError, from, mergeMap, of, throwError, type Observable } from 'rxj
 
 import { ApiException } from '../http/api-exception';
 import { REQUEST_CONTEXT_KEY, type RequestContext } from '../request-context/request-context';
+import { PRINCIPAL_KEY, type RequestPrincipal } from '../../modules/identity/domain/identity.types';
 import { IdempotencyService } from '../../modules/platform/application/idempotency.service';
 import { fingerprintRequest } from '../../modules/platform/application/request-fingerprint';
 
@@ -21,7 +22,9 @@ export class IdempotencyInterceptor implements NestInterceptor {
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
     const http = context.switchToHttp();
-    const request = http.getRequest<Request & { [REQUEST_CONTEXT_KEY]?: RequestContext }>();
+    const request = http.getRequest<
+      Request & { [REQUEST_CONTEXT_KEY]?: RequestContext; [PRINCIPAL_KEY]?: RequestPrincipal }
+    >();
     const response = http.getResponse<Response>();
 
     if (!MUTATING_METHODS.has(request.method.toUpperCase()) || isExempt(request.path)) {
@@ -56,7 +59,12 @@ export class IdempotencyInterceptor implements NestInterceptor {
     );
   }
 
-  private async begin(request: Request & { [REQUEST_CONTEXT_KEY]?: RequestContext }): Promise<{
+  private async begin(
+    request: Request & {
+      [REQUEST_CONTEXT_KEY]?: RequestContext;
+      [PRINCIPAL_KEY]?: RequestPrincipal;
+    },
+  ): Promise<{
     kind: 'acquired' | 'replay';
     principal: string;
     operation: string;
@@ -65,7 +73,7 @@ export class IdempotencyInterceptor implements NestInterceptor {
     record: Awaited<ReturnType<IdempotencyService['begin']>>['record'];
   }> {
     const key = this.idempotency.parseKey(headerAsString(request.headers['idempotency-key']));
-    const principal = 'unauthenticated';
+    const principal = request[PRINCIPAL_KEY]?.userId ?? 'unauthenticated';
     const operation = `${request.method.toUpperCase()} ${request.route?.path ?? request.path}`;
     const scope = request.path;
     const requestHash = fingerprintRequest({

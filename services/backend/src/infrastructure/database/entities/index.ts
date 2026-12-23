@@ -1,6 +1,14 @@
+export { AdminIdentityEntity } from './admin-identity.entity';
 export { AuditEventEntity } from './audit-event.entity';
 export { ConsumerInboxEntity } from './consumer-inbox.entity';
 export { FeatureFlagEntity } from './feature-flag.entity';
 export { IdempotencyRecordEntity } from './idempotency-record.entity';
 export { OperationJobEntity } from './operation-job.entity';
 export { OutboxEventEntity } from './outbox-event.entity';
+export { PermissionEntity } from './permission.entity';
+export { RoleEntity } from './role.entity';
+export { RoleGrantEntity } from './role-grant.entity';
+export { RolePermissionEntity } from './role-permission.entity';
+export { SessionAuditEntity } from './session-audit.entity';
+export { SessionEntity } from './session.entity';
+export { UserProfileEntity } from './user-profile.entity';

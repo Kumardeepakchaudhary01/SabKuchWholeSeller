@@ -11,6 +11,7 @@ export interface FeatureFlagRecord {
 
 export interface FeatureFlagRepository {
   findByKey(flagKey: string): Promise<FeatureFlagRecord | null>;
+  listAll(): Promise<FeatureFlagRecord[]>;
 }
 
 export interface OutboxEventRecord {

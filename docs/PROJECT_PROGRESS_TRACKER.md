@@ -1,7 +1,7 @@
 # Project Progress Tracker
 
 **Updated:** 23 December 2026  
-**Current milestone:** M0 COMPLETED; M1 COMPLETED; M2 COMPLETED; M3 COMPLETED; M4 NOT STARTED.
+**Current milestone:** M0 COMPLETED; M1 COMPLETED; M2 COMPLETED; M3 COMPLETED; M4 COMPLETED; M5 COMPLETED for local acceptance. Live Cognito is not verified.
 
 This tracker records actual repository status. A design statement or unchecked gate is not implementation evidence. Production readiness and live launch gates are not complete.
 
@@ -13,8 +13,9 @@ This tracker records actual repository status. A design statement or unchecked g
 | M1 | Repository, CI and local developer platform | COMPLETED | Monorepo, pnpm lockfile, Compose, NestJS health/config/logging, TypeORM migrations, CI workflow |
 | M2 | TypeORM migrations, DB roles, domain-kernel Money/IDs, platform tables | COMPLETED | Domain kernel, pool/shutdown config, migration `PlatformFoundation1730000000002`, and local test evidence |
 | M3 | API contracts, errors, idempotency, audit and outbox foundation | COMPLETED | Problem+json, success envelope, idempotency, audit writer, outbox dispatcher, migration `ApiFoundation1730000000003`, and local test evidence below |
-| M4 | Security foundation and identity | NOT STARTED | — |
-| M5–M22 | Later catalogue, commerce, finance, fulfilment and hardening | NOT STARTED | — |
+| M4 | Security foundation and identity | COMPLETED | Cognito/local JWT verification, principal mapping, RBAC guards, session revocation, identity migration `IdentityFoundation1730000000004`, and local test evidence below |
+| M5 | Admin Backend-for-Frontend | COMPLETED | Private NestJS Admin API boundary, Admin identity guard, permission-aware navigation, supported overview read model, and local test evidence below |
+| M6–M22 | Later catalogue, commerce, finance, fulfilment and hardening | NOT STARTED | — |
 
 ## M0 — Scope lock and decision log
 
@@ -104,8 +105,86 @@ Actual local results from the M3 completion run:
 
 ## M4 — Security foundation and identity
 
-**Status:** NOT STARTED.
+**Status:** COMPLETED for the M4 local acceptance criteria. This does not mark live Cognito verification, production readiness or live launch gates complete.
+
+### M4 tasks implemented and verified
+
+- [x] Access-token JWT verification with JWKS, issuer, expiry, `token_use`, client ID and RS256
+- [x] ID tokens rejected on protected APIs
+- [x] Internal principal mapping by unique Cognito `sub`
+- [x] Missing mapping, suspended and disabled principals fail closed
+- [x] Database role grants and permission catalogue
+- [x] Guard chain for authentication, session, active role, permission and object-scope foundation
+- [x] Admin identity kept separate; no public Admin registration
+- [x] Session logout/revocation without storing raw tokens
+- [x] Security events written through the M3 audit writer
+- [x] `GET /api/v1/me`, `POST /api/v1/auth/logout`, `POST /api/v1/session/active-role`
+- [x] Migration `IdentityFoundation1730000000004`
+- [x] Local quality gates listed below
+
+### M4 validation performed
+
+- `pnpm format` / `pnpm format:check`: passed
+- `pnpm lint`: passed
+- `pnpm typecheck`: passed
+- `pnpm build`: passed
+- `pnpm test:unit`: domain-kernel 8 passed; backend 22 passed; observability 1 passed
+- `pnpm test:migrations`: 1 passed
+- `pnpm test:integration`: 23 passed
+- `pnpm test:e2e`: 6 passed
+- `pnpm secret:scan`: passed
+
+### M4 items deferred or not implemented
+
+- [ ] Live Cognito User Pool verification — NOT VERIFIED
+- [ ] OTP, refresh rotation and reuse detection — DEFERRED
+- [ ] Next.js Admin cookie BFF, CSRF and MFA/step-up — DEFERRED
+- [ ] App attestation — DEFERRED
+- [ ] PostgreSQL RLS and full Buyer/Seller tenant isolation — DEFERRED
+- [ ] Buyer/Seller profile tables and onboarding — DEFERRED
+- [ ] Production readiness and live launch gates — NOT COMPLETE
+
+## M5 — Admin Backend-for-Frontend
+
+**Status:** COMPLETED for the M5 local acceptance criteria. This does not mark live Cognito verification, Next.js Admin BFF completion, production readiness or live launch gates complete.
+
+### M5 tasks implemented and verified
+
+- [x] Private NestJS Admin API module on the existing modular monolith
+- [x] Reuse of M4 JWT, session, principal and permission infrastructure
+- [x] Independent Admin identity verification; Buyer/Seller tokens rejected
+- [x] `@AdminOnly()` guard and permission enforcement on overview
+- [x] `GET /api/v1/admin/me`, `GET /api/v1/admin/navigation`, `GET /api/v1/admin/overview`
+- [x] Permission-aware canonical ADMIN-01 navigation without invented permission codes
+- [x] Overview read model limited to identity counts and feature flags
+- [x] Success envelope, problem+json errors, request/correlation/trace propagation
+- [x] Admin read audit events without token leakage
+- [x] Admin pagination/query validation foundation
+- [x] Local quality gates listed below
+
+### M5 validation performed
+
+- `pnpm format` / `pnpm format:check`: passed
+- `pnpm lint`: passed
+- `pnpm typecheck`: passed
+- `pnpm build`: passed
+- `pnpm test:unit`: domain-kernel 8 passed; backend 25 passed; observability 1 passed
+- `pnpm test:migrations`: 1 passed
+- `pnpm test:integration`: 32 passed
+- `pnpm test:e2e`: 7 passed
+- `pnpm secret:scan`: passed
+
+### M5 items deferred or not implemented
+
+- [ ] Next.js Admin portal, cookie session, CSRF and private BFF-to-API authentication — DEFERRED
+- [ ] Live Cognito User Pool verification — NOT VERIFIED
+- [ ] Admin MFA/step-up — DEFERRED
+- [ ] Buyer/Seller/catalogue/order/finance/support/report/risk Admin workflows — DEFERRED
+- [ ] Catalogue, call/support and report permission codes missing from the M4 catalogue — PENDING
+- [ ] AUTH-05 Admin sub-role matrix — PENDING
+- [ ] Production WAF/API Gateway and private Admin ingress — NOT DEPLOYED
+- [ ] Production readiness and live launch gates — NOT COMPLETE
 
 ## Next allowed work
 
-M4 may start only when explicitly requested. Identity/session work must not enable live financial flags or invent pending DEC/tax/provider facts. Production readiness and live launch gates remain incomplete.
+M6 may start only when explicitly requested. Admin and identity work must not enable live financial flags or invent pending DEC/tax/provider facts. Production readiness and live launch gates remain incomplete.

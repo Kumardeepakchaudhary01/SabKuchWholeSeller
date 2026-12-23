@@ -37,6 +37,18 @@ describe('API contract foundation', () => {
     expect(response.body.meta.serverTime).toMatch(/Z$/);
   });
 
+  it('returns 401 problem+json for GET /api/v1/me without a bearer token', async () => {
+    const response = await request(app.getHttpServer()).get('/api/v1/me').expect(401);
+    expect(response.headers['content-type']).toMatch(/problem\+json/);
+    expect(response.body.code).toBe('AUTH.TOKEN_INVALID');
+  });
+
+  it('returns 401 problem+json for GET /api/v1/admin/me without a bearer token', async () => {
+    const response = await request(app.getHttpServer()).get('/api/v1/admin/me').expect(401);
+    expect(response.headers['content-type']).toMatch(/problem\+json/);
+    expect(response.body.code).toBe('AUTH.TOKEN_INVALID');
+  });
+
   it('returns RFC 7807 problem+json for unknown API routes', async () => {
     const response = await request(app.getHttpServer()).get('/api/v1/not-implemented').expect(404);
     expect(response.headers['content-type']).toMatch(/problem\+json/);
