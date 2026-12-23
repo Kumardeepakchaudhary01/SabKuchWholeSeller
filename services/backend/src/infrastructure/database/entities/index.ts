@@ -1,4 +1,6 @@
 export { AdminIdentityEntity } from './admin-identity.entity';
+export { BuyerProfileEntity } from './buyer-profile.entity';
+export { SellerProfileEntity } from './seller-profile.entity';
 export { AuditEventEntity } from './audit-event.entity';
 export { ConsumerInboxEntity } from './consumer-inbox.entity';
 export { FeatureFlagEntity } from './feature-flag.entity';

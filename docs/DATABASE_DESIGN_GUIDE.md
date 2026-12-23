@@ -42,7 +42,9 @@ Platform: audit_events, outbox_events, webhook_events, idempotency_records, oper
 
 M2 physical mapping follows LLD §8.2 schema ownership: `platform.outbox_event`, `platform.idempotency_record`, `platform.feature_flag`, `platform.operation_job`, and `audit.audit_event`. The Database Design Guide previously grouped audit with platform tables; the physical owner is the `audit` schema.
 
-M3 extends `platform.idempotency_record` with `correlation_id` and `response_body` for safe replay, and adds `platform.consumer_inbox` for consumer event-id deduplication required by LLD §12.6. Provider webhook inbox tables, monthly partitioning, and Seller RLS remain later milestones.
+M3 extends `platform.idempotency_record` with `correlation_id` and `response_body` for safe replay, and adds `platform.consumer_inbox` for consumer event-id deduplication required by LLD §12.6. Provider webhook inbox tables and monthly partitioning remain later milestones.
+
+M6 adds `buyer.buyer_profile`, `seller.seller_profile` and `seller.seller_status_history` through migration `ProfileRlsFoundation1730000000005`. Each profile has a unique `user_id` foreign key to `identity.user_profile`. That cross-schema FK is a documented exception required to bind business profiles to the M4 principal. Runtime roles `sabkuch_api` and `sabkuch_worker` are not table owners, superusers or `BYPASSRLS`. Profile tables use `ENABLE` and `FORCE ROW LEVEL SECURITY`. Tenant context is set only with transaction-local `set_config(..., true)` for `app.user_id`, `app.buyer_id`, `app.seller_id` and `app.actor_ref`. Missing context returns no tenant rows. Admin has no blanket RLS bypass.
 
 ## High-risk constraints to implement explicitly
 

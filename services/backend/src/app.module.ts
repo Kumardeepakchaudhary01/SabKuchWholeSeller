@@ -11,9 +11,11 @@ import { LoggerModule } from './infrastructure/observability/logger.module';
 import { RedisModule } from './infrastructure/redis/redis.module';
 import { AdminBffModule } from './modules/admin-bff/admin-bff.module';
 import { AppConfigModule } from './modules/app-config/app-config.module';
+import { BuyerModule } from './modules/buyer/buyer.module';
 import { HealthModule } from './modules/health/health.module';
 import { IdentityModule } from './modules/identity/identity.module';
 import { PlatformModule } from './modules/platform/platform.module';
+import { SellerModule } from './modules/seller/seller.module';
 
 @Module({
   imports: [
@@ -25,6 +27,8 @@ import { PlatformModule } from './modules/platform/platform.module';
     PlatformModule,
     AppConfigModule,
     IdentityModule,
+    BuyerModule,
+    SellerModule,
     AdminBffModule,
   ],
   providers: [

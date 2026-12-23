@@ -9,6 +9,9 @@ async function resetDatabase(migrationUrl: string): Promise<void> {
   await client.connect();
   try {
     await client.query(`
+      DROP TABLE IF EXISTS seller.seller_status_history CASCADE;
+      DROP TABLE IF EXISTS seller.seller_profile CASCADE;
+      DROP TABLE IF EXISTS buyer.buyer_profile CASCADE;
       DROP TABLE IF EXISTS identity.session_audit CASCADE;
       DROP TABLE IF EXISTS identity.session CASCADE;
       DROP TABLE IF EXISTS identity.admin_identity CASCADE;
@@ -54,6 +57,7 @@ describe('TypeORM migrations', () => {
         'PlatformFoundation1730000000002',
         'ApiFoundation1730000000003',
         'IdentityFoundation1730000000004',
+        'ProfileRlsFoundation1730000000005',
       ]);
       expect(await dataSource.showMigrations()).toBe(false);
 
@@ -64,9 +68,10 @@ describe('TypeORM migrations', () => {
       await afterRollback.connect();
       try {
         const missing = await afterRollback.query(
-          `SELECT to_regclass('identity.user_profile') AS identity, to_regclass('platform.consumer_inbox') AS inbox, to_regclass('platform.outbox_event') AS outbox, to_regclass('platform.schema_bootstrap') AS bootstrap`,
+          `SELECT to_regclass('buyer.buyer_profile') AS buyer, to_regclass('identity.user_profile') AS identity, to_regclass('platform.consumer_inbox') AS inbox, to_regclass('platform.outbox_event') AS outbox, to_regclass('platform.schema_bootstrap') AS bootstrap`,
         );
-        expect(missing.rows[0]?.identity).toBeNull();
+        expect(missing.rows[0]?.buyer).toBeNull();
+        expect(missing.rows[0]?.identity).toMatch(/user_profile$/);
         expect(missing.rows[0]?.inbox).toMatch(/consumer_inbox$/);
         expect(missing.rows[0]?.outbox).toMatch(/outbox_event$/);
         expect(missing.rows[0]?.bootstrap).toMatch(/schema_bootstrap$/);
@@ -89,7 +94,7 @@ describe('TypeORM migrations', () => {
       const tables = await client.query<{ table_name: string }>(
         `SELECT table_schema || '.' || table_name AS table_name
          FROM information_schema.tables
-         WHERE table_schema IN ('platform', 'audit', 'identity')
+         WHERE table_schema IN ('platform', 'audit', 'identity', 'buyer', 'seller')
          ORDER BY 1`,
       );
       expect(tables.rows.map((row) => row.table_name)).toEqual(
@@ -105,6 +110,9 @@ describe('TypeORM migrations', () => {
           'identity.role_grant',
           'identity.session',
           'identity.admin_identity',
+          'buyer.buyer_profile',
+          'seller.seller_profile',
+          'seller.seller_status_history',
         ]),
       );
 

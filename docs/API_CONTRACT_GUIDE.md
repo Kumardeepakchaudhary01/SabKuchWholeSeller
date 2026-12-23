@@ -59,6 +59,17 @@ Use one path per operation. Canonical names:
 
 Do not publish aliases such as `/payment-attempts`, `/seller/pos`, `/seller/purchase-orders`, bare `/webhooks/razorpay`, bare `/webhooks/razorpayx`, `/webhooks/delivery/{provider}` or `/webhooks/av/{provider}`. Seller PO lists return only `SENT_TO_SELLER` or later. Payment attempts remain internal child records. The starter OpenAPI file remains partial; full route coverage is P-18. See `docs/DECISION_LOG.md` CONF-04.
 
+## Buyer and Seller profile routes
+
+Canonical M6 profile routes:
+
+- `GET /api/v1/buyers/me`
+- `PATCH /api/v1/buyers/me`
+- `GET /api/v1/sellers/me`
+- `PATCH /api/v1/sellers/me`
+
+These routes derive ownership from the authenticated principal. They do not accept `userId`, `buyerId`, `sellerId` or tenant identifiers from the client. Buyer routes require an active `BUYER` role. Seller routes require an active `SELLER` role and an approved Seller grant. `PATCH` requires `Idempotency-Key` and the current `version`. Do not publish aliases such as `/buyer/me/profile` or `/seller/me/profile`.
+
 ## Admin API boundary
 
 Private Admin routes implemented in M5:

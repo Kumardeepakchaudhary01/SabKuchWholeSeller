@@ -1,7 +1,7 @@
 # Project Progress Tracker
 
 **Updated:** 23 December 2026  
-**Current milestone:** M0 COMPLETED; M1 COMPLETED; M2 COMPLETED; M3 COMPLETED; M4 COMPLETED; M5 COMPLETED for local acceptance. Live Cognito is not verified.
+**Current milestone:** M0 COMPLETED; M1 COMPLETED; M2 COMPLETED; M3 COMPLETED; M4 COMPLETED; M5 COMPLETED; M6 COMPLETED for local acceptance. Live Cognito is not verified.
 
 This tracker records actual repository status. A design statement or unchecked gate is not implementation evidence. Production readiness and live launch gates are not complete.
 
@@ -15,7 +15,8 @@ This tracker records actual repository status. A design statement or unchecked g
 | M3 | API contracts, errors, idempotency, audit and outbox foundation | COMPLETED | Problem+json, success envelope, idempotency, audit writer, outbox dispatcher, migration `ApiFoundation1730000000003`, and local test evidence below |
 | M4 | Security foundation and identity | COMPLETED | Cognito/local JWT verification, principal mapping, RBAC guards, session revocation, identity migration `IdentityFoundation1730000000004`, and local test evidence below |
 | M5 | Admin Backend-for-Frontend | COMPLETED | Private NestJS Admin API boundary, Admin identity guard, permission-aware navigation, supported overview read model, and local test evidence below |
-| M6–M22 | Later catalogue, commerce, finance, fulfilment and hardening | NOT STARTED | — |
+| M6 | Buyer/Seller profiles and PostgreSQL RLS | COMPLETED | Buyer/Seller profile tables, principal mapping, transaction-local tenant context, FORCE RLS, and local PostgreSQL isolation evidence below |
+| M7–M22 | Later catalogue, commerce, finance, fulfilment and hardening | NOT STARTED | — |
 
 ## M0 — Scope lock and decision log
 
@@ -140,8 +141,8 @@ Actual local results from the M3 completion run:
 - [ ] OTP, refresh rotation and reuse detection — DEFERRED
 - [ ] Next.js Admin cookie BFF, CSRF and MFA/step-up — DEFERRED
 - [ ] App attestation — DEFERRED
-- [ ] PostgreSQL RLS and full Buyer/Seller tenant isolation — DEFERRED
-- [ ] Buyer/Seller profile tables and onboarding — DEFERRED
+- [x] PostgreSQL RLS and Buyer/Seller profile tenant isolation — delivered in M6
+- [ ] Buyer/Seller onboarding workflows — DEFERRED
 - [ ] Production readiness and live launch gates — NOT COMPLETE
 
 ## M5 — Admin Backend-for-Frontend
@@ -185,6 +186,46 @@ Actual local results from the M3 completion run:
 - [ ] Production WAF/API Gateway and private Admin ingress — NOT DEPLOYED
 - [ ] Production readiness and live launch gates — NOT COMPLETE
 
+## M6 — Buyer/Seller profiles and PostgreSQL RLS
+
+**Status:** COMPLETED for the M6 local acceptance criteria. This does not mark production readiness or live launch gates complete.
+
+### M6 tasks implemented and verified
+
+- [x] Buyer profile foundation on `buyer.buyer_profile`
+- [x] Seller profile foundation on `seller.seller_profile` and append-only status history
+- [x] Reuse of M4 `identity.user_profile` and principal mapping
+- [x] One Buyer profile and one Seller profile per user
+- [x] Approved Seller grant required for Seller profile APIs
+- [x] Canonical `GET/PATCH /api/v1/buyers/me` and `GET/PATCH /api/v1/sellers/me`
+- [x] Transaction-local tenant context through the existing Unit of Work
+- [x] FORCE RLS, non-owner runtime roles and no `BYPASSRLS`
+- [x] Buyer, Seller, cross-role, pooling and concurrency isolation tests on real PostgreSQL
+- [x] Profile create/update audit events
+- [x] Migration `ProfileRlsFoundation1730000000005`
+- [x] Local quality gates listed below
+
+### M6 validation performed
+
+- `pnpm format` / `pnpm format:check`: passed
+- `pnpm lint`: passed
+- `pnpm typecheck`: passed
+- `pnpm build`: passed
+- `pnpm test:unit`: domain-kernel 8 passed; backend 31 passed; observability 1 passed
+- `pnpm test:migrations`: 1 passed
+- `pnpm test:integration`: 44 passed
+- `pnpm test:e2e`: 8 passed
+- `pnpm secret:scan`: passed
+
+### M6 items deferred or not implemented
+
+- [ ] Seller onboarding, documents, GST/PAN/FSSAI and bank verification — DEFERRED
+- [ ] Buyer addresses and business profiles — DEFERRED
+- [ ] Admin Buyer/Seller management workflows — DEFERRED
+- [ ] Catalogue, inventory, orders, payments and later commerce slices — DEFERRED
+- [ ] Live Cognito User Pool verification — NOT VERIFIED
+- [ ] Production readiness and live launch gates — NOT COMPLETE
+
 ## Next allowed work
 
-M6 may start only when explicitly requested. Admin and identity work must not enable live financial flags or invent pending DEC/tax/provider facts. Production readiness and live launch gates remain incomplete.
+M7 may start only when explicitly requested. Profile and Admin work must not enable live financial flags or invent pending DEC/tax/provider facts. Production readiness and live launch gates remain incomplete.

@@ -233,6 +233,104 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /buyers/me:
+    get:
+      tags: [Buyer]
+      operationId: getBuyerMe
+      summary: Get the authenticated Buyer profile
+      security:
+        - CognitoBearer: []
+      responses:
+        '200':
+          description: Buyer profile for the authenticated principal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BuyerProfileSuccess'
+        '400':
+          description: Unexpected query parameters
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    patch:
+      tags: [Buyer]
+      operationId: updateBuyerMe
+      summary: Update the authenticated Buyer profile
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBuyerProfileRequest'
+      responses:
+        '200':
+          description: Updated Buyer profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BuyerProfileSuccess'
+        '400':
+          description: Invalid request body
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          description: Stale profile version
+  /sellers/me:
+    get:
+      tags: [Seller]
+      operationId: getSellerMe
+      summary: Get the authenticated approved Seller profile
+      security:
+        - CognitoBearer: []
+      responses:
+        '200':
+          description: Seller profile for the authenticated approved Seller
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SellerProfileSuccess'
+        '400':
+          description: Unexpected query parameters
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    patch:
+      tags: [Seller]
+      operationId: updateSellerMe
+      summary: Update the authenticated approved Seller profile display fields
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSellerProfileRequest'
+      responses:
+        '200':
+          description: Updated Seller profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SellerProfileSuccess'
+        '400':
+          description: Invalid request body
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          description: Stale profile version
 components:
   securitySchemes:
     CognitoBearer:
@@ -408,6 +506,67 @@ components:
                   label: { type: string }
         meta:
           $ref: '#/components/schemas/SuccessMeta'
+    BuyerProfileSuccess:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: [buyerId, displayName, profileStatus, businessProfileComplete, version]
+          properties:
+            buyerId: { type: string, format: uuid }
+            displayName: { type: [string, 'null'] }
+            profileStatus: { type: string, enum: [INCOMPLETE, ACTIVE, SUSPENDED] }
+            businessProfileComplete: { type: boolean }
+            version: { type: integer }
+        meta:
+          $ref: '#/components/schemas/SuccessMeta'
+    UpdateBuyerProfileRequest:
+      type: object
+      additionalProperties: false
+      required: [version]
+      properties:
+        displayName: { type: string, minLength: 1, maxLength: 120 }
+        version: { type: integer, minimum: 1 }
+    SellerProfileSuccess:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: [sellerId, displayName, entityType, lifecycleState, sellerAccessApproved, version]
+          properties:
+            sellerId: { type: string, format: uuid }
+            displayName: { type: [string, 'null'] }
+            entityType: { type: [string, 'null'] }
+            lifecycleState:
+              type: string
+              enum:
+                - DRAFT
+                - SUBMITTED
+                - UNDER_REVIEW
+                - APPROVED
+                - REJECTED
+                - CORRECTION_REQUESTED
+                - SUSPENDED
+                - BLOCKED
+                - REVERIFICATION_REQUIRED
+            sellerAccessApproved: { type: boolean }
+            version: { type: integer }
+        meta:
+          $ref: '#/components/schemas/SuccessMeta'
+    UpdateSellerProfileRequest:
+      type: object
+      additionalProperties: false
+      required: [version]
+      properties:
+        displayName: { type: string, minLength: 1, maxLength: 120 }
+        entityType: { type: string, minLength: 1, maxLength: 64 }
+        version: { type: integer, minimum: 1 }
     AdminOverviewSuccess:
       type: object
       additionalProperties: false

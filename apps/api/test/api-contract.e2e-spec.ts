@@ -43,6 +43,14 @@ describe('API contract foundation', () => {
     expect(response.body.code).toBe('AUTH.TOKEN_INVALID');
   });
 
+  it('returns 401 problem+json for GET /api/v1/buyers/me and /sellers/me without a bearer token', async () => {
+    const buyer = await request(app.getHttpServer()).get('/api/v1/buyers/me').expect(401);
+    expect(buyer.headers['content-type']).toMatch(/problem\+json/);
+    expect(buyer.body.code).toBe('AUTH.TOKEN_INVALID');
+    const seller = await request(app.getHttpServer()).get('/api/v1/sellers/me').expect(401);
+    expect(seller.body.code).toBe('AUTH.TOKEN_INVALID');
+  });
+
   it('returns 401 problem+json for GET /api/v1/admin/me without a bearer token', async () => {
     const response = await request(app.getHttpServer()).get('/api/v1/admin/me').expect(401);
     expect(response.headers['content-type']).toMatch(/problem\+json/);
