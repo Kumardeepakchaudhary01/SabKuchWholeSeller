@@ -1,0 +1,65 @@
+import type { DataSourceOptions } from 'typeorm';
+
+import {
+  AuditEventEntity,
+  ConsumerInboxEntity,
+  FeatureFlagEntity,
+  IdempotencyRecordEntity,
+  OperationJobEntity,
+  OutboxEventEntity,
+} from './entities';
+import { BootstrapPlatform1730000000001 } from './migrations/1730000000001-BootstrapPlatform';
+import { PlatformFoundation1730000000002 } from './migrations/1730000000002-PlatformFoundation';
+import { ApiFoundation1730000000003 } from './migrations/1730000000003-ApiFoundation';
+
+export interface TypeOrmConnectionConfig {
+  databaseUrl: string;
+  poolMax?: number;
+  poolIdleMs?: number;
+  connectTimeoutMs?: number;
+  statementTimeoutMs?: number;
+  lockTimeoutMs?: number;
+}
+
+export function createTypeOrmOptions(
+  databaseUrlOrConfig: string | TypeOrmConnectionConfig,
+): DataSourceOptions {
+  const config =
+    typeof databaseUrlOrConfig === 'string'
+      ? { databaseUrl: databaseUrlOrConfig }
+      : databaseUrlOrConfig;
+
+  const poolMax = config.poolMax ?? 10;
+  const poolIdleMs = config.poolIdleMs ?? 10_000;
+  const connectTimeoutMs = config.connectTimeoutMs ?? 5_000;
+  const statementTimeoutMs = config.statementTimeoutMs ?? 5_000;
+  const lockTimeoutMs = config.lockTimeoutMs ?? 2_000;
+
+  return {
+    type: 'postgres',
+    url: config.databaseUrl,
+    synchronize: false,
+    migrationsRun: false,
+    logging: false,
+    entities: [
+      OutboxEventEntity,
+      IdempotencyRecordEntity,
+      FeatureFlagEntity,
+      OperationJobEntity,
+      AuditEventEntity,
+      ConsumerInboxEntity,
+    ],
+    migrations: [
+      BootstrapPlatform1730000000001,
+      PlatformFoundation1730000000002,
+      ApiFoundation1730000000003,
+    ],
+    migrationsTableName: 'typeorm_migrations',
+    extra: {
+      max: poolMax,
+      idleTimeoutMillis: poolIdleMs,
+      connectionTimeoutMillis: connectTimeoutMs,
+      options: `-c statement_timeout=${statementTimeoutMs} -c lock_timeout=${lockTimeoutMs}`,
+    },
+  };
+}

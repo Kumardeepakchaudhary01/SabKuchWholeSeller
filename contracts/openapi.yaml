@@ -1,0 +1,316 @@
+openapi: 3.1.0
+info:
+  title: SabKuch Wholesaler API
+  version: 1.0.0
+  description: >-
+    Initial contract starter. This file is intentionally partial; add and validate each route
+    group before implementing or exposing the corresponding feature. Server-side authorization
+    remains mandatory even when a route uses a Cognito bearer token.
+    Idempotency-Key format follows LLD v1.3 §9.9. Public errors use RFC 7807
+    application/problem+json as defined by ProblemDetails. Success responses use data
+    plus meta.requestId and meta.serverTime. Canonical route names are LLD §§9.3 and 19.5;
+    do not publish payment-attempt, /seller/pos or generic webhook aliases. This file
+    remains a partial starter; full route coverage is still P-18.
+servers:
+  - url: https://api.example.invalid/api/v1
+    description: Placeholder only; replace per environment via deployment configuration.
+tags:
+  - name: Health
+  - name: AppConfig
+  - name: Identity
+  - name: Buyer
+  - name: Seller
+paths:
+  /health/live:
+    get:
+      tags: [Health]
+      operationId: getLiveness
+      summary: Liveness probe
+      security: []
+      responses:
+        '200':
+          description: Process is alive
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /health/ready:
+    get:
+      tags: [Health]
+      operationId: getReadiness
+      summary: Readiness probe (internal/restricted ingress only)
+      security: []
+      responses:
+        '200':
+          description: Dependencies required for serving are ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: Not ready; response must not disclose secrets or dependency credentials
+  /health/dependencies:
+    get:
+      tags: [Health]
+      operationId: getDependencyHealth
+      summary: Monitoring-only dependency breakdown
+      security: []
+      responses:
+        '200':
+          description: Dependency status without credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DependencyHealthResponse'
+  /app-config:
+    get:
+      tags: [AppConfig]
+      operationId: getAppConfig
+      summary: Public application configuration and minimum supported version
+      security: []
+      responses:
+        '200':
+          description: Application configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppConfigSuccess'
+        '503':
+          description: Version policy is not configured; fail closed
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+  /auth/otp/request:
+    post:
+      tags: [Identity]
+      operationId: requestOtp
+      summary: Start a purpose-bound OTP challenge (non-enumerating)
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OtpRequest'
+      responses:
+        '202':
+          description: Challenge accepted; does not reveal whether the account exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtpChallengeResponse'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /me:
+    get:
+      tags: [Identity]
+      operationId: getCurrentUser
+      summary: Get safe current-user profile and role grants
+      security:
+        - CognitoBearer: []
+      responses:
+        '200':
+          description: Current user metadata
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /session/active-role:
+    post:
+      tags: [Identity]
+      operationId: setActiveRole
+      summary: Select an already-granted Buyer or Seller role context
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [role]
+              properties:
+                role:
+                  type: string
+                  enum: [BUYER, SELLER]
+      responses:
+        '200':
+          description: Role context selected after server-side grant validation
+        '403':
+          $ref: '#/components/responses/Forbidden'
+components:
+  securitySchemes:
+    CognitoBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Cognito access token; backend validates issuer, audience, token_use, signature and expiry.
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        format: uuid
+        maxLength: 64
+      description: Canonical UUIDv4 or UUIDv7 string. Reject malformed keys and keys longer than 64 characters (LLD v1.3 §9.9).
+  responses:
+    Unauthorized:
+      description: Authentication is required or invalid
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    Forbidden:
+      description: Authenticated but not permitted
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    RateLimited:
+      description: Rate limit exceeded; include Retry-After
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+  schemas:
+    ProblemDetails:
+      type: object
+      description: RFC 7807 problem details with SabKuch platform extensions (LLD §9.8).
+      additionalProperties: false
+      required:
+        - type
+        - title
+        - status
+        - detail
+        - instance
+        - code
+        - errorClass
+        - retryable
+        - fieldErrors
+        - requestId
+        - correlationId
+        - traceId
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        code: { type: string }
+        errorClass: { type: string }
+        retryable: { type: boolean }
+        fieldErrors:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [field, code]
+            properties:
+              field: { type: string }
+              code: { type: string }
+        requestId: { type: string }
+        correlationId: { type: string }
+        traceId: { type: string }
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok, ready]
+    DependencyHealthResponse:
+      type: object
+      additionalProperties: false
+      required: [status, dependencies]
+      properties:
+        status:
+          type: string
+          enum: [ready, not_ready]
+        dependencies:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [name, status, critical]
+            properties:
+              name: { type: string }
+              status: { type: string, enum: [up, down, degraded] }
+              critical: { type: boolean }
+    SuccessMeta:
+      type: object
+      additionalProperties: false
+      required: [requestId, serverTime]
+      properties:
+        requestId: { type: string }
+        serverTime: { type: string, format: date-time }
+    AppConfigSuccess:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          $ref: '#/components/schemas/AppConfigResponse'
+        meta:
+          $ref: '#/components/schemas/SuccessMeta'
+    AppConfigResponse:
+      type: object
+      additionalProperties: false
+      required: [platforms, serverTime]
+      properties:
+        platforms:
+          type: array
+          items:
+            type: object
+            required: [name, minimumSupportedVersion, recommendedVersion, upgradeMode]
+            properties:
+              name: { type: string, enum: [ANDROID, IOS] }
+              minimumSupportedVersion: { type: string }
+              recommendedVersion: { type: string }
+              upgradeMode: { type: string, enum: [NONE, SOFT, HARD] }
+        serverTime:
+          type: string
+          format: date-time
+    OtpRequest:
+      type: object
+      additionalProperties: false
+      required: [phoneNumber, purpose, clientRequestNonce]
+      properties:
+        phoneNumber:
+          type: string
+          description: E.164 normalized; do not log the raw value.
+        purpose:
+          type: string
+          enum: [REGISTER, LOGIN, STEP_UP, PHONE_CHANGE, ACCOUNT_RECOVERY, SELLER_CONTACT_VERIFY]
+        deviceRegistrationId:
+          type: string
+          format: uuid
+        clientRequestNonce:
+          type: string
+          minLength: 32
+    OtpChallengeResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          required: [challengeId, challengeToken, purpose, expiresAt, deliveryState]
+          properties:
+            challengeId: { type: string, format: uuid }
+            challengeToken: { type: string }
+            purpose: { type: string }
+            expiresAt: { type: string, format: date-time }
+            deliveryState: { type: string, enum: [REQUEST_ACCEPTED] }
+        meta:
+          type: object
+          required: [requestId, serverTime]
+          properties:
+            requestId: { type: string }
+            serverTime: { type: string, format: date-time }

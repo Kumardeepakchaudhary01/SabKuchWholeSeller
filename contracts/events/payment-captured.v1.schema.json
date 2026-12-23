@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sabkuch.invalid/events/payment-captured.v1.schema.json",
+  "title": "Payment Captured Event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "paymentId",
+    "parentOrderId",
+    "provider",
+    "providerAccountId",
+    "providerPaymentId",
+    "amountMinor",
+    "currency",
+    "capturedAt",
+    "verificationRef"
+  ],
+  "properties": {
+    "paymentId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "parentOrderId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "provider": {
+      "type": "string",
+      "const": "RAZORPAY_PG"
+    },
+    "providerAccountId": {
+      "type": "string"
+    },
+    "providerPaymentId": {
+      "type": "string"
+    },
+    "amountMinor": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "currency": {
+      "type": "string",
+      "const": "INR"
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verificationRef": {
+      "type": "string",
+      "description": "Internal reference to verified provider fetch/webhook evidence; not a client callback."
+    }
+  }
+}

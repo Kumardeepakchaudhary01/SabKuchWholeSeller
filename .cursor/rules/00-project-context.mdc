@@ -1,0 +1,7 @@
+---
+description: SabKuch project context and source-of-truth rules
+alwaysApply: true
+---
+You are implementing SabKuch Wholesaler, a B2B wholesale marketplace. Before making changes, read `docs/PROJECT_OVERVIEW.md`, `docs/TECHNICAL_DECISIONS.md`, and the relevant sections of `docs/FINAL_LLD_v1.3.md` and `docs/PRODUCT_REQUIREMENTS_v1.0.md`.
+
+Source authority: LLD v1.3 controls architecture/security/financial invariants; Functional Feature Specification v1.0 controls product behavior where not in conflict. Do not invent business, legal, tax, Finance or provider facts. Keep unapproved live functionality fail-closed. Use `docs/IMPLEMENTATION_ROADMAP.md` and implement one vertical slice at a time. Do not build the entire app in one task. State assumptions explicitly and ask for clarification only when a required product decision is genuinely absent; otherwise use the documented safe behavior.

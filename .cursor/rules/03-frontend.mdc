@@ -1,0 +1,7 @@
+---
+description: Apply when changing React Native mobile or Next.js Admin frontend code
+alwaysApply: false
+---
+Use the shared tokens and UI behavior in `docs/FRONTEND_DESIGN_SYSTEM.md`. Separate screens/pages, reusable components, hooks/view-models, API client, navigation and theme tokens. Use generated OpenAPI types; do not invent response shapes. Components collect user intent and render server data; they do not enforce authorization or compute financial truth.
+
+Implement loading, empty, error, retry, offline/stale, conflict, permission-denied and pending/unknown states. Never show payment success until server confirms. Never auto-replay uncertain financial commands without the same idempotency key and a safe server contract. Hide controls only for UX; server authorization is mandatory. Keep screen files small and domain logic outside JSX.

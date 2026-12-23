@@ -1,0 +1,45 @@
+import { MiddlewareConsumer, Module, type NestModule } from '@nestjs/common';
+import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
+
+import { ProblemDetailsFilter } from './common/filters/problem-details.filter';
+import { SuccessEnvelopeInterceptor } from './common/http/success-envelope.interceptor';
+import { IdempotencyInterceptor } from './common/idempotency/idempotency.interceptor';
+import { RequestIdMiddleware } from './common/request-context/request-id.middleware';
+import { ConfigModule } from './config/config.module';
+import { DatabaseModule } from './infrastructure/database/database.module';
+import { LoggerModule } from './infrastructure/observability/logger.module';
+import { RedisModule } from './infrastructure/redis/redis.module';
+import { AppConfigModule } from './modules/app-config/app-config.module';
+import { HealthModule } from './modules/health/health.module';
+import { PlatformModule } from './modules/platform/platform.module';
+
+@Module({
+  imports: [
+    ConfigModule,
+    LoggerModule,
+    DatabaseModule,
+    RedisModule,
+    HealthModule,
+    PlatformModule,
+    AppConfigModule,
+  ],
+  providers: [
+    {
+      provide: APP_FILTER,
+      useClass: ProblemDetailsFilter,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: SuccessEnvelopeInterceptor,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: IdempotencyInterceptor,
+    },
+  ],
+})
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(RequestIdMiddleware).forRoutes('*');
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "name": "SabKuch Trusted Wholesale Commerce",
+  "version": "1.0.0",
+  "color": {
+    "brand": {
+      "950": "#102A43",
+      "900": "#163A5F",
+      "800": "#1D4E89"
+    },
+    "action": {
+      "600": "#2563EB",
+      "700": "#1D4ED8"
+    },
+    "accent": {
+      "teal700": "#0F766E",
+      "amber500": "#E9A23B"
+    },
+    "surface": {
+      "canvas": "#F5F7FA",
+      "default": "#FFFFFF",
+      "subtle": "#F0F4F8"
+    },
+    "text": {
+      "primary": "#172B4D",
+      "secondary": "#526477",
+      "muted": "#6B7C93"
+    },
+    "border": {
+      "default": "#D9E2EC",
+      "focus": "#93C5FD"
+    },
+    "status": {
+      "success": "#15803D",
+      "warning": "#B45309",
+      "danger": "#B91C1C",
+      "info": "#0369A1"
+    }
+  },
+  "spacingPx": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    40,
+    48
+  ],
+  "radiusPx": {
+    "control": 10,
+    "card": 12,
+    "sheet": 16
+  },
+  "typography": {
+    "family": "Inter",
+    "fallback": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+    "devanagariFallback": "Noto Sans Devanagari",
+    "mobileBodySp": 16,
+    "webBodyPx": 14
+  }
+}

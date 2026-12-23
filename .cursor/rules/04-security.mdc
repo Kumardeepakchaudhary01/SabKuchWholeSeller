@@ -1,0 +1,7 @@
+---
+description: Mandatory security and privacy invariants
+alwaysApply: true
+---
+Never trust a request because it claims to originate from the official APK/IPA or Admin website. Never embed shared API secrets, provider credentials or private keys in mobile/web code. CORS/User-Agent/custom headers are not authentication. Use validated Cognito identity, current DB role grant, permissions, object ownership/tenant scope, mobile attestation for protected mutations, rate limits, and Admin BFF/private workload authentication.
+
+Verify provider webhooks on exact raw bytes; persist deduplicated inbox event before acknowledgement. Do not trust client callbacks for capture or delivery acceptance. Use RLS, encrypted private file storage/quarantine scanning, KMS least privilege, masking and redacted logs. Never log OTP, tokens, PAN, bank details, KYC contents or full addresses. No direct manual overwrite of payment, OBD accepted, payable or posted ledger. Add negative tests for every security-sensitive feature.

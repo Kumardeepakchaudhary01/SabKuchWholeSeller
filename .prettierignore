@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+pnpm-lock.yaml
+docs
+contracts
+qa
+.cursor
+PACK_MANIFEST.md
+README_FIRST.md

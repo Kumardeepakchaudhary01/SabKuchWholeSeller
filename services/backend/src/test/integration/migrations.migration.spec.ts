@@ -1,0 +1,106 @@
+import { Client } from 'pg';
+import { DataSource } from 'typeorm';
+
+import { createTypeOrmOptions } from '../../infrastructure/database/typeorm-options';
+import { loadLocalEnv } from '../load-local-env';
+
+async function resetDatabase(migrationUrl: string): Promise<void> {
+  const client = new Client({ connectionString: migrationUrl });
+  await client.connect();
+  try {
+    await client.query(`
+      DROP TABLE IF EXISTS audit.audit_event CASCADE;
+      DROP TABLE IF EXISTS platform.consumer_inbox CASCADE;
+      DROP TABLE IF EXISTS platform.operation_job CASCADE;
+      DROP TABLE IF EXISTS platform.feature_flag CASCADE;
+      DROP TABLE IF EXISTS platform.idempotency_record CASCADE;
+      DROP TABLE IF EXISTS platform.outbox_event CASCADE;
+      DROP TABLE IF EXISTS platform.schema_bootstrap CASCADE;
+      DROP TABLE IF EXISTS public.typeorm_migrations CASCADE;
+    `);
+  } finally {
+    await client.end();
+  }
+}
+
+describe('TypeORM migrations', () => {
+  beforeAll(() => {
+    loadLocalEnv();
+  });
+
+  it('applies from empty, rolls back the last migration, and re-applies with synchronize disabled', async () => {
+    const migrationUrl = process.env.DATABASE_MIGRATION_URL;
+    expect(migrationUrl).toBeDefined();
+
+    await resetDatabase(migrationUrl!);
+
+    const options = createTypeOrmOptions(migrationUrl!);
+    expect(options.synchronize).toBe(false);
+
+    const dataSource = new DataSource(options);
+    await dataSource.initialize();
+    try {
+      const applied = await dataSource.runMigrations({ transaction: 'all' });
+      expect(applied.map((migration) => migration.name)).toEqual([
+        'BootstrapPlatform1730000000001',
+        'PlatformFoundation1730000000002',
+        'ApiFoundation1730000000003',
+      ]);
+      expect(await dataSource.showMigrations()).toBe(false);
+
+      await dataSource.undoLastMigration({ transaction: 'all' });
+      expect(await dataSource.showMigrations()).toBe(true);
+
+      const afterRollback = new Client({ connectionString: migrationUrl });
+      await afterRollback.connect();
+      try {
+        const missing = await afterRollback.query(
+          `SELECT to_regclass('platform.consumer_inbox') AS inbox, to_regclass('platform.outbox_event') AS outbox, to_regclass('platform.schema_bootstrap') AS bootstrap`,
+        );
+        expect(missing.rows[0]?.inbox).toBeNull();
+        expect(missing.rows[0]?.outbox).toMatch(/outbox_event$/);
+        expect(missing.rows[0]?.bootstrap).toMatch(/schema_bootstrap$/);
+      } finally {
+        await afterRollback.end();
+      }
+
+      await dataSource.runMigrations({ transaction: 'all' });
+      expect(await dataSource.showMigrations()).toBe(false);
+
+      await dataSource.runMigrations({ transaction: 'all' });
+      expect(await dataSource.showMigrations()).toBe(false);
+    } finally {
+      await dataSource.destroy();
+    }
+
+    const client = new Client({ connectionString: migrationUrl });
+    await client.connect();
+    try {
+      const tables = await client.query<{ table_name: string }>(
+        `SELECT table_schema || '.' || table_name AS table_name
+         FROM information_schema.tables
+         WHERE table_schema IN ('platform', 'audit')
+         ORDER BY 1`,
+      );
+      expect(tables.rows.map((row) => row.table_name)).toEqual(
+        expect.arrayContaining([
+          'audit.audit_event',
+          'platform.feature_flag',
+          'platform.idempotency_record',
+          'platform.operation_job',
+          'platform.consumer_inbox',
+          'platform.outbox_event',
+          'platform.schema_bootstrap',
+        ]),
+      );
+
+      const flags = await client.query<{ flag_key: string; enabled: boolean }>(
+        `SELECT flag_key, enabled FROM platform.feature_flag ORDER BY flag_key`,
+      );
+      expect(flags.rows.length).toBeGreaterThanOrEqual(8);
+      expect(flags.rows.every((row) => row.enabled === false)).toBe(true);
+    } finally {
+      await client.end();
+    }
+  });
+});

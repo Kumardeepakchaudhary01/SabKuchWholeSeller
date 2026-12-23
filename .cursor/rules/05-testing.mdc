@@ -1,0 +1,7 @@
+---
+description: Apply when writing or changing tests, build pipelines, release gates or feature implementation
+alwaysApply: false
+---
+Do not claim tests passed unless you ran them. Every feature change includes relevant unit tests, integration/contract tests and E2E tests when user-visible. For auth/tenant/finance/inventory/payment/refund/payout/webhook/OBD, add negative, concurrency, duplicate, replay and unknown-outcome tests as applicable.
+
+Before completion run formatting, lint, typecheck, unit tests, targeted integration tests and relevant E2E tests. Validate OpenAPI and JSON schemas, run migration tests from empty and previous schema states, and inspect the diff for secrets/PII. Report exact commands/results and unresolved risks. A checkbox or screenshot is not test evidence.

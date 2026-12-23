@@ -1,0 +1,7 @@
+---
+description: Apply when changing architecture, modules, shared packages or infrastructure
+alwaysApply: false
+---
+Use the LLD architecture: NestJS TypeScript modular monolith, PostgreSQL system of record, TypeORM explicit migrations, outbox + SQS Standard/DLQ, Redis only for cache/rate/ephemeral coordination, Meilisearch as rebuildable projection, React Native Buyer/Seller app, Next.js Admin BFF.
+
+Do not introduce microservices, a new database/queue, Kubernetes or major dependencies without a documented measurable need and an ADR. Keep domain/application/infrastructure/presentation separate. Domain code must not import NestJS, TypeORM, AWS SDK or provider SDK types. No module directly writes another module's tables. External providers are ports/adapters. Do not place long provider calls inside DB transactions.

@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_dev_only_change_me
+          POSTGRES_DB: sabkuch
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sabkuch"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+      meilisearch:
+        image: getmeili/meilisearch:v1.13
+        env:
+          MEILI_ENV: development
+          MEILI_MASTER_KEY: local_dev_only_change_me
+          MEILI_NO_ANALYTICS: true
+        ports:
+          - 7700:7700
+
+    env:
+      APP_ENV: local
+      NODE_ENV: test
+      PORT: 3000
+      SERVICE_NAME: sabkuch-api
+      LOG_LEVEL: error
+      DATABASE_URL: postgresql://sabkuch_api:local_dev_only_change_me@localhost:5432/sabkuch
+      DATABASE_MIGRATION_URL: postgresql://sabkuch_migrator:local_dev_only_change_me@localhost:5432/sabkuch
+      REDIS_URL: redis://localhost:6379
+      MEILISEARCH_URL: http://localhost:7700
+      MEILISEARCH_API_KEY: local_dev_only_change_me
+      COMMERCE_LIVE_ENABLED: false
+      PAYMENTS_LIVE_ENABLED: false
+      INVOICES_LIVE_ENABLED: false
+      REFUNDS_LIVE_ENABLED: false
+      PAYOUTS_LIVE_ENABLED: false
+      OBD_LIVE_ENABLED: false
+      AGORA_LIVE_ENABLED: false
+      DOCUMENT_REVIEW_ENABLED: false
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Initialize database roles
+        run: PGPASSWORD=local_dev_only_change_me psql -h localhost -U postgres -d sabkuch -f scripts/ci-init-db.sql
+      - name: Format
+        run: pnpm format:check
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Build
+        run: pnpm build
+      - name: Unit tests
+        run: pnpm test:unit
+      - name: Migrate
+        run: pnpm db:migrate
+      - name: Migration tests
+        run: pnpm test:migrations
+      - name: Integration tests
+        run: pnpm test:integration
+      - name: E2E tests
+        run: pnpm test:e2e
+      - name: Secret scan
+        run: pnpm secret:scan

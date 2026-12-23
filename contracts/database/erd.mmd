@@ -1,0 +1,45 @@
+erDiagram
+  platform_outbox_event {
+    uuid event_id PK
+    text event_type
+    uuid aggregate_id
+    bigint aggregate_version
+    text publish_status
+  }
+
+  platform_idempotency_record {
+    uuid idempotency_id PK
+    text principal
+    text operation
+    text scope
+    text idempotency_key
+    text processing_state
+    jsonb response_body
+  }
+
+  platform_consumer_inbox {
+    text consumer_name PK
+    uuid event_id PK
+    text payload_hash
+  }
+
+  platform_feature_flag {
+    uuid flag_id PK
+    text flag_key UK
+    boolean enabled
+    bigint version
+  }
+
+  platform_operation_job {
+    uuid job_id PK
+    text job_type
+    text status
+  }
+
+  audit_audit_event {
+    uuid audit_event_id PK
+    text action
+    text target_type
+    text target_id
+    text event_hash
+  }

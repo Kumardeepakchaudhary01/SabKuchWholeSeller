@@ -1,0 +1,7 @@
+---
+description: Apply when changing NestJS APIs, workers, TypeORM entities, migrations or backend domain logic
+alwaysApply: false
+---
+Controllers only authenticate/validate/dispatch/serialize. Put business rules in domain/application layers. Use typed use cases, repositories and provider ports. Strict TypeScript; avoid `any` in money, auth and domain code. Validate DTOs and whitelist allowed fields. Use explicit TypeORM migrations; `synchronize: false` outside disposable local tests.
+
+Every protected API must validate JWT, current session/role grant, permission, purpose, object ownership and state guard. Derive Buyer/Seller scope from authenticated context, never from request body. Enforce PostgreSQL RLS as defense in depth. All mutations that may be retried need idempotency. Money is integer paise/decimal-safe. Financial journals are balanced and append-only. Use audit/outbox consistency. Never return success before DB commit. Unknown provider result is `UNKNOWN`, not failed.

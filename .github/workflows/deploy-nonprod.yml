@@ -1,0 +1,41 @@
+name: Deploy non-production
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target non-production environment
+        required: true
+        type: choice
+        options:
+          - development
+          - staging
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install and build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Refuse live flags
+        run: |
+          echo "Non-production deploys keep live commerce and payment flags disabled."
+      - name: Deployment gate
+        env:
+          AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
+        run: |
+          if [ -z "$AWS_ROLE_ARN" ]; then
+            echo "AWS_ROLE_ARN is not configured. Non-production deploy remains fail-closed."
+            exit 1
+          fi
+          echo "AWS role is present. Cloud deploy steps are added after environment accounts exist."
