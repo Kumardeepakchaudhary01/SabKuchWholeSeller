@@ -1,7 +1,7 @@
 # Project Progress Tracker
 
 **Updated:** 23 December 2026  
-**Current milestone:** M0 COMPLETED; M1 COMPLETED; M2 COMPLETED; M3 COMPLETED; M4 COMPLETED; M5 COMPLETED; M6 COMPLETED for local acceptance. Live Cognito is not verified.
+**Current milestone:** M0 COMPLETED; M1 COMPLETED; M2 COMPLETED; M3 COMPLETED; M4 COMPLETED; M5 COMPLETED; M6 COMPLETED for local acceptance after architecture correction. Live Cognito is not verified.
 
 This tracker records actual repository status. A design statement or unchecked gate is not implementation evidence. Production readiness and live launch gates are not complete.
 
@@ -15,7 +15,7 @@ This tracker records actual repository status. A design statement or unchecked g
 | M3 | API contracts, errors, idempotency, audit and outbox foundation | COMPLETED | Problem+json, success envelope, idempotency, audit writer, outbox dispatcher, migration `ApiFoundation1730000000003`, and local test evidence below |
 | M4 | Security foundation and identity | COMPLETED | Cognito/local JWT verification, principal mapping, RBAC guards, session revocation, identity migration `IdentityFoundation1730000000004`, and local test evidence below |
 | M5 | Admin Backend-for-Frontend | COMPLETED | Private NestJS Admin API boundary, Admin identity guard, permission-aware navigation, supported overview read model, and local test evidence below |
-| M6 | Buyer/Seller profiles and PostgreSQL RLS | COMPLETED | Buyer/Seller profile tables, principal mapping, transaction-local tenant context, FORCE RLS, and local PostgreSQL isolation evidence below |
+| M6 | Buyer/Seller profiles and PostgreSQL RLS | COMPLETED | Buyer/Seller profile tables, principal mapping, transaction-local tenant context, FORCE RLS, read-only profile GET, role-grant provisioning, and local PostgreSQL isolation evidence below |
 | M7–M22 | Later catalogue, commerce, finance, fulfilment and hardening | NOT STARTED | — |
 
 ## M0 — Scope lock and decision log
@@ -225,6 +225,20 @@ Actual local results from the M3 completion run:
 - [ ] Catalogue, inventory, orders, payments and later commerce slices — DEFERRED
 - [ ] Live Cognito User Pool verification — NOT VERIFIED
 - [ ] Production readiness and live launch gates — NOT COMPLETE
+
+### M6 architecture correction
+
+**Status:** COMPLETED for the M6 architecture and security review. Historical M6 report `docs/milestones/M6_BUYER_SELLER_PROFILES_RLS_REPORT.md` is unchanged. Correction evidence is in `docs/milestones/M6_ARCHITECTURE_CORRECTION_REPORT.md`.
+
+- [x] `GET /buyers/me` and `GET /sellers/me` are read-only
+- [x] Buyer/Seller profiles provisioned in the authorized role-grant transaction
+- [x] Missing profile returns `PROFILE.NOT_PROVISIONED`
+- [x] Ordinary PATCH cannot change Buyer status or Seller lifecycle
+- [x] Worker profile-table privileges revoked
+- [x] Runtime history/audit UPDATE and DELETE denied on PostgreSQL
+- [x] Migration `ProfileProvisioningCorrection1730000000006`
+
+Correction validation: `pnpm format` / `format:check` / `lint` / `typecheck` / `build` passed; `pnpm test:unit` domain-kernel 8, backend 34, observability 1; `pnpm test:migrations` 1 passed; `pnpm test:integration` 48 passed; `pnpm test:e2e` 8 passed; `pnpm secret:scan` passed.
 
 ## Next allowed work
 

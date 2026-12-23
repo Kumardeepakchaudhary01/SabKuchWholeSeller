@@ -302,17 +302,92 @@ describe('M6 PostgreSQL RLS isolation', () => {
     }
   });
 
-  it('denies worker reads without tenant context', async () => {
+  it('denies worker access to profile tables', async () => {
     const worker = new Client({ connectionString: workerUrl() });
     await worker.connect();
     try {
-      await worker.query('BEGIN');
-      const rows = await worker.query(`SELECT seller_id FROM seller.seller_profile`);
-      expect(rows.rows).toHaveLength(0);
-      await worker.query('ROLLBACK');
+      await expect(worker.query(`SELECT seller_id FROM seller.seller_profile`)).rejects.toThrow(
+        /permission denied/i,
+      );
+      await expect(worker.query(`SELECT buyer_id FROM buyer.buyer_profile`)).rejects.toThrow(
+        /permission denied/i,
+      );
+      await expect(
+        worker.query(`SELECT seller_status_history_id FROM seller.seller_status_history`),
+      ).rejects.toThrow(/permission denied/i);
     } finally {
       await worker.end();
     }
+  });
+
+  it('rejects invalid Buyer status and runtime history or audit mutation', async () => {
+    await withApi(async (client) => {
+      await client.query('BEGIN');
+      await setBuyerContext(client, buyerAUser, buyerAId);
+      await expect(
+        client.query(
+          `UPDATE buyer.buyer_profile SET profile_status = 'DELETED' WHERE buyer_id = $1`,
+          [buyerAId],
+        ),
+      ).rejects.toThrow();
+      await client.query('ROLLBACK');
+
+      await client.query('BEGIN');
+      await setBuyerContext(client, buyerAUser, buyerAId);
+      await expect(
+        client.query(
+          `UPDATE buyer.buyer_profile SET profile_status = 'ACTIVE' WHERE buyer_id = $1`,
+          [buyerAId],
+        ),
+      ).rejects.toThrow(/permission denied/i);
+      await client.query('ROLLBACK');
+
+      await client.query('BEGIN');
+      await setSellerContext(client, sellerAUser, sellerAId);
+      await expect(
+        client.query(
+          `UPDATE seller.seller_profile SET lifecycle_state = 'APPROVED' WHERE seller_id = $1`,
+          [sellerAId],
+        ),
+      ).rejects.toThrow(/permission denied/i);
+      await client.query('ROLLBACK');
+
+      await client.query('BEGIN');
+      await setSellerContext(client, sellerAUser, sellerAId);
+      await expect(
+        client.query(
+          `INSERT INTO seller.seller_status_history (
+             seller_status_history_id, seller_id, prior_state, new_state, actor_user_id, reason_code
+           ) VALUES ($1, $2, 'DRAFT', 'NOT_A_STATE', $3, 'TEST')`,
+          [createUuidV7(), sellerAId, sellerAUser],
+        ),
+      ).rejects.toThrow();
+      await client.query('ROLLBACK');
+
+      await client.query('BEGIN');
+      await setSellerContext(client, sellerAUser, sellerAId);
+      await expect(
+        client.query(
+          `UPDATE seller.seller_status_history SET reason_code = 'TAMPER' WHERE seller_id = $1`,
+          [sellerAId],
+        ),
+      ).rejects.toThrow();
+      await client.query('ROLLBACK');
+
+      await client.query('BEGIN');
+      await setSellerContext(client, sellerAUser, sellerAId);
+      await expect(
+        client.query(`DELETE FROM seller.seller_status_history WHERE seller_id = $1`, [sellerAId]),
+      ).rejects.toThrow();
+      await client.query('ROLLBACK');
+
+      await expect(client.query(`UPDATE audit.audit_event SET outcome = 'TAMPER'`)).rejects.toThrow(
+        /append-only|permission denied/i,
+      );
+      await expect(client.query(`DELETE FROM audit.audit_event`)).rejects.toThrow(
+        /append-only|permission denied/i,
+      );
+    });
   });
 });
 

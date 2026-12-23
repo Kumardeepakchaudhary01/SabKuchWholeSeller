@@ -1,5 +1,3 @@
-import { createUuidV7 } from '@sabkuch/domain-kernel';
-
 import { ApiException } from '../../../common/http/api-exception';
 import type { TypeOrmUnitOfWork } from '../../../infrastructure/database/typeorm-unit-of-work';
 import type { AuditWriter } from '../../platform/application/audit-writer.service';
@@ -25,50 +23,25 @@ export class GetBuyerProfileUseCase {
   constructor(
     private readonly profiles: BuyerProfileRepository,
     private readonly unitOfWork: TypeOrmUnitOfWork,
-    private readonly audit: AuditWriter,
   ) {}
 
-  async execute(
-    principal: RequestPrincipal,
-    context: ProfileAuditContext,
-  ): Promise<BuyerProfileResponse> {
+  async execute(principal: RequestPrincipal): Promise<BuyerProfileResponse> {
     assertBuyerPrincipal(principal);
     return this.unitOfWork.runInTransaction(async () => {
       await this.unitOfWork.setTenantContext({
         userId: principal.userId,
         actorRef: principal.userId,
       });
-      let profile = await this.profiles.findByUserId(principal.userId);
+      const profile = await this.profiles.findByUserId(principal.userId);
       if (!profile) {
-        profile = await createBuyerProfile(this.profiles, principal.userId);
-        await this.unitOfWork.setTenantContext({
-          userId: principal.userId,
-          actorRef: principal.userId,
-          buyerId: profile.buyerId,
-        });
-        await this.audit.append({
-          eventType: 'buyer.profile.created',
-          actorId: principal.userId,
-          actorRole: 'BUYER',
-          action: 'CREATE',
-          targetType: 'buyer.buyer_profile',
-          targetId: profile.buyerId,
-          tenantId: profile.buyerId,
-          purposeCode: 'BUYER_PROFILE',
-          reasonCode: 'PROFILE_BOOTSTRAP',
-          requestId: context.requestId,
-          correlationId: context.correlationId,
-          traceId: context.traceId,
-          outcome: 'SUCCESS',
-        });
-      } else {
-        assertBuyerProfileUsable(profile);
-        await this.unitOfWork.setTenantContext({
-          userId: principal.userId,
-          actorRef: principal.userId,
-          buyerId: profile.buyerId,
-        });
+        throw profileNotProvisioned();
       }
+      assertBuyerProfileUsable(profile);
+      await this.unitOfWork.setTenantContext({
+        userId: principal.userId,
+        actorRef: principal.userId,
+        buyerId: profile.buyerId,
+      });
       return toBuyerResponse(profile);
     });
   }
@@ -94,7 +67,7 @@ export class UpdateBuyerProfileUseCase {
       });
       const current = await this.profiles.findByUserId(principal.userId);
       if (!current) {
-        throw profileNotFound();
+        throw profileNotProvisioned();
       }
       assertBuyerProfileUsable(current);
       if (current.version !== input.version) {
@@ -105,13 +78,9 @@ export class UpdateBuyerProfileUseCase {
         actorRef: principal.userId,
         buyerId: current.buyerId,
       });
-      const nextDisplayName =
-        input.displayName === undefined ? current.displayName : input.displayName;
       const next: BuyerProfileRecord = {
         ...current,
-        displayName: nextDisplayName,
-        profileStatus:
-          nextDisplayName && nextDisplayName.trim().length > 0 ? 'ACTIVE' : current.profileStatus,
+        displayName: input.displayName === undefined ? current.displayName : input.displayName,
         version: current.version + 1,
         updatedAt: new Date(),
       };
@@ -143,43 +112,6 @@ export class UpdateBuyerProfileUseCase {
   }
 }
 
-async function createBuyerProfile(
-  profiles: BuyerProfileRepository,
-  userId: string,
-): Promise<BuyerProfileRecord> {
-  const now = new Date();
-  const profile: BuyerProfileRecord = {
-    buyerId: createUuidV7(now.getTime()),
-    userId,
-    displayName: null,
-    profileStatus: 'INCOMPLETE',
-    businessProfileComplete: false,
-    version: 1,
-    createdAt: now,
-    updatedAt: now,
-  };
-  try {
-    await profiles.insert(profile);
-    return profile;
-  } catch (error) {
-    if (isUniqueViolation(error)) {
-      const existing = await profiles.findByUserId(userId);
-      if (existing) {
-        return existing;
-      }
-    }
-    throw error;
-  }
-}
-
-function isUniqueViolation(error: unknown): boolean {
-  if (typeof error !== 'object' || error === null) {
-    return false;
-  }
-  const candidate = error as { code?: string; driverError?: { code?: string } };
-  return candidate.code === '23505' || candidate.driverError?.code === '23505';
-}
-
 function assertBuyerPrincipal(principal: RequestPrincipal): void {
   if (principal.identityKind !== 'MOBILE' || !principal.availableRoles.includes('BUYER')) {
     throw forbidden();
@@ -202,10 +134,10 @@ function toBuyerResponse(profile: BuyerProfileRecord): BuyerProfileResponse {
   };
 }
 
-function profileNotFound(): ApiException {
+function profileNotProvisioned(): ApiException {
   return new ApiException({
     status: 404,
-    code: 'RESOURCE.NOT_FOUND',
+    code: 'PROFILE.NOT_PROVISIONED',
     title: 'Not found',
     detail: 'The requested resource was not found.',
     errorClass: 'NOT_FOUND',

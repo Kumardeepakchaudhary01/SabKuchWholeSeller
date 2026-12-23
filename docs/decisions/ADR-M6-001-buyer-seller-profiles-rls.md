@@ -17,8 +17,9 @@ The LLD Seller RLS example assumes `seller_id` is already known. `/sellers/me` m
 4. Resolve tenant context only from the verified principal and owned profile. Set `app.user_id`, optional `app.buyer_id`/`app.seller_id`, and `app.actor_ref` with `set_config(..., true)` inside the active Unit of Work transaction.
 5. Profile RLS requires `app.user_id` so a principal can load only its own row. When `app.buyer_id` or `app.seller_id` is also set, the tenant column must match. History rows require `app.seller_id`.
 6. Apply FORCE RLS. Runtime roles remain non-owner, non-superuser and non-BYPASSRLS. Admin APIs do not receive a bypass policy. Future Admin Seller access must set a specific verified `seller_id` after RBAC.
-7. First authorized `GET` may create the caller's missing profile (`INCOMPLETE` Buyer or `DRAFT` Seller) because the LLD has no profile-create route. Buyer statuses `INCOMPLETE | ACTIVE | SUSPENDED` are an M6 engineering foundation, not a legal or tax rule.
+7. HTTP `GET` is read-only. Buyer and Seller profiles are created only inside the authorized M4 role-grant transaction. Buyer profiles start as `INCOMPLETE`. Seller profiles start as `DRAFT` and Seller grant approval remains a separate fail-closed workflow. Missing profiles return `404 PROFILE.NOT_PROVISIONED`. Buyer statuses `INCOMPLETE | ACTIVE | SUSPENDED` are an M6 engineering foundation, not a legal or tax rule.
 8. Omit legal name, GST, PAN, bank and address fields from M6. Those remain later onboarding work.
+9. `sabkuch_worker` has no M6 profile-table privileges. `sabkuch_api` may update only non-privileged profile display columns.
 
 ## Consequences
 
@@ -27,3 +28,4 @@ The LLD Seller RLS example assumes `seller_id` is already known. `/sellers/me` m
 - Pooled connections cannot keep tenant context after commit or rollback.
 - Admin profile management remains unimplemented and fail-closed.
 - Cross-schema FKs from profile tables to `identity.user_profile` are accepted as a documented exception.
+- The original M6 local implementation created missing profiles on first authorized GET. That side effect was withdrawn by the M6 architecture correction. See `docs/milestones/M6_ARCHITECTURE_CORRECTION_REPORT.md`.

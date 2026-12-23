@@ -23,12 +23,9 @@ import { SellerController } from './presentation/seller.controller';
     },
     {
       provide: GetSellerProfileUseCase,
-      inject: [SELLER_PROFILE_REPOSITORY, TypeOrmUnitOfWork, AuditWriter],
-      useFactory: (
-        profiles: TypeOrmSellerProfileRepository,
-        unitOfWork: TypeOrmUnitOfWork,
-        audit: AuditWriter,
-      ) => new GetSellerProfileUseCase(profiles, unitOfWork, audit),
+      inject: [SELLER_PROFILE_REPOSITORY, TypeOrmUnitOfWork],
+      useFactory: (profiles: TypeOrmSellerProfileRepository, unitOfWork: TypeOrmUnitOfWork) =>
+        new GetSellerProfileUseCase(profiles, unitOfWork),
     },
     {
       provide: UpdateSellerProfileUseCase,

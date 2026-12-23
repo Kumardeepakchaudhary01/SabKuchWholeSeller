@@ -35,6 +35,14 @@ class MemorySellerProfiles implements SellerProfileRepository {
     this.rows.set(profile.sellerId, profile);
   }
 
+  async insertIfAbsent(profile: SellerProfileRecord): Promise<boolean> {
+    if ([...this.rows.values()].some((row) => row.userId === profile.userId)) {
+      return false;
+    }
+    this.rows.set(profile.sellerId, profile);
+    return true;
+  }
+
   async update(profile: SellerProfileRecord): Promise<void> {
     this.rows.set(profile.sellerId, profile);
   }
@@ -51,47 +59,54 @@ function unitOfWork() {
   };
 }
 
+function seedSeller(profiles: MemorySellerProfiles): SellerProfileRecord {
+  const profile: SellerProfileRecord = {
+    sellerId: '01900000-0000-7000-8000-00000000s001',
+    userId: sellerPrincipal().userId,
+    displayName: null,
+    entityType: null,
+    lifecycleState: 'DRAFT',
+    version: 1,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  };
+  profiles.rows.set(profile.sellerId, profile);
+  return profile;
+}
+
 describe('Seller profile use cases', () => {
-  it('bootstraps a DRAFT Seller profile for the authenticated principal', async () => {
+  it('returns the provisioned Seller profile without creating history', async () => {
     const profiles = new MemorySellerProfiles();
-    const uow = unitOfWork();
-    const audit = { append: jest.fn(async () => 'audit') };
-    const result = await new GetSellerProfileUseCase(
-      profiles,
-      uow as never,
-      audit as never,
-    ).execute(sellerPrincipal(), context);
+    seedSeller(profiles);
+    const result = await new GetSellerProfileUseCase(profiles, unitOfWork() as never).execute(
+      sellerPrincipal(),
+    );
     expect(result.lifecycleState).toBe('DRAFT');
-    expect(result.sellerAccessApproved).toBe(true);
-    expect(profiles.history).toEqual(['DRAFT']);
+    expect(profiles.history).toEqual([]);
+  });
+
+  it('returns not provisioned when the Seller profile is missing', async () => {
+    const profiles = new MemorySellerProfiles();
+    await expect(
+      new GetSellerProfileUseCase(profiles, unitOfWork() as never).execute(sellerPrincipal()),
+    ).rejects.toMatchObject({ code: 'PROFILE.NOT_PROVISIONED' });
+    expect(profiles.rows.size).toBe(0);
   });
 
   it('rejects Buyer principals', async () => {
-    const useCase = new GetSellerProfileUseCase(
-      new MemorySellerProfiles(),
-      unitOfWork() as never,
-      { append: jest.fn() } as never,
-    );
+    const useCase = new GetSellerProfileUseCase(new MemorySellerProfiles(), unitOfWork() as never);
     await expect(
-      useCase.execute(
-        sellerPrincipal({ availableRoles: ['BUYER'], sellerAccessApproved: false }),
-        context,
-      ),
+      useCase.execute(sellerPrincipal({ availableRoles: ['BUYER'], sellerAccessApproved: false })),
     ).rejects.toEqual(forbidden());
   });
 
   it('updates display fields without changing lifecycle state', async () => {
     const profiles = new MemorySellerProfiles();
-    const uow = unitOfWork();
+    seedSeller(profiles);
     const audit = { append: jest.fn(async () => 'audit') };
-    await new GetSellerProfileUseCase(profiles, uow as never, audit as never).execute(
-      sellerPrincipal(),
-      context,
-    );
-    const current = await profiles.findByUserId(sellerPrincipal().userId);
     const updated = await new UpdateSellerProfileUseCase(
       profiles,
-      uow as never,
+      unitOfWork() as never,
       audit as never,
     ).execute(
       sellerPrincipal(),
@@ -100,6 +115,6 @@ describe('Seller profile use cases', () => {
     );
     expect(updated.displayName).toBe('Mill A');
     expect(updated.lifecycleState).toBe('DRAFT');
-    expect(updated.version).toBe(current!.version + 1);
+    expect(updated.version).toBe(2);
   });
 });

@@ -68,7 +68,7 @@ Canonical M6 profile routes:
 - `GET /api/v1/sellers/me`
 - `PATCH /api/v1/sellers/me`
 
-These routes derive ownership from the authenticated principal. They do not accept `userId`, `buyerId`, `sellerId` or tenant identifiers from the client. Buyer routes require an active `BUYER` role. Seller routes require an active `SELLER` role and an approved Seller grant. `PATCH` requires `Idempotency-Key` and the current `version`. Do not publish aliases such as `/buyer/me/profile` or `/seller/me/profile`.
+These routes derive ownership from the authenticated principal. They do not accept `userId`, `buyerId`, `sellerId` or tenant identifiers from the client. Buyer routes require an active `BUYER` role. Seller routes require an active `SELLER` role and an approved Seller grant. `GET` is read-only: an existing profile is returned, and a missing profile returns `404` with code `PROFILE.NOT_PROVISIONED`. Profiles are created only by the authorized role-grant provisioning workflow. `PATCH` requires `Idempotency-Key` and the current `version`, and cannot change Buyer `profileStatus` or Seller `lifecycleState`. Do not publish aliases such as `/buyer/me/profile` or `/seller/me/profile`.
 
 ## Admin API boundary
 

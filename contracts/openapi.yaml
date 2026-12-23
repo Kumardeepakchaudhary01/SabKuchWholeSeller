@@ -238,6 +238,7 @@ paths:
       tags: [Buyer]
       operationId: getBuyerMe
       summary: Get the authenticated Buyer profile
+      description: Read-only. Does not create a missing profile. Missing profiles return PROFILE.NOT_PROVISIONED.
       security:
         - CognitoBearer: []
       responses:
@@ -253,6 +254,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ProfileNotProvisioned'
     patch:
       tags: [Buyer]
       operationId: updateBuyerMe
@@ -280,6 +283,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ProfileNotProvisioned'
         '409':
           description: Stale profile version
   /sellers/me:
@@ -287,6 +292,7 @@ paths:
       tags: [Seller]
       operationId: getSellerMe
       summary: Get the authenticated approved Seller profile
+      description: Read-only. Does not create a missing profile. Missing profiles return PROFILE.NOT_PROVISIONED.
       security:
         - CognitoBearer: []
       responses:
@@ -302,6 +308,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ProfileNotProvisioned'
     patch:
       tags: [Seller]
       operationId: updateSellerMe
@@ -329,6 +337,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ProfileNotProvisioned'
         '409':
           description: Stale profile version
 components:
@@ -357,6 +367,12 @@ components:
             $ref: '#/components/schemas/ProblemDetails'
     Forbidden:
       description: Authenticated but not permitted
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    ProfileNotProvisioned:
+      description: The authenticated principal has no provisioned Buyer or Seller profile
       content:
         application/problem+json:
           schema:

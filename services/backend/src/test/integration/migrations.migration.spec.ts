@@ -58,6 +58,7 @@ describe('TypeORM migrations', () => {
         'ApiFoundation1730000000003',
         'IdentityFoundation1730000000004',
         'ProfileRlsFoundation1730000000005',
+        'ProfileProvisioningCorrection1730000000006',
       ]);
       expect(await dataSource.showMigrations()).toBe(false);
 
@@ -70,7 +71,7 @@ describe('TypeORM migrations', () => {
         const missing = await afterRollback.query(
           `SELECT to_regclass('buyer.buyer_profile') AS buyer, to_regclass('identity.user_profile') AS identity, to_regclass('platform.consumer_inbox') AS inbox, to_regclass('platform.outbox_event') AS outbox, to_regclass('platform.schema_bootstrap') AS bootstrap`,
         );
-        expect(missing.rows[0]?.buyer).toBeNull();
+        expect(missing.rows[0]?.buyer).toMatch(/buyer_profile$/);
         expect(missing.rows[0]?.identity).toMatch(/user_profile$/);
         expect(missing.rows[0]?.inbox).toMatch(/consumer_inbox$/);
         expect(missing.rows[0]?.outbox).toMatch(/outbox_event$/);

@@ -7,6 +7,8 @@ import { TypeOrmIdentityRepository } from '../../infrastructure/database/reposit
 import { TypeOrmUnitOfWork } from '../../infrastructure/database/typeorm-unit-of-work';
 import { PlatformModule } from '../platform/platform.module';
 import { AuditWriter } from '../platform/application/audit-writer.service';
+import { ProfileProvisioningModule } from '../profile-provisioning/profile-provisioning.module';
+import { PROFILE_PROVISIONER, type ProfileProvisioner } from './domain/profile-provisioner.port';
 import { IdentityAdminService } from './application/identity-admin.service';
 import {
   GetMeUseCase,
@@ -27,7 +29,7 @@ import { PermissionGuard } from './presentation/permission.guard';
 import { SessionGuard } from './presentation/session.guard';
 
 @Module({
-  imports: [DatabaseModule, PlatformModule],
+  imports: [DatabaseModule, PlatformModule, ProfileProvisioningModule],
   controllers: [IdentityController],
   providers: [
     TypeOrmIdentityRepository,
@@ -86,12 +88,13 @@ import { SessionGuard } from './presentation/session.guard';
     },
     {
       provide: IdentityAdminService,
-      inject: [IDENTITY_REPOSITORY, AuditWriter, TypeOrmUnitOfWork],
+      inject: [IDENTITY_REPOSITORY, AuditWriter, TypeOrmUnitOfWork, PROFILE_PROVISIONER],
       useFactory: (
         identity: TypeOrmIdentityRepository,
         audit: AuditWriter,
         unitOfWork: TypeOrmUnitOfWork,
-      ) => new IdentityAdminService(identity, audit, unitOfWork),
+        profiles: ProfileProvisioner,
+      ) => new IdentityAdminService(identity, audit, unitOfWork, profiles),
     },
     JwtAuthGuard,
     SessionGuard,

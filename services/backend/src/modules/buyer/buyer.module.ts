@@ -23,12 +23,9 @@ import { BuyerController } from './presentation/buyer.controller';
     },
     {
       provide: GetBuyerProfileUseCase,
-      inject: [BUYER_PROFILE_REPOSITORY, TypeOrmUnitOfWork, AuditWriter],
-      useFactory: (
-        profiles: TypeOrmBuyerProfileRepository,
-        unitOfWork: TypeOrmUnitOfWork,
-        audit: AuditWriter,
-      ) => new GetBuyerProfileUseCase(profiles, unitOfWork, audit),
+      inject: [BUYER_PROFILE_REPOSITORY, TypeOrmUnitOfWork],
+      useFactory: (profiles: TypeOrmBuyerProfileRepository, unitOfWork: TypeOrmUnitOfWork) =>
+        new GetBuyerProfileUseCase(profiles, unitOfWork),
     },
     {
       provide: UpdateBuyerProfileUseCase,

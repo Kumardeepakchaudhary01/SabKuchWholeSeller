@@ -23,6 +23,7 @@ import { PlatformFoundation1730000000002 } from './migrations/1730000000002-Plat
 import { ApiFoundation1730000000003 } from './migrations/1730000000003-ApiFoundation';
 import { IdentityFoundation1730000000004 } from './migrations/1730000000004-IdentityFoundation';
 import { ProfileRlsFoundation1730000000005 } from './migrations/1730000000005-ProfileRlsFoundation';
+import { ProfileProvisioningCorrection1730000000006 } from './migrations/1730000000006-ProfileProvisioningCorrection';
 
 export interface TypeOrmConnectionConfig {
   databaseUrl: string;
@@ -77,6 +78,7 @@ export function createTypeOrmOptions(
       ApiFoundation1730000000003,
       IdentityFoundation1730000000004,
       ProfileRlsFoundation1730000000005,
+      ProfileProvisioningCorrection1730000000006,
     ],
     migrationsTableName: 'typeorm_migrations',
     extra: {

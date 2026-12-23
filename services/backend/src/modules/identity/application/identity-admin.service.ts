@@ -3,6 +3,7 @@ import { createUuidV7 } from '@sabkuch/domain-kernel';
 import type { UnitOfWork } from '../../../infrastructure/database/unit-of-work';
 import type { AuditWriter } from '../../platform/application/audit-writer.service';
 import type { IdentityRepository } from '../domain/identity.ports';
+import type { ProfileProvisioner } from '../domain/profile-provisioner.port';
 import type {
   IdentityKind,
   IdentityStatus,
@@ -25,6 +26,7 @@ export class IdentityAdminService {
     private readonly identity: IdentityRepository,
     private readonly audit: AuditWriter,
     private readonly unitOfWork: UnitOfWork,
+    private readonly profiles: ProfileProvisioner,
   ) {}
 
   async createPrincipal(input: {
@@ -117,6 +119,16 @@ export class IdentityAdminService {
         expiresAt: null,
         version: 1,
       });
+      const provisionContext = {
+        ...input.context,
+        actorId: input.actor.userId,
+      };
+      if (input.roleCode === 'BUYER') {
+        await this.profiles.ensureBuyerProfile(input.targetUserId, provisionContext);
+      }
+      if (input.roleCode === 'SELLER') {
+        await this.profiles.ensureSellerProfile(input.targetUserId, provisionContext);
+      }
       await this.audit.append({
         eventType: 'identity.role_grant.changed',
         actorId: input.context.actorId,

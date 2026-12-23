@@ -30,22 +30,34 @@ export class TypeOrmBuyerProfileRepository implements BuyerProfileRepository {
   }
 
   async insert(profile: BuyerProfileRecord): Promise<void> {
-    await this.query(
-      `INSERT INTO buyer.buyer_profile (
-         buyer_id, user_id, display_name, profile_status, business_profile_complete,
-         version, created_at, updated_at
-       ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
-      [
-        profile.buyerId,
-        profile.userId,
-        profile.displayName,
-        profile.profileStatus,
-        profile.businessProfileComplete,
-        profile.version,
-        profile.createdAt,
-        profile.updatedAt,
-      ],
-    );
+    const inserted = await this.insertIfAbsent(profile);
+    if (!inserted) {
+      throw new Error('BUYER_PROFILE_ALREADY_EXISTS');
+    }
+  }
+
+  async insertIfAbsent(profile: BuyerProfileRecord): Promise<boolean> {
+    const rows = returningRows(
+      await this.query(
+        `INSERT INTO buyer.buyer_profile (
+           buyer_id, user_id, display_name, profile_status, business_profile_complete,
+           version, created_at, updated_at
+         ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+         ON CONFLICT (user_id) DO NOTHING
+         RETURNING buyer_id`,
+        [
+          profile.buyerId,
+          profile.userId,
+          profile.displayName,
+          profile.profileStatus,
+          profile.businessProfileComplete,
+          profile.version,
+          profile.createdAt,
+          profile.updatedAt,
+        ],
+      ),
+    ) as Array<{ buyer_id: string }>;
+    return rows.length === 1;
   }
 
   async update(profile: BuyerProfileRecord): Promise<void> {
@@ -53,17 +65,13 @@ export class TypeOrmBuyerProfileRepository implements BuyerProfileRepository {
       await this.query(
         `UPDATE buyer.buyer_profile
          SET display_name = $2,
-             profile_status = $3,
-             business_profile_complete = $4,
-             version = $5,
-             updated_at = $6
-         WHERE buyer_id = $1 AND version = $7
+             version = $3,
+             updated_at = $4
+         WHERE buyer_id = $1 AND version = $5
          RETURNING buyer_id`,
         [
           profile.buyerId,
           profile.displayName,
-          profile.profileStatus,
-          profile.businessProfileComplete,
           profile.version,
           profile.updatedAt,
           profile.version - 1,

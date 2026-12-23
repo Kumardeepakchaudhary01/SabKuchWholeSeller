@@ -46,6 +46,8 @@ M3 extends `platform.idempotency_record` with `correlation_id` and `response_bod
 
 M6 adds `buyer.buyer_profile`, `seller.seller_profile` and `seller.seller_status_history` through migration `ProfileRlsFoundation1730000000005`. Each profile has a unique `user_id` foreign key to `identity.user_profile`. That cross-schema FK is a documented exception required to bind business profiles to the M4 principal. Runtime roles `sabkuch_api` and `sabkuch_worker` are not table owners, superusers or `BYPASSRLS`. Profile tables use `ENABLE` and `FORCE ROW LEVEL SECURITY`. Tenant context is set only with transaction-local `set_config(..., true)` for `app.user_id`, `app.buyer_id`, `app.seller_id` and `app.actor_ref`. Missing context returns no tenant rows. Admin has no blanket RLS bypass.
 
+Migration `ProfileProvisioningCorrection1730000000006` revokes all worker privileges on the profile tables, because M6 has no worker profile operation. `sabkuch_api` keeps `SELECT`/`INSERT` and column-level `UPDATE` on display fields, `version` and `updated_at` only. Buyer `profile_status` is constrained to `INCOMPLETE | ACTIVE | SUSPENDED`. Seller lifecycle and status-history states are constrained to the LLD Seller lifecycle values. `seller.seller_status_history` remains append-only for runtime roles through revoked `UPDATE`/`DELETE` plus a database trigger. Profile rows are inserted only by the role-grant provisioning transaction.
+
 ## High-risk constraints to implement explicitly
 
 - One quote may be consumed by at most one parent order.

@@ -27,9 +27,8 @@ export class SellerController {
   async getOwnProfile(
     @CurrentPrincipal() principal: RequestPrincipal,
     @Query() _query: EmptyQueryDto,
-    @Req() request: Request & { [REQUEST_CONTEXT_KEY]?: RequestContext },
   ) {
-    return this.getProfile.execute(principal, auditContext(request));
+    return this.getProfile.execute(principal);
   }
 
   @Patch('me')

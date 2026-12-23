@@ -34,6 +34,14 @@ class MemoryBuyerProfiles implements BuyerProfileRepository {
     this.rows.set(profile.buyerId, profile);
   }
 
+  async insertIfAbsent(profile: BuyerProfileRecord): Promise<boolean> {
+    if ([...this.rows.values()].some((row) => row.userId === profile.userId)) {
+      return false;
+    }
+    this.rows.set(profile.buyerId, profile);
+    return true;
+  }
+
   async update(profile: BuyerProfileRecord): Promise<void> {
     this.rows.set(profile.buyerId, profile);
   }
@@ -46,60 +54,63 @@ function unitOfWork() {
   };
 }
 
-describe('Buyer profile use cases', () => {
-  it('bootstraps the authenticated Buyer profile and ignores client identity', async () => {
-    const profiles = new MemoryBuyerProfiles();
-    const uow = unitOfWork();
-    const audit = { append: jest.fn(async () => 'audit') };
-    const useCase = new GetBuyerProfileUseCase(profiles, uow as never, audit as never);
+function seedBuyer(profiles: MemoryBuyerProfiles): BuyerProfileRecord {
+  const profile: BuyerProfileRecord = {
+    buyerId: '01900000-0000-7000-8000-00000000b001',
+    userId: buyerPrincipal().userId,
+    displayName: null,
+    profileStatus: 'INCOMPLETE',
+    businessProfileComplete: false,
+    version: 1,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  };
+  profiles.rows.set(profile.buyerId, profile);
+  return profile;
+}
 
-    const result = await useCase.execute(buyerPrincipal(), context);
+describe('Buyer profile use cases', () => {
+  it('returns the provisioned Buyer profile without creating one', async () => {
+    const profiles = new MemoryBuyerProfiles();
+    seedBuyer(profiles);
+    const uow = unitOfWork();
+    const result = await new GetBuyerProfileUseCase(profiles, uow as never).execute(
+      buyerPrincipal(),
+    );
     expect(result.profileStatus).toBe('INCOMPLETE');
-    expect(result.displayName).toBeNull();
-    expect(uow.setTenantContext).toHaveBeenCalledWith(
-      expect.objectContaining({ userId: '01900000-0000-7000-8000-00000000buy1' }),
-    );
-    expect(audit.append).toHaveBeenCalledWith(
-      expect.objectContaining({ eventType: 'buyer.profile.created' }),
-    );
+    expect(profiles.rows.size).toBe(1);
+  });
+
+  it('returns not provisioned when the Buyer profile is missing', async () => {
+    const profiles = new MemoryBuyerProfiles();
+    await expect(
+      new GetBuyerProfileUseCase(profiles, unitOfWork() as never).execute(buyerPrincipal()),
+    ).rejects.toMatchObject({ code: 'PROFILE.NOT_PROVISIONED' });
+    expect(profiles.rows.size).toBe(0);
   });
 
   it('rejects Seller or Admin principals', async () => {
-    const useCase = new GetBuyerProfileUseCase(
-      new MemoryBuyerProfiles(),
-      unitOfWork() as never,
-      { append: jest.fn() } as never,
-    );
+    const useCase = new GetBuyerProfileUseCase(new MemoryBuyerProfiles(), unitOfWork() as never);
     await expect(
-      useCase.execute(
-        buyerPrincipal({ availableRoles: ['SELLER'], identityKind: 'MOBILE' }),
-        context,
-      ),
+      useCase.execute(buyerPrincipal({ availableRoles: ['SELLER'], identityKind: 'MOBILE' })),
     ).rejects.toEqual(forbidden());
     await expect(
-      useCase.execute(
-        buyerPrincipal({ identityKind: 'ADMIN', availableRoles: ['ADMIN'] }),
-        context,
-      ),
+      useCase.execute(buyerPrincipal({ identityKind: 'ADMIN', availableRoles: ['ADMIN'] })),
     ).rejects.toEqual(forbidden());
   });
 
-  it('updates display name with optimistic versioning', async () => {
+  it('updates display name without changing profile status', async () => {
     const profiles = new MemoryBuyerProfiles();
+    seedBuyer(profiles);
     const uow = unitOfWork();
     const audit = { append: jest.fn(async () => 'audit') };
-    await new GetBuyerProfileUseCase(profiles, uow as never, audit as never).execute(
-      buyerPrincipal(),
-      context,
-    );
-    const current = await profiles.findByUserId(buyerPrincipal().userId);
     const updated = await new UpdateBuyerProfileUseCase(
       profiles,
       uow as never,
       audit as never,
-    ).execute(buyerPrincipal(), { displayName: 'Shop A', version: current!.version }, context);
+    ).execute(buyerPrincipal(), { displayName: 'Shop A', version: 1 }, context);
     expect(updated.displayName).toBe('Shop A');
-    expect(updated.profileStatus).toBe('ACTIVE');
+    expect(updated.profileStatus).toBe('INCOMPLETE');
     expect(updated.version).toBe(2);
   });
 });

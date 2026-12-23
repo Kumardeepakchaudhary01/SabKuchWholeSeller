@@ -31,22 +31,34 @@ export class TypeOrmSellerProfileRepository implements SellerProfileRepository {
   }
 
   async insert(profile: SellerProfileRecord): Promise<void> {
-    await this.query(
-      `INSERT INTO seller.seller_profile (
-         seller_id, user_id, display_name, entity_type, lifecycle_state,
-         version, created_at, updated_at
-       ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
-      [
-        profile.sellerId,
-        profile.userId,
-        profile.displayName,
-        profile.entityType,
-        profile.lifecycleState,
-        profile.version,
-        profile.createdAt,
-        profile.updatedAt,
-      ],
-    );
+    const inserted = await this.insertIfAbsent(profile);
+    if (!inserted) {
+      throw new Error('SELLER_PROFILE_ALREADY_EXISTS');
+    }
+  }
+
+  async insertIfAbsent(profile: SellerProfileRecord): Promise<boolean> {
+    const rows = returningRows(
+      await this.query(
+        `INSERT INTO seller.seller_profile (
+           seller_id, user_id, display_name, entity_type, lifecycle_state,
+           version, created_at, updated_at
+         ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+         ON CONFLICT (user_id) DO NOTHING
+         RETURNING seller_id`,
+        [
+          profile.sellerId,
+          profile.userId,
+          profile.displayName,
+          profile.entityType,
+          profile.lifecycleState,
+          profile.version,
+          profile.createdAt,
+          profile.updatedAt,
+        ],
+      ),
+    ) as Array<{ seller_id: string }>;
+    return rows.length === 1;
   }
 
   async update(profile: SellerProfileRecord): Promise<void> {

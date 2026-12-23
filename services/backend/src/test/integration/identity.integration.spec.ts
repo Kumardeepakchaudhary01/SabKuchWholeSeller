@@ -23,7 +23,7 @@ const issuer = 'https://auth.local.sabkuch.invalid';
 const mobileClientId = 'sabkuch-local-mobile';
 const adminClientId = 'sabkuch-local-admin';
 const systemActor = {
-  userId: '01900000-0000-7000-8000-00000000adm0',
+  userId: '01900000-0000-7000-8000-00000000ad00',
   permissions: ['admin.access.manage', 'admin.seller.review'],
 };
 const auditContext = {

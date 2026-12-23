@@ -14,6 +14,7 @@ export interface BuyerProfileRecord {
 export interface BuyerProfileRepository {
   findByUserId(userId: string): Promise<BuyerProfileRecord | null>;
   insert(profile: BuyerProfileRecord): Promise<void>;
+  insertIfAbsent(profile: BuyerProfileRecord): Promise<boolean>;
   update(profile: BuyerProfileRecord): Promise<void>;
 }
 

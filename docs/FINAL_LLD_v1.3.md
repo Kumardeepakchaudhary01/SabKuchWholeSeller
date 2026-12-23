@@ -332,6 +332,8 @@ Before quote creation, the backend verifies serviceability and mandatory OBD cap
 
 The UI may show a profile-completion indicator, but incomplete optional profile fields must not block unrelated browsing.
 
+The Buyer business profile is created in the same database transaction as an authorized Buyer role grant, with status `INCOMPLETE`. HTTP `GET /api/v1/buyers/me` is read-only and must not create or update the profile. If the Buyer grant exists but the profile row is missing, the API returns `404` with code `PROFILE.NOT_PROVISIONED`. Ordinary Buyer `PATCH` may update display fields only; it must not change `profile_status`.
+
 OTP delivery is implemented through the Identity/SMS provider port. For live OTP and transactional SMS, the legal sender must complete the applicable DLT entity, header and content-template process; this is a production gate, not a client-side setting. See §3.11 and P-08.
 
 Buyer registration, OTP request/verify, account recovery and consent endpoints are rate-limited by phone lookup HMAC, IP, device and authenticated user as applicable. The numeric limits and required 429 \`Retry-After\` response are defined in §9.10; clients must not bypass them by changing devices or resending from another screen.
@@ -341,6 +343,8 @@ Buyer registration, OTP request/verify, account recovery and consent endpoints a
 Seller access is a separate role in the same React Native app. A user cannot gain Seller privileges merely by switching a client-side tab. The backend verifies an active Seller role grant and Seller onboarding state.
 
 **Stage 1 - Account:** verified phone, contact person’s name, terms and privacy notice; create Seller profile in `DRAFT`.
+
+The Seller `DRAFT` profile is created in the same database transaction as an authorized Seller role grant. HTTP `GET /api/v1/sellers/me` is read-only and must not create the profile. Seller profile creation does not approve Seller access. An unapproved Seller grant remains fail-closed for Seller APIs.
 
 **Stage 2 - Business identity:** legal business name, trade/display name, business entity type, registered/business address, authorised representative information and operating contact. A Seller may not publish offers while verification is pending.
 
@@ -378,7 +382,9 @@ There is no public Admin registration endpoint. Admin accounts are provisioned b
 | `POST /api/v1/auth/logout`                  | Revoke current session                                   | Authenticated                                   |
 | `POST /api/v1/session/active-role`          | Switch to granted Buyer/Seller role                      | Backend validates grant; role version changes   |
 | `GET /api/v1/me`                            | Current user, safe profile summary and role grants       | Authenticated                                   |
+| `GET /api/v1/buyers/me`                     | Read Buyer profile                                       | Buyer ownership; read-only; missing profile is `PROFILE.NOT_PROVISIONED` |
 | `PATCH /api/v1/buyers/me`                   | Update Buyer profile                                     | Buyer ownership + optimistic version            |
+| `GET /api/v1/sellers/me`                    | Read Seller profile                                      | Approved Seller grant; read-only; missing profile is `PROFILE.NOT_PROVISIONED` |
 | `POST /api/v1/sellers/me/onboarding/submit` | Submit Seller onboarding                                 | Seller role + clean required docs               |
 
 Example OTP request (the API must not return whether a phone number belongs to an existing account):
@@ -1150,6 +1156,8 @@ Success responses use the envelope above. Error responses use the RFC 7807 envel
 ## 9.3 Representative public routes
 
 **Identity/profile:** - `POST /auth/register` - `POST /auth/otp/request` - `POST /auth/otp/verify` - `POST /auth/refresh` - `POST /auth/logout` - `POST /session/active-role` - `GET /me`, `GET /app-config` - `GET/PATCH /buyers/me` - `GET/POST /buyers/me/addresses` - `PATCH/DELETE /buyers/me/addresses/{addressId}` - `GET/PATCH /sellers/me` - `POST /sellers/me/onboarding/submit` - `GET /sellers/me/onboarding` - `POST /sellers/me/bank-change-requests`
+
+`GET /buyers/me` and `GET /sellers/me` are safe read operations. They return the existing profile or `404 PROFILE.NOT_PROVISIONED`. They must not insert profile rows or Seller status-history rows. Profile creation occurs only in the authorized role-grant provisioning transaction.
 
 **Catalogue/search/inventory:** - `GET /catalogue/categories` - `GET /catalogue/products` - `GET /catalogue/products/{productId}` - `GET /search/products`, `GET /search/suggest` - `GET/POST /sellers/me/products` - `PATCH /sellers/me/products/{productId}` - `POST /sellers/me/products/{productId}/submit` - `POST /sellers/me/offers/{offerId}/stock-adjustments`
 
