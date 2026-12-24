@@ -1,0 +1,14 @@
+﻿> pnpm --filter @sabkuch/admin-web test:unit
+
+> @sabkuch/admin-web@0.1.0 test:unit C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack\apps\admin-web
+> jest --config jest.config.cjs --passWithNoTests
+
+PASS src/__tests__/primitives.spec.tsx (8.448 s)
+PASS src/__tests__/shell.spec.tsx (8.889 s)
+
+Test Suites: 2 passed, 2 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        11.476 s, estimated 22 s
+Ran all test suites.
+EXIT_CODE=0

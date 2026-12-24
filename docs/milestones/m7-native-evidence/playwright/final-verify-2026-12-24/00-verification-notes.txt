@@ -1,0 +1,7 @@
+﻿Final verification 2026-12-24T20:54:51.8865193+05:30
+HEAD 050738538743bff5164d1fbe04c62487b2cf4617
+Frozen-lockfile install: conclusive logs from 20:09-20:11, EXIT_CODE=0 twice, lockfile unchanged. Not re-run in this later verification because Metro was holding the workspace watch and the earlier logs plus current tree were conclusive.
+Chromium: pnpm --filter @sabkuch/admin-web exec playwright install chromium EXIT_CODE=0
+Playwright: pnpm test:e2e:admin EXIT_CODE=0, 13 passed, 0 failed, 0 skipped
+Regression logs from 20:16-20:21 remain the latest command evidence. No application or config source changed after those runs.
+GitHub CLI: not installed. No git remote. Remote CI unverified.

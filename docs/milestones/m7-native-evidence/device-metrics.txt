@@ -1,0 +1,12 @@
+Captured: 2026-12-24
+Device: emulator-5554
+AVD: Medium_Phone_API_37.0
+Physical size: 1080x2400
+Physical density: 420
+Default width: 1080 * 160 / 420 = 411.4 dp
+360 dp profile: Override density 480 on the same Medium Phone (1080 * 160 / 480 = 360 dp)
+320 dp profile: Override density 540 on the same Medium Phone (1080 * 160 / 540 = 320 dp)
+Font scales tested: 1.0, 1.3, 1.5, 2.0
+TalkBack package: com.google.android.marvin.talkback
+Maestro CLI: 2.14.0
+After testing, density was reset to 420, font_scale restored to 1.0, and TalkBack disabled.

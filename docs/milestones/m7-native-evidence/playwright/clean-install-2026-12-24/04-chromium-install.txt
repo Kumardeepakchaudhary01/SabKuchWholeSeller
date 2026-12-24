@@ -1,0 +1,51 @@
+﻿> pnpm --filter @sabkuch/admin-web exec playwright install chromium
+(PLAYWRIGHT_BROWSERS_PATH unset; default per-user location)
+Downloading Chrome for Testing 161.0.8219.4 (playwright chromium v1260) from https://cdn.playwright.dev/builds/cft/161.0.8219.4/win64/chrome-win64.zip
+|                                                                                |   0% of 316.7 MiB
+|■■■■■■■■                                                                        |  10% of 316.7 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 316.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 316.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 316.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 316.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 316.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 316.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 316.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 316.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 316.7 MiB
+Chrome for Testing 161.0.8219.4 (playwright chromium v1260) downloaded to C:\Users\DeepakKumar\AppData\Local\ms-playwright\chromium-1260
+Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-win64.zip
+|                                                                                |   0% of 1.6 MiB
+|■■■■■■■■                                                                        |  10% of 1.6 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 1.6 MiB
+FFmpeg (playwright ffmpeg v1013) downloaded to C:\Users\DeepakKumar\AppData\Local\ms-playwright\ffmpeg-1013
+Downloading Chrome Headless Shell 161.0.8219.4 (playwright chromium-headless-shell v1260) from https://cdn.playwright.dev/builds/cft/161.0.8219.4/win64/chrome-headless-shell-win64.zip
+|                                                                                |   0% of 138.9 MiB
+|■■■■■■■■                                                                        |  10% of 138.9 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 138.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 138.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 138.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 138.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 138.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 138.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 138.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 138.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 138.9 MiB
+Chrome Headless Shell 161.0.8219.4 (playwright chromium-headless-shell v1260) downloaded to C:\Users\DeepakKumar\AppData\Local\ms-playwright\chromium_headless_shell-1260
+EXIT_CODE=0
+playwright --version: Version 1.66.1
+.links created 2026-09-21T18:05:32.6964683+05:30 complete=False
+chromium-1243 created 2026-09-21T18:06:41.7473005+05:30 complete=True
+chromium-1260 created 2026-12-24T20:13:36.4207398+05:30 complete=True
+chromium_headless_shell-1243 created 2026-09-21T18:07:30.9855349+05:30 complete=True
+chromium_headless_shell-1260 created 2026-12-24T20:14:57.8937911+05:30 complete=True
+ffmpeg-1011 created 2026-09-21T18:06:48.6296061+05:30 complete=True
+ffmpeg-1013 created 2026-12-24T20:13:52.8631886+05:30 complete=True
+winldd-1007 created 2026-09-21T18:07:35.3639795+05:30 complete=True

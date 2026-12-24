@@ -1,0 +1,40 @@
+{
+  "name": "@sabkuch/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "scripts": {
+    "android": "react-native run-android",
+    "build": "tsc -p tsconfig.json",
+    "ios": "react-native run-ios",
+    "start": "react-native start",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:unit": "jest --config jest.config.cjs --passWithNoTests"
+  },
+  "dependencies": {
+    "@sabkuch/design-tokens": "workspace:*",
+    "react": "19.3.1",
+    "react-native": "0.89.1",
+    "react-native-safe-area-context": "5.8.1"
+  },
+  "devDependencies": {
+    "@babel/core": "7.28.5",
+    "@babel/runtime": "7.28.4",
+    "@react-native-community/cli": "21.1.2",
+    "@react-native-community/cli-platform-android": "21.1.2",
+    "@react-native-community/cli-platform-ios": "21.1.2",
+    "@react-native/babel-preset": "0.89.1",
+    "@react-native/codegen": "0.89.1",
+    "@react-native/community-cli-plugin": "0.89.1",
+    "@react-native/gradle-plugin": "0.89.1",
+    "@react-native/metro-config": "0.89.1",
+    "@types/jest": "30.0.0",
+    "@types/node": "22.19.1",
+    "@types/react": "19.3.4",
+    "@types/react-test-renderer": "19.3.1",
+    "jest": "30.2.0",
+    "react-test-renderer": "19.3.1",
+    "ts-jest": "29.4.6",
+    "typescript": "5.9.3"
+  }
+}

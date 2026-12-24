@@ -1,0 +1,21 @@
+{
+  "pairs": {
+    "body": {
+      "color": "rgb(23, 37, 29)",
+      "background": "rgb(247, 248, 243)"
+    },
+    "sidebar": {
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(23, 107, 69)"
+    },
+    "active": {
+      "color": "rgb(23, 37, 29)",
+      "background": "rgb(248, 216, 73)"
+    }
+  },
+  "results": {
+    "body": 14.919621926224277,
+    "sidebar": 6.510731711283621,
+    "active": 11.305611569813106
+  }
+}

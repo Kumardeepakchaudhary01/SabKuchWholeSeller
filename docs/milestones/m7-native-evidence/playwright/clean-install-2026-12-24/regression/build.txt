@@ -1,0 +1,39 @@
+﻿> pnpm build
+
+> sabkuch-wholesaler@0.1.0 build C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack
+> pnpm -r --filter @sabkuch/domain-kernel --filter @sabkuch/observability --filter @sabkuch/design-tokens --filter @sabkuch/backend --filter @sabkuch/api --filter @sabkuch/mobile --filter @sabkuch/admin-web build
+
+Scope: 7 of 8 workspace projects
+packages/domain-kernel build$ tsc -p tsconfig.json
+packages/observability build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/observability build: Done
+packages/domain-kernel build: Done
+packages/design-tokens build: Done
+services/backend build$ tsc -p tsconfig.build.json
+apps/mobile build$ tsc -p tsconfig.json
+apps/admin-web build$ next build
+apps/admin-web build: ▲ Next.js 16.5.3 (Turbopack)
+apps/admin-web build: ✓ Running next.config.ts took 62ms
+apps/admin-web build:   Creating an optimized production build ...
+apps/admin-web build: ✓ Compiled successfully in 789ms
+apps/admin-web build:   Running TypeScript ...
+apps/mobile build: Done
+apps/admin-web build:   Finished TypeScript in 5.0s ...
+apps/admin-web build:   Collecting page data using 5 workers ...
+apps/admin-web build:   Generating static pages using 5 workers (0/4) ...
+apps/admin-web build:   Generating static pages using 5 workers (1/4) 
+apps/admin-web build:   Generating static pages using 5 workers (2/4) 
+apps/admin-web build:   Generating static pages using 5 workers (3/4) 
+apps/admin-web build: ✓ Generating static pages using 5 workers (4/4) in 294ms
+apps/admin-web build:   Finalizing page optimization ...
+apps/admin-web build: Route (app)
+apps/admin-web build: ┌ ○ /
+apps/admin-web build: ├ ○ /_not-found
+apps/admin-web build: └ ○ /shell-states
+apps/admin-web build: ○  (Static)  prerendered as static content
+services/backend build: Done
+apps/admin-web build: Done
+apps/api build$ tsc -p tsconfig.build.json
+apps/api build: Done
+EXIT_CODE=0

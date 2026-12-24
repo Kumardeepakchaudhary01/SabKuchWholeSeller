@@ -1,0 +1,75 @@
+﻿CI-environment rehearsal on Windows, local Node v24.18.0; not a GitHub Actions run
+env: PORT=3000 NODE_ENV=test SERVICE_NAME=sabkuch-api CI=true LOG_LEVEL=error AUTH_MODE=local APP_ENV=local
+> pnpm build
+
+> sabkuch-wholesaler@0.1.0 build C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack
+> pnpm -r --filter @sabkuch/domain-kernel --filter @sabkuch/observability --filter @sabkuch/design-tokens --filter @sabkuch/backend --filter @sabkuch/api --filter @sabkuch/mobile --filter @sabkuch/admin-web build
+
+Scope: 7 of 8 workspace projects
+packages/observability build$ tsc -p tsconfig.json
+packages/domain-kernel build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/observability build: Done
+packages/domain-kernel build: Done
+services/backend build$ tsc -p tsconfig.build.json
+apps/mobile build$ tsc -p tsconfig.json
+apps/admin-web build$ next build
+apps/admin-web build: ▲ Next.js 16.5.3 (Turbopack)
+apps/admin-web build: ✓ Running next.config.ts took 135ms
+apps/admin-web build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+apps/admin-web build: This information is used to shape Next.js' roadmap and prioritize features.
+apps/admin-web build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+apps/admin-web build: https://nextjs.org/telemetry
+apps/admin-web build:   Creating an optimized production build ...
+apps/admin-web build: ✓ Compiled successfully in 1403ms
+apps/admin-web build:   Running TypeScript ...
+apps/mobile build: Done
+apps/admin-web build:   Finished TypeScript in 5.6s ...
+apps/admin-web build:   Collecting page data using 5 workers ...
+apps/admin-web build:   Generating static pages using 5 workers (0/4) ...
+apps/admin-web build:   Generating static pages using 5 workers (1/4) 
+apps/admin-web build:   Generating static pages using 5 workers (2/4) 
+apps/admin-web build:   Generating static pages using 5 workers (3/4) 
+apps/admin-web build: ✓ Generating static pages using 5 workers (4/4) in 824ms
+apps/admin-web build:   Finalizing page optimization ...
+services/backend build: Done
+apps/admin-web build: Route (app)
+apps/admin-web build: ┌ ○ /
+apps/admin-web build: ├ ○ /_not-found
+apps/admin-web build: └ ○ /shell-states
+apps/admin-web build: ○  (Static)  prerendered as static content
+apps/admin-web build: Done
+apps/api build$ tsc -p tsconfig.build.json
+apps/api build: Done
+BUILD_EXIT=0
+> pnpm test:e2e:admin
+
+> sabkuch-wholesaler@0.1.0 test:e2e:admin C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack
+> pnpm --filter @sabkuch/admin-web test:e2e
+
+
+> @sabkuch/admin-web@0.1.0 test:e2e C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack\apps\admin-web
+> playwright test --config playwright.config.ts
+
+
+Running 13 tests using 1 worker
+
+(node:19872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 e2e\admin-shell.spec.ts:18:3 › M7 Admin shell Playwright E2E › launches the Admin application and renders the shell (620ms)
+  ok  2 e2e\admin-shell.spec.ts:38:3 › M7 Admin shell Playwright E2E › renders all nine canonical navigation entries (500ms)
+  ok  3 e2e\admin-shell.spec.ts:57:3 › M7 Admin shell Playwright E2E › updates navigation, active state, heading and breadcrumbs (429ms)
+  ok  4 e2e\admin-shell.spec.ts:75:3 › M7 Admin shell Playwright E2E › exposes landmarks, skip navigation and empty-state copy (333ms)
+  ok  5 e2e\admin-shell.spec.ts:89:3 › M7 Admin shell Playwright E2E › supports keyboard skip navigation, tab order and visible focus (555ms)
+  ok  6 e2e\admin-shell.spec.ts:116:3 › M7 Admin shell Playwright E2E › renders loading, empty and error primitives on the fixture preview (462ms)
+  ok  7 e2e\admin-shell.spec.ts:134:3 › M7 Admin shell Playwright E2E › does not expose tokens or call private Admin APIs from the browser (367ms)
+  ok  8 e2e\admin-shell.spec.ts:149:3 › M7 Admin shell Playwright E2E › checks selected token contrast pairs without claiming full WCAG conformance (369ms)
+  ok  9 e2e\admin-shell.spec.ts:178:5 › M7 Admin shell Playwright E2E › keeps the shell usable at 1440x900 (526ms)
+  ok 10 e2e\admin-shell.spec.ts:178:5 › M7 Admin shell Playwright E2E › keeps the shell usable at 1280x800 (504ms)
+  ok 11 e2e\admin-shell.spec.ts:178:5 › M7 Admin shell Playwright E2E › keeps the shell usable at 1024x768 (772ms)
+  ok 12 e2e\admin-shell.spec.ts:178:5 › M7 Admin shell Playwright E2E › keeps the shell usable at 768x1024 (826ms)
+  ok 13 e2e\admin-shell.spec.ts:178:5 › M7 Admin shell Playwright E2E › keeps the shell usable at 375x812 (787ms)
+
+  13 passed (17.1s)
+E2E_EXIT=0

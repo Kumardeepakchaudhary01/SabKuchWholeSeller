@@ -1,0 +1,343 @@
+﻿> pnpm test:unit
+
+> sabkuch-wholesaler@0.1.0 test:unit C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack
+> pnpm -r test:unit
+
+Scope: 7 of 8 workspace projects
+packages/observability test:unit$ jest --config jest.config.cjs --passWithNoTests
+packages/design-tokens test:unit$ jest --config jest.config.cjs --passWithNoTests
+packages/domain-kernel test:unit$ jest --config jest.config.cjs --passWithNoTests
+packages/observability test:unit: PASS src/redact.spec.ts (5.135 s)
+packages/observability test:unit:   redactRecord
+packages/observability test:unit:     √ redacts OTP, tokens, PAN, bank and address fields (12 ms)
+packages/observability test:unit: Test Suites: 1 passed, 1 total
+packages/observability test:unit: Tests:       1 passed, 1 total
+packages/observability test:unit: Snapshots:   0 total
+packages/observability test:unit: Time:        5.877 s
+packages/observability test:unit: Ran all test suites.
+packages/observability test:unit: Done
+packages/design-tokens test:unit: PASS src/tokens.spec.ts (6.046 s)
+packages/design-tokens test:unit:   design tokens
+packages/design-tokens test:unit:     √ keeps the package contract identical to contracts/design-tokens.json (22 ms)
+packages/design-tokens test:unit:     √ exports brand, action, surface, text, border and status colors from the contract (79 ms)
+packages/design-tokens test:unit:     √ exports spacing, radius and typography from the contract (39 ms)
+packages/design-tokens test:unit:     √ records contract gaps instead of inventing replacement token values (44 ms)
+packages/design-tokens test:unit:     √ produces deterministic CSS custom properties from the shared tokens (11 ms)
+packages/design-tokens test:unit:     √ matches the exported token snapshot (6 ms)
+packages/design-tokens test:unit:     √ keeps adopted palette pairs above WCAG AA contrast thresholds (4 ms)
+packages/design-tokens test:unit: Test Suites: 1 passed, 1 total
+packages/design-tokens test:unit: Tests:       7 passed, 7 total
+packages/design-tokens test:unit: Snapshots:   2 passed, 2 total
+packages/design-tokens test:unit: Time:        6.877 s
+packages/design-tokens test:unit: Ran all test suites.
+packages/design-tokens test:unit: Done
+packages/domain-kernel test:unit: PASS src/canonical-json.spec.ts (6.972 s)
+packages/domain-kernel test:unit: PASS src/money.spec.ts (6.982 s)
+packages/domain-kernel test:unit: PASS src/events.spec.ts (7.23 s)
+packages/domain-kernel test:unit: PASS src/ids.spec.ts (7.052 s)
+packages/domain-kernel test:unit: Test Suites: 4 passed, 4 total
+packages/domain-kernel test:unit: Tests:       8 passed, 8 total
+packages/domain-kernel test:unit: Snapshots:   0 total
+packages/domain-kernel test:unit: Time:        9.264 s
+packages/domain-kernel test:unit: Ran all test suites.
+packages/domain-kernel test:unit: Done
+apps/admin-web test:unit$ jest --config jest.config.cjs --passWithNoTests
+apps/mobile test:unit$ jest --config jest.config.cjs --passWithNoTests
+services/backend test:unit$ jest --config jest.unit.config.cjs
+apps/mobile test:unit: PASS src/__tests__/native-fonts.spec.ts (23.397 s)
+apps/mobile test:unit: PASS src/__tests__/theme.spec.tsx (23.829 s)
+apps/mobile test:unit: PASS src/__tests__/primitives.spec.tsx (24.579 s)
+apps/mobile test:unit:   ● Console
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       22 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       23 |   act(() => {
+apps/mobile test:unit:     > 24 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       25 |   });
+apps/mobile test:unit:       26 |   if (!renderer) {
+apps/mobile test:unit:       27 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/primitives.spec.tsx:24:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at render (src/__tests__/primitives.spec.tsx:23:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/primitives.spec.tsx:34:22)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       22 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       23 |   act(() => {
+apps/mobile test:unit:     > 24 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       25 |   });
+apps/mobile test:unit:       26 |   if (!renderer) {
+apps/mobile test:unit:       27 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/primitives.spec.tsx:24:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at render (src/__tests__/primitives.spec.tsx:23:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/primitives.spec.tsx:37:7)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       22 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       23 |   act(() => {
+apps/mobile test:unit:     > 24 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       25 |   });
+apps/mobile test:unit:       26 |   if (!renderer) {
+apps/mobile test:unit:       27 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/primitives.spec.tsx:24:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at render (src/__tests__/primitives.spec.tsx:23:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/primitives.spec.tsx:43:22)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       22 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       23 |   act(() => {
+apps/mobile test:unit:     > 24 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       25 |   });
+apps/mobile test:unit:       26 |   if (!renderer) {
+apps/mobile test:unit:       27 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/primitives.spec.tsx:24:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at render (src/__tests__/primitives.spec.tsx:23:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/primitives.spec.tsx:59:20)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       22 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       23 |   act(() => {
+apps/mobile test:unit:     > 24 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       25 |   });
+apps/mobile test:unit:       26 |   if (!renderer) {
+apps/mobile test:unit:       27 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/primitives.spec.tsx:24:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at render (src/__tests__/primitives.spec.tsx:23:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/primitives.spec.tsx:73:22)
+apps/mobile test:unit: PASS src/__tests__/layout-contracts.spec.tsx (25.099 s)
+apps/mobile test:unit:   ● Console
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       65 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       66 |   act(() => {
+apps/mobile test:unit:     > 67 |     renderer = create(<MobileApp />);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       68 |   });
+apps/mobile test:unit:       69 |   if (!renderer) {
+apps/mobile test:unit:       70 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/layout-contracts.spec.tsx:67:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:77:22)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       65 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       66 |   act(() => {
+apps/mobile test:unit:     > 67 |     renderer = create(<MobileApp />);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       68 |   });
+apps/mobile test:unit:       69 |   if (!renderer) {
+apps/mobile test:unit:       70 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/layout-contracts.spec.tsx:67:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:90:22)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       65 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       66 |   act(() => {
+apps/mobile test:unit:     > 67 |     renderer = create(<MobileApp />);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       68 |   });
+apps/mobile test:unit:       69 |   if (!renderer) {
+apps/mobile test:unit:       70 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/layout-contracts.spec.tsx:67:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:96:22)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       65 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       66 |   act(() => {
+apps/mobile test:unit:     > 67 |     renderer = create(<MobileApp />);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       68 |   });
+apps/mobile test:unit:       69 |   if (!renderer) {
+apps/mobile test:unit:       70 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/layout-contracts.spec.tsx:67:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:105:22)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       65 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       66 |   act(() => {
+apps/mobile test:unit:     > 67 |     renderer = create(<MobileApp />);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       68 |   });
+apps/mobile test:unit:       69 |   if (!renderer) {
+apps/mobile test:unit:       70 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/layout-contracts.spec.tsx:67:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:118:22)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       65 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       66 |   act(() => {
+apps/mobile test:unit:     > 67 |     renderer = create(<MobileApp />);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       68 |   });
+apps/mobile test:unit:       69 |   if (!renderer) {
+apps/mobile test:unit:       70 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/layout-contracts.spec.tsx:67:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:127:22)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       65 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       66 |   act(() => {
+apps/mobile test:unit:     > 67 |     renderer = create(<MobileApp />);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       68 |   });
+apps/mobile test:unit:       69 |   if (!renderer) {
+apps/mobile test:unit:       70 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/layout-contracts.spec.tsx:67:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:138:18)
+apps/mobile test:unit: PASS src/__tests__/shells.spec.tsx (25.592 s)
+apps/mobile test:unit:   ● Console
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       11 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       12 |   act(() => {
+apps/mobile test:unit:     > 13 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       14 |   });
+apps/mobile test:unit:       15 |   if (!renderer) {
+apps/mobile test:unit:       16 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/shells.spec.tsx:13:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at renderWithTheme (src/__tests__/shells.spec.tsx:12:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/shells.spec.tsx:39:22)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       11 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       12 |   act(() => {
+apps/mobile test:unit:     > 13 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       14 |   });
+apps/mobile test:unit:       15 |   if (!renderer) {
+apps/mobile test:unit:       16 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/shells.spec.tsx:13:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at renderWithTheme (src/__tests__/shells.spec.tsx:12:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/shells.spec.tsx:52:22)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       11 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       12 |   act(() => {
+apps/mobile test:unit:     > 13 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       14 |   });
+apps/mobile test:unit:       15 |   if (!renderer) {
+apps/mobile test:unit:       16 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/shells.spec.tsx:13:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at renderWithTheme (src/__tests__/shells.spec.tsx:12:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/shells.spec.tsx:64:22)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       80 |     let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       81 |     act(() => {
+apps/mobile test:unit:     > 82 |       renderer = create(<MobileApp />);
+apps/mobile test:unit:          |                        ^
+apps/mobile test:unit:       83 |     });
+apps/mobile test:unit:       84 |     if (!renderer) {
+apps/mobile test:unit:       85 |       throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/shells.spec.tsx:82:24
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/shells.spec.tsx:81:8)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       11 |   let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       12 |   act(() => {
+apps/mobile test:unit:     > 13 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+apps/mobile test:unit:          |                      ^
+apps/mobile test:unit:       14 |   });
+apps/mobile test:unit:       15 |   if (!renderer) {
+apps/mobile test:unit:       16 |     throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/shells.spec.tsx:13:22
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at renderWithTheme (src/__tests__/shells.spec.tsx:12:6)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/shells.spec.tsx:111:22)
+apps/mobile test:unit:     console.error
+apps/mobile test:unit:       react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+apps/mobile test:unit:       120 |     let renderer: ReactTestRenderer | undefined;
+apps/mobile test:unit:       121 |     act(() => {
+apps/mobile test:unit:     > 122 |       renderer = create(<MobileApp />);
+apps/mobile test:unit:           |                        ^
+apps/mobile test:unit:       123 |     });
+apps/mobile test:unit:       124 |     if (!renderer) {
+apps/mobile test:unit:       125 |       throw new Error('Renderer was not created');
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+apps/mobile test:unit:       at src/__tests__/shells.spec.tsx:122:24
+apps/mobile test:unit:       at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+apps/mobile test:unit:       at Object.<anonymous> (src/__tests__/shells.spec.tsx:121:8)
+apps/mobile test:unit: Test Suites: 5 passed, 5 total
+apps/mobile test:unit: Tests:       20 passed, 20 total
+apps/mobile test:unit: Snapshots:   0 total
+apps/mobile test:unit: Time:        31.852 s
+apps/mobile test:unit: Ran all test suites.
+apps/mobile test:unit: Done
+services/backend test:unit: PASS src/modules/profile-provisioning/application/profile-provisioner.service.spec.ts (34.968 s)
+services/backend test:unit: PASS src/modules/admin-bff/application/admin-query.spec.ts (37.607 s)
+services/backend test:unit: PASS src/modules/platform/application/feature-flag.service.spec.ts (37.623 s)
+services/backend test:unit: PASS src/modules/buyer/application/buyer-profile.use-cases.spec.ts (37.68 s)
+services/backend test:unit: PASS src/modules/seller/application/seller-profile.use-cases.spec.ts (37.259 s)
+services/backend test:unit: PASS src/modules/platform/application/audit-writer.service.spec.ts
+services/backend test:unit: PASS src/common/filters/problem-details.filter.spec.ts (38.292 s)
+services/backend test:unit: PASS src/modules/platform/application/request-fingerprint.spec.ts
+services/backend test:unit: PASS src/modules/health/application/get-readiness.use-case.spec.ts
+services/backend test:unit: PASS src/config/env.schema.spec.ts
+services/backend test:unit: PASS src/common/request-context/trace-id.spec.ts
+services/backend test:unit: PASS src/common/request-context/request-id.spec.ts
+services/backend test:unit: PASS src/modules/admin-bff/application/admin-navigation.spec.ts
+services/backend test:unit: PASS src/modules/platform/application/outbox-dispatcher.service.spec.ts
+services/backend test:unit: PASS src/modules/identity/application/jwt-verifier.service.spec.ts (39.431 s)
+apps/admin-web test:unit: PASS src/__tests__/primitives.spec.tsx (28.325 s)
+services/backend test:unit: Test Suites: 15 passed, 15 total
+services/backend test:unit: Tests:       34 passed, 34 total
+services/backend test:unit: Snapshots:   0 total
+services/backend test:unit: Time:        45.455 s
+services/backend test:unit: Ran all test suites.
+services/backend test:unit: Done
+apps/admin-web test:unit: PASS src/__tests__/shell.spec.tsx (28.948 s)
+apps/admin-web test:unit: Test Suites: 2 passed, 2 total
+apps/admin-web test:unit: Tests:       9 passed, 9 total
+apps/admin-web test:unit: Snapshots:   0 total
+apps/admin-web test:unit: Time:        45.962 s
+apps/admin-web test:unit: Ran all test suites.
+apps/admin-web test:unit: Done
+apps/api test:unit$ jest --config jest.unit.config.cjs --passWithNoTests
+apps/api test:unit: No tests found, exiting with code 0
+apps/api test:unit: Done
+EXIT_CODE=0

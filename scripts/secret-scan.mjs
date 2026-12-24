@@ -9,7 +9,17 @@ const SECRET_PATTERNS = [
   /AKIA[0-9A-Z]{16}/,
   /aws_secret_access_key\s*[:=]\s*['"]?[A-Za-z0-9/+=]{20,}/i,
 ];
-const SKIP_DIRS = new Set(['node_modules', 'dist', 'coverage', '.git', 'docs', '.cursor']);
+const SKIP_DIRS = new Set([
+  'node_modules',
+  'dist',
+  'coverage',
+  '.git',
+  'docs',
+  '.cursor',
+  '.next',
+  '.gradle',
+  'Pods',
+]);
 
 function walk(dir, files = []) {
   for (const entry of readdirSync(dir)) {

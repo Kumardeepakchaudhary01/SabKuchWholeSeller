@@ -1,0 +1,12 @@
+{
+  "storage": {
+    "local": {},
+    "session": {},
+    "cookie": ""
+  },
+  "evidence": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "privateAdminRequests": []
+  }
+}

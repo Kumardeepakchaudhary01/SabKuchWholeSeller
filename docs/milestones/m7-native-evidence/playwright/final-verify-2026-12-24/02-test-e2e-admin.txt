@@ -1,0 +1,31 @@
+﻿> pnpm test:e2e:admin
+started 2026-12-24T20:45:50.8372787+05:30
+
+> sabkuch-wholesaler@0.1.0 test:e2e:admin C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack
+> pnpm --filter @sabkuch/admin-web test:e2e
+
+
+> @sabkuch/admin-web@0.1.0 test:e2e C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack\apps\admin-web
+> playwright test --config playwright.config.ts
+
+
+Running 13 tests using 1 worker
+
+(node:20208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 e2e\admin-shell.spec.ts:18:3 › M7 Admin shell Playwright E2E › launches the Admin application and renders the shell (679ms)
+  ok  2 e2e\admin-shell.spec.ts:38:3 › M7 Admin shell Playwright E2E › renders all nine canonical navigation entries (518ms)
+  ok  3 e2e\admin-shell.spec.ts:57:3 › M7 Admin shell Playwright E2E › updates navigation, active state, heading and breadcrumbs (565ms)
+  ok  4 e2e\admin-shell.spec.ts:75:3 › M7 Admin shell Playwright E2E › exposes landmarks, skip navigation and empty-state copy (541ms)
+  ok  5 e2e\admin-shell.spec.ts:89:3 › M7 Admin shell Playwright E2E › supports keyboard skip navigation, tab order and visible focus (893ms)
+  ok  6 e2e\admin-shell.spec.ts:116:3 › M7 Admin shell Playwright E2E › renders loading, empty and error primitives on the fixture preview (804ms)
+  ok  7 e2e\admin-shell.spec.ts:134:3 › M7 Admin shell Playwright E2E › does not expose tokens or call private Admin APIs from the browser (493ms)
+  ok  8 e2e\admin-shell.spec.ts:149:3 › M7 Admin shell Playwright E2E › checks selected token contrast pairs without claiming full WCAG conformance (464ms)
+  ok  9 e2e\admin-shell.spec.ts:178:5 › M7 Admin shell Playwright E2E › keeps the shell usable at 1440x900 (624ms)
+  ok 10 e2e\admin-shell.spec.ts:178:5 › M7 Admin shell Playwright E2E › keeps the shell usable at 1280x800 (557ms)
+  ok 11 e2e\admin-shell.spec.ts:178:5 › M7 Admin shell Playwright E2E › keeps the shell usable at 1024x768 (561ms)
+  ok 12 e2e\admin-shell.spec.ts:178:5 › M7 Admin shell Playwright E2E › keeps the shell usable at 768x1024 (893ms)
+  ok 13 e2e\admin-shell.spec.ts:178:5 › M7 Admin shell Playwright E2E › keeps the shell usable at 375x812 (855ms)
+
+  13 passed (22.5s)
+EXIT_CODE=0

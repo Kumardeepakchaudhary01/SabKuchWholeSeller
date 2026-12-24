@@ -1,34 +1,34 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
   "name": "SabKuch Trusted Wholesale Commerce",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "color": {
     "brand": {
-      "950": "#102A43",
-      "900": "#163A5F",
-      "800": "#1D4E89"
+      "950": "#176B45",
+      "900": "#145C3A",
+      "800": "#0E4A32"
     },
     "action": {
-      "600": "#2563EB",
-      "700": "#1D4ED8"
+      "600": "#176B45",
+      "700": "#145C3A"
     },
     "accent": {
-      "teal700": "#0F766E",
-      "amber500": "#E9A23B"
+      "lime": "#B9E36A",
+      "yellow": "#F8D849"
     },
     "surface": {
-      "canvas": "#F5F7FA",
+      "canvas": "#F7F8F3",
       "default": "#FFFFFF",
-      "subtle": "#F0F4F8"
+      "subtle": "#E7EDE4"
     },
     "text": {
-      "primary": "#172B4D",
-      "secondary": "#526477",
-      "muted": "#6B7C93"
+      "primary": "#17251D",
+      "secondary": "#3E5348",
+      "muted": "#5E6E66"
     },
     "border": {
-      "default": "#D9E2EC",
-      "focus": "#93C5FD"
+      "default": "#C9D4C6",
+      "focus": "#17251D"
     },
     "status": {
       "success": "#15803D",
@@ -37,17 +37,7 @@
       "info": "#0369A1"
     }
   },
-  "spacingPx": [
-    4,
-    8,
-    12,
-    16,
-    20,
-    24,
-    32,
-    40,
-    48
-  ],
+  "spacingPx": [4, 8, 12, 16, 20, 24, 32, 40, 48],
   "radiusPx": {
     "control": 10,
     "card": 12,

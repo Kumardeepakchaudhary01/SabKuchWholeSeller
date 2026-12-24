@@ -1,0 +1,7 @@
+appId: com.sabkuchwholesaler
+---
+- launchApp
+- assertVisible: 'SabKuch Wholesaler'
+- assertVisible: 'Guest'
+- assertVisible: 'Home'
+- assertVisible: 'DEVELOPMENT FIXTURE — not production authentication'

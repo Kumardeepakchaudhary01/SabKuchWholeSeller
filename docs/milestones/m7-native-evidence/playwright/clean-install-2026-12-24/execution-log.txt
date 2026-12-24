@@ -1,0 +1,18 @@
+﻿M7 clean-install execution log (2026-12-24, Windows 10.0.26300, UTC+5:30)
+
+Identified cause of ERR_PNPM_EPERM, recorded before the install attempt
+- pnpm unpacks a package into <name>_tmp_<pid> and then renames that folder to <name>.
+- Metro (PID 30344, react-native start, running since 13:46) watches the whole workspace root:
+  apps/mobile/metro.config.js has watchFolders: [workspaceRoot]. It held 13,927 handles.
+- Controlled probe: create a nested folder, wait 1.5 s, rename it, 5 times.
+    Metro running, inside repo node_modules : ok=0 fail=5 (Access denied)
+    Metro running, outside repo (TEMP)      : ok=5 fail=0
+    Metro stopped, inside repo node_modules : ok=5 fail=0
+- Stopping Metro was the only change between the two in-repo probes.
+- Folder ACLs give the user full control. pnpm-lock.yaml differs from the installed lockfile only by
+  the Playwright 1.66.1 additions. No evidence implicated antivirus.
+
+Correction
+- taskkill without /F was refused. Ctrl+C was delivered but Metro ignored it.
+- With user approval, only Metro and its six jest-worker children were force-stopped.
+- Emulator, Gradle daemon, React Native DevTools and Cursor processes were left alone.

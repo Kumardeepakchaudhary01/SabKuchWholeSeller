@@ -1,0 +1,8 @@
+
+> sabkuch-wholesaler@0.1.0 format:check C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+EXIT_CODE=0

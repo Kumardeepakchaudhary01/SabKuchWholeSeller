@@ -1,0 +1,81 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`design tokens matches the exported token snapshot 1`] = `
+{
+  "color": {
+    "accent": {
+      "lime": "#B9E36A",
+      "yellow": "#F8D849",
+    },
+    "action": {
+      "600": "#176B45",
+      "700": "#145C3A",
+    },
+    "border": {
+      "default": "#C9D4C6",
+      "focus": "#17251D",
+    },
+    "brand": {
+      "800": "#0E4A32",
+      "900": "#145C3A",
+      "950": "#176B45",
+    },
+    "status": {
+      "danger": "#B91C1C",
+      "info": "#0369A1",
+      "success": "#15803D",
+      "warning": "#B45309",
+    },
+    "surface": {
+      "canvas": "#F7F8F3",
+      "default": "#FFFFFF",
+      "subtle": "#E7EDE4",
+    },
+    "text": {
+      "muted": "#5E6E66",
+      "primary": "#17251D",
+      "secondary": "#3E5348",
+    },
+  },
+  "name": "SabKuch Trusted Wholesale Commerce",
+  "radiusPx": {
+    "card": 12,
+    "control": 10,
+    "sheet": 16,
+  },
+  "spacing": {
+    "12": 12,
+    "16": 16,
+    "20": 20,
+    "24": 24,
+    "32": 32,
+    "4": 4,
+    "40": 40,
+    "48": 48,
+    "8": 8,
+  },
+  "spacingPx": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    40,
+    48,
+  ],
+  "typography": {
+    "devanagariFallback": "Noto Sans Devanagari",
+    "fallback": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+    "family": "Inter",
+    "fontStack": "Inter, Noto Sans Devanagari, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+    "mobileBodySp": 16,
+    "tabularNums": "tabular-nums",
+    "webBodyPx": 14,
+  },
+  "version": "1.1.0",
+}
+`;
+
+exports[`design tokens produces deterministic CSS custom properties from the shared tokens 1`] = `"--sk-color-brand-950: #176B45; --sk-color-brand-900: #145C3A; --sk-color-brand-800: #0E4A32; --sk-color-action-600: #176B45; --sk-color-action-700: #145C3A; --sk-color-accent-lime: #B9E36A; --sk-color-accent-yellow: #F8D849; --sk-color-surface-canvas: #F7F8F3; --sk-color-surface-default: #FFFFFF; --sk-color-surface-subtle: #E7EDE4; --sk-color-text-primary: #17251D; --sk-color-text-secondary: #3E5348; --sk-color-text-muted: #5E6E66; --sk-color-border-default: #C9D4C6; --sk-color-border-focus: #17251D; --sk-color-status-success: #15803D; --sk-color-status-warning: #B45309; --sk-color-status-danger: #B91C1C; --sk-color-status-info: #0369A1; --sk-space-4: 4px; --sk-space-8: 8px; --sk-space-12: 12px; --sk-space-16: 16px; --sk-space-20: 20px; --sk-space-24: 24px; --sk-space-32: 32px; --sk-space-40: 40px; --sk-space-48: 48px; --sk-radius-control: 10px; --sk-radius-card: 12px; --sk-radius-sheet: 16px; --sk-font-family: Inter, Noto Sans Devanagari, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; --sk-font-size-body: 14px;"`;

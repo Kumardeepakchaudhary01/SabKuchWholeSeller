@@ -1,0 +1,340 @@
+.sk-admin-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  background: var(--sk-color-surface-canvas);
+}
+
+.sk-sidebar {
+  background: var(--sk-color-brand-950);
+  color: var(--sk-color-surface-default);
+  padding: var(--sk-space-20) var(--sk-space-16);
+  min-height: 100vh;
+}
+
+.sk-sidebar-brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--sk-space-8);
+  margin-bottom: var(--sk-space-24);
+}
+
+.sk-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: var(--sk-space-12);
+}
+
+.sk-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--sk-radius-control);
+  background: var(--sk-color-accent-yellow);
+  color: var(--sk-color-text-primary);
+  font-weight: 700;
+}
+
+.sk-brand-lockup strong {
+  display: block;
+  font-size: 18px;
+}
+
+.sk-brand-lockup p,
+.sk-nav-group-label,
+.sk-fixture-note,
+.sk-hindi-sample,
+.sk-empty-kicker {
+  margin: 0;
+}
+
+.sk-brand-lockup p {
+  color: var(--sk-color-surface-subtle);
+  font-size: 13px;
+}
+
+.sk-nav-group + .sk-nav-group,
+.sk-sidebar-deferred {
+  margin-top: var(--sk-space-20);
+}
+
+.sk-nav-group-label {
+  margin-bottom: var(--sk-space-8);
+  color: var(--sk-color-surface-subtle);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.sk-sidebar nav ul,
+.sk-sidebar-deferred ul,
+.sk-breadcrumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sk-sidebar li + li {
+  margin-top: var(--sk-space-4);
+}
+
+.sk-sidebar button,
+.sk-sidebar-toggle,
+.sk-sidebar-close,
+.sk-empty button,
+.sk-error button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: var(--sk-radius-control);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.sk-sidebar button,
+.sk-nav-disabled {
+  display: flex;
+  align-items: center;
+  gap: var(--sk-space-12);
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--sk-color-surface-default);
+  padding: var(--sk-space-8) var(--sk-space-12);
+}
+
+.sk-sidebar button:hover {
+  background: var(--sk-color-brand-900);
+}
+
+.sk-sidebar button[aria-current='page'] {
+  background: var(--sk-color-accent-yellow);
+  color: var(--sk-color-text-primary);
+  box-shadow: inset 3px 0 0 var(--sk-color-accent-lime);
+}
+
+.sk-nav-disabled {
+  color: var(--sk-color-surface-subtle);
+  cursor: not-allowed;
+}
+
+.sk-nav-icon {
+  flex: 0 0 auto;
+}
+
+.sk-sidebar-deferred p {
+  margin: 0 0 var(--sk-space-8);
+  color: var(--sk-color-surface-subtle);
+}
+
+.sk-admin-main-column {
+  min-width: 0;
+}
+
+.sk-admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--sk-space-24);
+  padding: var(--sk-space-20) var(--sk-space-24);
+  background: var(--sk-color-surface-default);
+  border-bottom: 1px solid var(--sk-color-border-default);
+}
+
+.sk-header-context,
+.sk-header-account {
+  min-width: 0;
+}
+
+.sk-header-account {
+  display: grid;
+  gap: var(--sk-space-8);
+  justify-items: end;
+  max-width: 360px;
+}
+
+.sk-page-header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sk-space-16);
+  align-items: flex-start;
+}
+
+.sk-page-header h1,
+.sk-empty h2,
+.sk-error h2,
+.sk-loading p {
+  margin: 0;
+}
+
+.sk-page-header h1 {
+  margin-top: var(--sk-space-8);
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.sk-page-header p,
+.sk-empty p,
+.sk-error p,
+.sk-fixture-note,
+.sk-hindi-sample {
+  color: var(--sk-color-text-secondary);
+}
+
+.sk-admin-main {
+  padding: var(--sk-space-24);
+  max-width: 1120px;
+}
+
+.sk-admin-main:focus-visible {
+  outline: 3px solid var(--sk-color-border-focus);
+  outline-offset: 2px;
+}
+
+.sk-sidebar-backdrop {
+  display: none;
+}
+
+.sk-empty,
+.sk-error,
+.sk-loading,
+.sk-skeleton {
+  background: var(--sk-color-surface-default);
+  border: 1px solid var(--sk-color-border-default);
+  border-radius: var(--sk-radius-card);
+  box-shadow: 0 1px 2px rgb(23 37 29 / 6%);
+}
+
+.sk-empty,
+.sk-error,
+.sk-loading {
+  padding: var(--sk-space-24);
+}
+
+.sk-empty-kicker {
+  margin-bottom: var(--sk-space-8);
+  color: var(--sk-color-action-600);
+  font-weight: 600;
+}
+
+.sk-empty h2,
+.sk-error h2 {
+  margin-bottom: var(--sk-space-8);
+}
+
+.sk-error {
+  border-color: var(--sk-color-status-danger);
+}
+
+.sk-skeleton {
+  height: var(--sk-space-48);
+  background: var(--sk-color-surface-subtle);
+}
+
+.sk-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-8);
+  color: var(--sk-color-text-muted);
+}
+
+.sk-breadcrumbs a {
+  color: var(--sk-color-action-600);
+}
+
+.sk-fixture-banner {
+  margin: 0;
+  padding: var(--sk-space-4) var(--sk-space-8);
+  border-radius: var(--sk-radius-control);
+  background: var(--sk-color-accent-yellow);
+  color: var(--sk-color-text-primary);
+  font-weight: 600;
+}
+
+.sk-account-chip {
+  margin: 0;
+  padding: var(--sk-space-8) var(--sk-space-12);
+  border: 1px solid var(--sk-color-border-default);
+  border-radius: var(--sk-radius-control);
+  background: var(--sk-color-surface-subtle);
+}
+
+.sk-sidebar-toggle,
+.sk-sidebar .sk-sidebar-close {
+  display: none;
+  flex: 0 0 auto;
+  width: auto;
+  white-space: nowrap;
+  background: var(--sk-color-surface-default);
+  color: var(--sk-color-text-primary);
+  border-color: var(--sk-color-border-default);
+  padding: var(--sk-space-8) var(--sk-space-12);
+}
+
+.sk-sidebar .sk-sidebar-close {
+  background: transparent;
+  color: var(--sk-color-surface-default);
+  border-color: var(--sk-color-surface-subtle);
+}
+
+@media (max-width: 1023px) {
+  .sk-admin-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sk-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(300px, 90vw);
+    transform: translateX(-100%);
+    z-index: 10;
+  }
+
+  .sk-sidebar-open {
+    transform: translateX(0);
+  }
+
+  .sk-sidebar-toggle,
+  .sk-sidebar .sk-sidebar-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sk-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    background: rgb(23 37 29 / 40%);
+  }
+
+  .sk-admin-header {
+    flex-direction: column;
+    padding: var(--sk-space-16);
+  }
+
+  .sk-header-account {
+    justify-items: start;
+    max-width: none;
+  }
+
+  .sk-admin-main {
+    padding: var(--sk-space-16);
+  }
+}
+
+@media (max-width: 480px) {
+  .sk-page-header h1 {
+    font-size: 22px;
+  }
+
+  .sk-fixture-banner,
+  .sk-fixture-note,
+  .sk-account-chip,
+  .sk-hindi-sample {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}

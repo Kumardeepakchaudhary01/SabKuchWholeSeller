@@ -1,0 +1,10 @@
+﻿Removed: node_modules\.pnpm\next@16.5.3_@babel+core@7.2_d614acf2f99decd45d58ec517635d394 (unreferenced hand copy), junctions apps\admin-web\node_modules\ts-jest and apps\admin-web\node_modules\@playwright\test (hand-made)
+> pnpm install --frozen-lockfile
+Scope: all 8 workspace projects
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 1.3s using pnpm v10.15.1
+EXIT_CODE=0
+apps\admin-web\node_modules\ts-jest | exists True | created 20:11:18 | C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack\node_modules\.pnpm\ts-jest@29.4.6_@babel+core@_0ac250dec781ee4e0ff1ec86c7bc97fe\node_modules\ts-jest
+apps\admin-web\node_modules\@playwright\test | exists True | created 20:11:18 | C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack\node_modules\.pnpm\@playwright+test@1.66.1\node_modules\@playwright\test

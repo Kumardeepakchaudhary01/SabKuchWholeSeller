@@ -9,7 +9,7 @@
     "pnpm": ">=10"
   },
   "scripts": {
-    "build": "pnpm -r --filter @sabkuch/domain-kernel --filter @sabkuch/observability --filter @sabkuch/backend --filter @sabkuch/api build",
+    "build": "pnpm -r --filter @sabkuch/domain-kernel --filter @sabkuch/observability --filter @sabkuch/design-tokens --filter @sabkuch/backend --filter @sabkuch/api --filter @sabkuch/mobile --filter @sabkuch/admin-web build",
     "dev:services": "docker compose -f infra/compose/docker-compose.yml up -d",
     "dev:services:down": "docker compose -f infra/compose/docker-compose.yml down",
     "db:migrate": "pnpm --filter @sabkuch/backend migrate",
@@ -18,11 +18,12 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "typecheck": "pnpm --filter @sabkuch/domain-kernel --filter @sabkuch/observability --filter @sabkuch/backend build && pnpm -r typecheck",
+    "typecheck": "pnpm --filter @sabkuch/domain-kernel --filter @sabkuch/observability --filter @sabkuch/design-tokens --filter @sabkuch/backend build && pnpm -r typecheck",
     "test": "pnpm test:unit && pnpm test:integration && pnpm test:e2e",
     "test:unit": "pnpm -r test:unit",
     "test:integration": "pnpm --filter @sabkuch/backend test:integration",
     "test:e2e": "pnpm --filter @sabkuch/api test:e2e",
+    "test:e2e:admin": "pnpm --filter @sabkuch/admin-web test:e2e",
     "test:migrations": "pnpm --filter @sabkuch/backend test:migrations",
     "ci": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test:unit && pnpm test:migrations && pnpm test:integration && pnpm test:e2e && pnpm secret:scan",
     "secret:scan": "node scripts/secret-scan.mjs"

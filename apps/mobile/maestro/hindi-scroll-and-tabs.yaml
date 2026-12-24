@@ -1,0 +1,30 @@
+appId: com.sabkuchwholesaler
+---
+- launchApp
+- assertVisible: 'थोक खरीद — Hindi shaping sample'
+- assertVisible: 'Home'
+- tapOn: 'Categories'
+- assertVisible: 'Categories'
+- tapOn: 'Search'
+- assertVisible: 'Search'
+- tapOn: 'Sign in'
+- assertVisible: 'Sign in'
+- scroll
+- assertVisible: 'DEVELOPMENT FIXTURE — not production authentication'
+- tapOn: 'Show buyer shell'
+- tapOn: 'Cart'
+- assertVisible: 'Cart'
+- tapOn: 'Orders'
+- assertVisible: 'Orders'
+- tapOn: 'Account'
+- assertVisible: 'Account'
+- scroll
+- tapOn: 'Show seller shell'
+- tapOn: 'Products'
+- assertVisible: 'Products'
+- tapOn: 'Orders'
+- assertVisible: 'Purchase orders'
+- tapOn: 'Account'
+- assertVisible: 'Account'
+- scroll
+- back

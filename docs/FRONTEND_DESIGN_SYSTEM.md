@@ -8,25 +8,25 @@ The same visual language is shared across Buyer, Seller and Admin. Their layouts
 
 ## 2. Brand palette — fixed starting tokens
 
-Use a restrained navy + commerce blue + warm neutral system. Teal and semantic colors are supporting colors only.
+Use a distinct SabKuch wholesale identity: deep green chrome, yellow and lime accents, and warm off-white surfaces. Semantic status colors remain supporting colors only. The previous navy/blue starting palette is superseded by ADR-M7-002.
 
 | Token | Hex | Use |
 |---|---|---|
-| `brand-950` | `#102A43` | Deep brand/navy, dark header/sidebar, high-trust anchors. |
-| `brand-900` | `#163A5F` | Primary brand, navigation selected state, headings on dark surfaces. |
-| `brand-800` | `#1D4E89` | Hover/pressed dark brand interactions. |
-| `action-600` | `#2563EB` | Primary CTA, links and active controls on light surfaces. |
-| `action-700` | `#1D4ED8` | Primary CTA pressed/hover state. |
-| `teal-700` | `#0F766E` | Secondary commerce accent, informational highlights; do not use for every CTA. |
-| `accent-500` | `#E9A23B` | Rare promotional/attention accent; never for body text on white. |
-| `canvas` | `#F5F7FA` | Main app background. |
+| `brand-950` | `#176B45` | Primary brand green, sidebar and high-trust anchors. |
+| `brand-900` | `#145C3A` | Darker brand hover/pressed companion. |
+| `brand-800` | `#0E4A32` | Deepest brand pressed state. |
+| `action-600` | `#176B45` | Primary CTA, links and active controls on light surfaces. |
+| `action-700` | `#145C3A` | Primary CTA pressed/hover state. |
+| `lime` | `#B9E36A` | Secondary accent fill; never for body text on white. |
+| `yellow` | `#F8D849` | Active navigation and rare attention accent; never for body text on white. |
+| `canvas` | `#F7F8F3` | Main app background. |
 | `surface` | `#FFFFFF` | Cards, sheets, panels, forms. |
-| `surface-subtle` | `#F0F4F8` | Input backgrounds, table header, grouped sections. |
-| `text-primary` | `#172B4D` | Main text. |
-| `text-secondary` | `#526477` | Secondary labels and descriptions. |
-| `text-muted` | `#6B7C93` | Metadata only; ensure contrast for actual font size. |
-| `border` | `#D9E2EC` | Dividers, card borders and form controls. |
-| `focus-ring` | `#93C5FD` | Keyboard/focus indicator. |
+| `surface-subtle` | `#E7EDE4` | Input backgrounds, table header, grouped sections. |
+| `text-primary` | `#17251D` | Main text. |
+| `text-secondary` | `#3E5348` | Secondary labels and descriptions. |
+| `text-muted` | `#5E6E66` | Metadata; keep contrast for the actual font size. |
+| `border` | `#C9D4C6` | Dividers, card borders and form controls. |
+| `focus-ring` | `#17251D` | Keyboard/focus indicator on light and green surfaces. |
 | `success` | `#15803D` | Completed/verified/accepted state. |
 | `warning` | `#B45309` | Pending/review/attention state. |
 | `danger` | `#B91C1C` | Failed/blocked/destructive action. |
@@ -34,11 +34,12 @@ Use a restrained navy + commerce blue + warm neutral system. Teal and semantic c
 
 ### Color rules
 - Primary CTA: `action-600` with white text. Use a clear action label such as “Continue to checkout”, not vague “Submit”.
-- Brand chrome: navy is used for logo/header/sidebar, not as a full-page dark background.
-- Product surfaces: white cards on a very light cool-neutral canvas.
+- Brand chrome: deep green is used for logo/header/sidebar, not as a full-page dark background.
+- Product surfaces: white cards on the warm off-white canvas.
+- Yellow and lime are fills or accents with dark text. Do not use them as body text on white.
 - Status colors are semantic and consistent; never use green merely as decoration.
 - Do not communicate state by color alone. Include text and/or icon.
-- Avoid using the amber accent for long text or small low-contrast labels.
+- Avoid using yellow or lime for long text or small low-contrast labels.
 - Do not create different Buyer/Seller colors that make the app feel like two products.
 
 ## 3. Typography
@@ -127,7 +128,7 @@ Financial commands must not be auto-replayed by the UI after an uncertain outcom
 
 ## 10. Layout patterns
 
-- Buyer home: navy brand header; search input; category shortcut; curated sections only when backed by real catalogue; product list/grid; bottom navigation.
+- Buyer home: green brand header; search input; category shortcut; curated sections only when backed by real catalogue; product list/grid; bottom navigation.
 - Product details: image gallery, product/pack details, price basis, MOQ, available stock status, Seller details and sticky add-to-cart action.
 - Cart: grouped by Seller; quantity controls; availability/MOQ; price summary and quote action.
 - Checkout: address/serviceability, delivery/OBD availability, quote expiry, line breakdown, total and payment action.

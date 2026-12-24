@@ -1,0 +1,23 @@
+﻿> pnpm test:e2e
+
+> sabkuch-wholesaler@0.1.0 test:e2e C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack
+> pnpm --filter @sabkuch/api test:e2e
+
+
+> @sabkuch/api@0.1.0 test:e2e C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack\apps\api
+> jest --config jest.e2e.config.cjs --runInBand
+
+PASS test/api-contract.e2e-spec.ts (10.286 s)
+{"level":50,"time":"2026-12-24T14:51:03.954Z","service":"sabkuch-api","environment":"local","requestId":"01a2a888-bf8e-7643-aafd-1e88389cbaa6","correlationId":"01a2a888-bf8e-7643-aafd-1e88389cbaa6","traceId":"01a2a888bf8e7643aafd1e88389cbaa6","errorCode":"AUTH.TOKEN_INVALID","status":401,"err":{"type":"Object","message":"Authentication is required or invalid.","stack":"","name":"ApiException"},"msg":"request failed"}
+{"level":50,"time":"2026-12-24T14:51:03.968Z","service":"sabkuch-api","environment":"local","requestId":"01a2a888-bf9f-7719-b0f0-59cf8b4145a1","correlationId":"01a2a888-bf9f-7719-b0f0-59cf8b4145a1","traceId":"01a2a888bf9f7719b0f059cf8b4145a1","errorCode":"AUTH.TOKEN_INVALID","status":401,"err":{"type":"Object","message":"Authentication is required or invalid.","stack":"","name":"ApiException"},"msg":"request failed"}
+{"level":50,"time":"2026-12-24T14:51:03.975Z","service":"sabkuch-api","environment":"local","requestId":"01a2a888-bfa6-78a9-a832-68b14101094f","correlationId":"01a2a888-bfa6-78a9-a832-68b14101094f","traceId":"01a2a888bfa678a9a83268b14101094f","errorCode":"AUTH.TOKEN_INVALID","status":401,"err":{"type":"Object","message":"Authentication is required or invalid.","stack":"","name":"ApiException"},"msg":"request failed"}
+{"level":50,"time":"2026-12-24T14:51:03.987Z","service":"sabkuch-api","environment":"local","requestId":"01a2a888-bfb1-717f-9021-341ac0b52058","correlationId":"01a2a888-bfb1-717f-9021-341ac0b52058","traceId":"01a2a888bfb1717f9021341ac0b52058","errorCode":"AUTH.TOKEN_INVALID","status":401,"err":{"type":"Object","message":"Authentication is required or invalid.","stack":"","name":"ApiException"},"msg":"request failed"}
+{"level":50,"time":"2026-12-24T14:51:03.997Z","service":"sabkuch-api","environment":"local","requestId":"01a2a888-bfbc-7c45-bdaa-14a3c7ed50c1","correlationId":"01a2a888-bfbc-7c45-bdaa-14a3c7ed50c1","traceId":"01a2a888bfbc7c45bdaa14a3c7ed50c1","errorCode":"RESOURCE.NOT_FOUND","status":404,"err":{"type":"Object","message":"Cannot GET /api/v1/not-implemented","stack":"","name":"NotFoundException"},"msg":"request failed"}
+PASS test/health.e2e-spec.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        13.124 s
+Ran all test suites.
+EXIT_CODE=0

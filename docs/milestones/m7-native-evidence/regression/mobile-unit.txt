@@ -1,0 +1,327 @@
+
+> @sabkuch/mobile@0.1.0 test:unit C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack\apps\mobile
+> jest --config jest.config.cjs --passWithNoTests
+
+PASS src/__tests__/native-fonts.spec.ts (7.027 s)
+PASS src/__tests__/primitives.spec.tsx (7.318 s)
+  ● Console
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      22 |   let renderer: ReactTestRenderer | undefined;
+      23 |   act(() => {
+    > 24 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+         |                      ^
+      25 |   });
+      26 |   if (!renderer) {
+      27 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/primitives.spec.tsx:24:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at render (src/__tests__/primitives.spec.tsx:23:6)
+      at Object.<anonymous> (src/__tests__/primitives.spec.tsx:34:22)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      22 |   let renderer: ReactTestRenderer | undefined;
+      23 |   act(() => {
+    > 24 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+         |                      ^
+      25 |   });
+      26 |   if (!renderer) {
+      27 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/primitives.spec.tsx:24:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at render (src/__tests__/primitives.spec.tsx:23:6)
+      at Object.<anonymous> (src/__tests__/primitives.spec.tsx:37:7)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      22 |   let renderer: ReactTestRenderer | undefined;
+      23 |   act(() => {
+    > 24 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+         |                      ^
+      25 |   });
+      26 |   if (!renderer) {
+      27 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/primitives.spec.tsx:24:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at render (src/__tests__/primitives.spec.tsx:23:6)
+      at Object.<anonymous> (src/__tests__/primitives.spec.tsx:43:22)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      22 |   let renderer: ReactTestRenderer | undefined;
+      23 |   act(() => {
+    > 24 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+         |                      ^
+      25 |   });
+      26 |   if (!renderer) {
+      27 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/primitives.spec.tsx:24:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at render (src/__tests__/primitives.spec.tsx:23:6)
+      at Object.<anonymous> (src/__tests__/primitives.spec.tsx:59:20)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      22 |   let renderer: ReactTestRenderer | undefined;
+      23 |   act(() => {
+    > 24 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+         |                      ^
+      25 |   });
+      26 |   if (!renderer) {
+      27 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/primitives.spec.tsx:24:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at render (src/__tests__/primitives.spec.tsx:23:6)
+      at Object.<anonymous> (src/__tests__/primitives.spec.tsx:73:22)
+
+PASS src/__tests__/theme.spec.tsx (7.443 s)
+PASS src/__tests__/layout-contracts.spec.tsx (7.622 s)
+  ● Console
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      65 |   let renderer: ReactTestRenderer | undefined;
+      66 |   act(() => {
+    > 67 |     renderer = create(<MobileApp />);
+         |                      ^
+      68 |   });
+      69 |   if (!renderer) {
+      70 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/layout-contracts.spec.tsx:67:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+      at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:77:22)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      65 |   let renderer: ReactTestRenderer | undefined;
+      66 |   act(() => {
+    > 67 |     renderer = create(<MobileApp />);
+         |                      ^
+      68 |   });
+      69 |   if (!renderer) {
+      70 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/layout-contracts.spec.tsx:67:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+      at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:90:22)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      65 |   let renderer: ReactTestRenderer | undefined;
+      66 |   act(() => {
+    > 67 |     renderer = create(<MobileApp />);
+         |                      ^
+      68 |   });
+      69 |   if (!renderer) {
+      70 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/layout-contracts.spec.tsx:67:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+      at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:96:22)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      65 |   let renderer: ReactTestRenderer | undefined;
+      66 |   act(() => {
+    > 67 |     renderer = create(<MobileApp />);
+         |                      ^
+      68 |   });
+      69 |   if (!renderer) {
+      70 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/layout-contracts.spec.tsx:67:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+      at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:105:22)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      65 |   let renderer: ReactTestRenderer | undefined;
+      66 |   act(() => {
+    > 67 |     renderer = create(<MobileApp />);
+         |                      ^
+      68 |   });
+      69 |   if (!renderer) {
+      70 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/layout-contracts.spec.tsx:67:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+      at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:118:22)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      65 |   let renderer: ReactTestRenderer | undefined;
+      66 |   act(() => {
+    > 67 |     renderer = create(<MobileApp />);
+         |                      ^
+      68 |   });
+      69 |   if (!renderer) {
+      70 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/layout-contracts.spec.tsx:67:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+      at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:127:22)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      65 |   let renderer: ReactTestRenderer | undefined;
+      66 |   act(() => {
+    > 67 |     renderer = create(<MobileApp />);
+         |                      ^
+      68 |   });
+      69 |   if (!renderer) {
+      70 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/layout-contracts.spec.tsx:67:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at renderApp (src/__tests__/layout-contracts.spec.tsx:66:6)
+      at Object.<anonymous> (src/__tests__/layout-contracts.spec.tsx:138:18)
+
+PASS src/__tests__/shells.spec.tsx (7.819 s)
+  ● Console
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      11 |   let renderer: ReactTestRenderer | undefined;
+      12 |   act(() => {
+    > 13 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+         |                      ^
+      14 |   });
+      15 |   if (!renderer) {
+      16 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/shells.spec.tsx:13:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at renderWithTheme (src/__tests__/shells.spec.tsx:12:6)
+      at Object.<anonymous> (src/__tests__/shells.spec.tsx:39:22)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      11 |   let renderer: ReactTestRenderer | undefined;
+      12 |   act(() => {
+    > 13 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+         |                      ^
+      14 |   });
+      15 |   if (!renderer) {
+      16 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/shells.spec.tsx:13:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at renderWithTheme (src/__tests__/shells.spec.tsx:12:6)
+      at Object.<anonymous> (src/__tests__/shells.spec.tsx:52:22)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      11 |   let renderer: ReactTestRenderer | undefined;
+      12 |   act(() => {
+    > 13 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+         |                      ^
+      14 |   });
+      15 |   if (!renderer) {
+      16 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/shells.spec.tsx:13:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at renderWithTheme (src/__tests__/shells.spec.tsx:12:6)
+      at Object.<anonymous> (src/__tests__/shells.spec.tsx:64:22)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      80 |     let renderer: ReactTestRenderer | undefined;
+      81 |     act(() => {
+    > 82 |       renderer = create(<MobileApp />);
+         |                        ^
+      83 |     });
+      84 |     if (!renderer) {
+      85 |       throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/shells.spec.tsx:82:24
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at Object.<anonymous> (src/__tests__/shells.spec.tsx:81:8)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      11 |   let renderer: ReactTestRenderer | undefined;
+      12 |   act(() => {
+    > 13 |     renderer = create(<ThemeProvider>{element}</ThemeProvider>);
+         |                      ^
+      14 |   });
+      15 |   if (!renderer) {
+      16 |     throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/shells.spec.tsx:13:22
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at renderWithTheme (src/__tests__/shells.spec.tsx:12:6)
+      at Object.<anonymous> (src/__tests__/shells.spec.tsx:111:22)
+
+    console.error
+      react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+
+      120 |     let renderer: ReactTestRenderer | undefined;
+      121 |     act(() => {
+    > 122 |       renderer = create(<MobileApp />);
+          |                        ^
+      123 |     });
+      124 |     if (!renderer) {
+      125 |       throw new Error('Renderer was not created');
+
+      at process.env.NODE_ENV.exports.create (../../node_modules/.pnpm/react-test-renderer@19.3.1_react@19.3.1/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:18374:17)
+      at src/__tests__/shells.spec.tsx:122:24
+      at process.env.NODE_ENV.exports.act (../../node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.development.js:890:22)
+      at Object.<anonymous> (src/__tests__/shells.spec.tsx:121:8)
+
+
+Test Suites: 5 passed, 5 total
+Tests:       20 passed, 20 total
+Snapshots:   0 total
+Time:        9.514 s
+Ran all test suites.
+
+EXIT_CODE=0

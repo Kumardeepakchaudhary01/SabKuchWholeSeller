@@ -1,6 +1,8 @@
 node_modules/
 dist/
 coverage/
+.next/
+
 .turbo/
 *.tsbuildinfo
 
@@ -40,3 +42,24 @@ pnpm-debug.log*
 Thumbs.db
 
 infra/compose/data/
+
+# React Native native build outputs
+apps/mobile/android/.gradle/
+apps/mobile/android/app/build/
+apps/mobile/android/build/
+apps/mobile/android/app/.cxx/
+apps/mobile/android/local.properties
+apps/mobile/android/.cxx/
+apps/mobile/ios/build/
+apps/mobile/ios/Pods/
+apps/mobile/*.jsbundle
+
+# Local M7 generated or machine-specific evidence. Keep curated acceptance files tracked.
+docs/milestones/m7-native-evidence/**/.last-run.json
+docs/milestones/m7-native-evidence/**/html-report/
+docs/milestones/m7-native-evidence/**/logcat*.txt
+docs/milestones/m7-native-evidence/**/*.wav
+docs/milestones/m7-native-evidence/talkback/session-listen-prep-2026-12-24/audio-investigation.txt
+docs/milestones/m7-native-evidence/talkback/session-listen-prep-2026-12-24/audio-investigation-detail.txt
+docs/milestones/m7-native-evidence/talkback/session-listen-prep-2026-12-24/tts-voices-investigation.txt
+docs/milestones/m7-native-evidence/playwright/provisional-repaired-env-2026-12-24/

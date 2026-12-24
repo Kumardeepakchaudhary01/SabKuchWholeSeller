@@ -1,0 +1,222 @@
+[
+    {
+        "Screen":  "guest-home",
+        "Name":  "Show guest shell",
+        "Wpx":  318,
+        "Hpx":  126,
+        "Wdp":  121.1,
+        "Hdp":  48,
+        "Pass":  true,
+        "Bounds":  "[32,1049][350,1175]"
+    },
+    {
+        "Screen":  "guest-home",
+        "Name":  "Show buyer shell",
+        "Wpx":  314,
+        "Hpx":  126,
+        "Wdp":  119.6,
+        "Hdp":  48,
+        "Pass":  true,
+        "Bounds":  "[371,1049][685,1175]"
+    },
+    {
+        "Screen":  "guest-home",
+        "Name":  "Show seller shell",
+        "Wpx":  336,
+        "Hpx":  126,
+        "Wdp":  128,
+        "Hdp":  48,
+        "Pass":  true,
+        "Bounds":  "[707,1049][1043,1175]"
+    },
+    {
+        "Screen":  "guest-home",
+        "Name":  "Home",
+        "Wpx":  540,
+        "Hpx":  148,
+        "Wdp":  205.7,
+        "Hdp":  56.4,
+        "Pass":  true,
+        "Bounds":  "[0,2042][540,2190]"
+    },
+    {
+        "Screen":  "guest-home",
+        "Name":  "Categories",
+        "Wpx":  540,
+        "Hpx":  148,
+        "Wdp":  205.7,
+        "Hdp":  56.4,
+        "Pass":  true,
+        "Bounds":  "[540,2042][1080,2190]"
+    },
+    {
+        "Screen":  "guest-home",
+        "Name":  "Search",
+        "Wpx":  540,
+        "Hpx":  148,
+        "Wdp":  205.7,
+        "Hdp":  56.4,
+        "Pass":  true,
+        "Bounds":  "[0,2190][540,2338]"
+    },
+    {
+        "Screen":  "guest-home",
+        "Name":  "Sign in",
+        "Wpx":  540,
+        "Hpx":  148,
+        "Wdp":  205.7,
+        "Hdp":  56.4,
+        "Pass":  true,
+        "Bounds":  "[540,2190][1080,2338]"
+    },
+    {
+        "Screen":  "buyer-home",
+        "Name":  "Show guest shell",
+        "Wpx":  318,
+        "Hpx":  126,
+        "Wdp":  121.1,
+        "Hdp":  48,
+        "Pass":  true,
+        "Bounds":  "[32,1049][350,1175]"
+    },
+    {
+        "Screen":  "buyer-home",
+        "Name":  "Show buyer shell",
+        "Wpx":  314,
+        "Hpx":  126,
+        "Wdp":  119.6,
+        "Hdp":  48,
+        "Pass":  true,
+        "Bounds":  "[371,1049][685,1175]"
+    },
+    {
+        "Screen":  "buyer-home",
+        "Name":  "Show seller shell",
+        "Wpx":  336,
+        "Hpx":  126,
+        "Wdp":  128,
+        "Hdp":  48,
+        "Pass":  true,
+        "Bounds":  "[707,1049][1043,1175]"
+    },
+    {
+        "Screen":  "buyer-home",
+        "Name":  "Home",
+        "Wpx":  360,
+        "Hpx":  148,
+        "Wdp":  137.1,
+        "Hdp":  56.4,
+        "Pass":  true,
+        "Bounds":  "[0,2042][360,2190]"
+    },
+    {
+        "Screen":  "buyer-home",
+        "Name":  "Search",
+        "Wpx":  360,
+        "Hpx":  148,
+        "Wdp":  137.1,
+        "Hdp":  56.4,
+        "Pass":  true,
+        "Bounds":  "[360,2042][720,2190]"
+    },
+    {
+        "Screen":  "buyer-home",
+        "Name":  "Cart",
+        "Wpx":  360,
+        "Hpx":  148,
+        "Wdp":  137.1,
+        "Hdp":  56.4,
+        "Pass":  true,
+        "Bounds":  "[720,2042][1080,2190]"
+    },
+    {
+        "Screen":  "buyer-home",
+        "Name":  "Orders",
+        "Wpx":  540,
+        "Hpx":  148,
+        "Wdp":  205.7,
+        "Hdp":  56.4,
+        "Pass":  true,
+        "Bounds":  "[0,2190][540,2338]"
+    },
+    {
+        "Screen":  "buyer-home",
+        "Name":  "Account",
+        "Wpx":  540,
+        "Hpx":  148,
+        "Wdp":  205.7,
+        "Hdp":  56.4,
+        "Pass":  true,
+        "Bounds":  "[540,2190][1080,2338]"
+    },
+    {
+        "Screen":  "seller-home",
+        "Name":  "Show guest shell",
+        "Wpx":  318,
+        "Hpx":  126,
+        "Wdp":  121.1,
+        "Hdp":  48,
+        "Pass":  true,
+        "Bounds":  "[32,1049][350,1175]"
+    },
+    {
+        "Screen":  "seller-home",
+        "Name":  "Show buyer shell",
+        "Wpx":  314,
+        "Hpx":  126,
+        "Wdp":  119.6,
+        "Hdp":  48,
+        "Pass":  true,
+        "Bounds":  "[371,1049][685,1175]"
+    },
+    {
+        "Screen":  "seller-home",
+        "Name":  "Show seller shell",
+        "Wpx":  336,
+        "Hpx":  126,
+        "Wdp":  128,
+        "Hdp":  48,
+        "Pass":  true,
+        "Bounds":  "[707,1049][1043,1175]"
+    },
+    {
+        "Screen":  "seller-home",
+        "Name":  "Dashboard",
+        "Wpx":  540,
+        "Hpx":  148,
+        "Wdp":  205.7,
+        "Hdp":  56.4,
+        "Pass":  true,
+        "Bounds":  "[0,2042][540,2190]"
+    },
+    {
+        "Screen":  "seller-home",
+        "Name":  "Products",
+        "Wpx":  540,
+        "Hpx":  148,
+        "Wdp":  205.7,
+        "Hdp":  56.4,
+        "Pass":  true,
+        "Bounds":  "[540,2042][1080,2190]"
+    },
+    {
+        "Screen":  "seller-home",
+        "Name":  "Purchase orders",
+        "Wpx":  540,
+        "Hpx":  148,
+        "Wdp":  205.7,
+        "Hdp":  56.4,
+        "Pass":  true,
+        "Bounds":  "[0,2190][540,2338]"
+    },
+    {
+        "Screen":  "seller-home",
+        "Name":  "Account",
+        "Wpx":  540,
+        "Hpx":  148,
+        "Wdp":  205.7,
+        "Hdp":  56.4,
+        "Pass":  true,
+        "Bounds":  "[540,2190][1080,2338]"
+    }
+]

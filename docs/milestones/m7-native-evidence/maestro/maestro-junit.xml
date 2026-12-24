@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Medium_Phone_API_37.0" tests="3" failures="0" time="67.374" timestamp="2026-12-24T17:05:31">
+    <testcase id="app-launch" name="app-launch" classname="app-launch" file="apps\mobile\maestro\app-launch.yaml" time="9.833" timestamp="2026-12-24T17:05:31" status="SUCCESS"/>
+    <testcase id="guest-buyer-seller" name="guest-buyer-seller" classname="guest-buyer-seller" file="apps\mobile\maestro\guest-buyer-seller.yaml" time="18.787" timestamp="2026-12-24T17:05:41" status="SUCCESS"/>
+    <testcase id="hindi-scroll-and-tabs" name="hindi-scroll-and-tabs" classname="hindi-scroll-and-tabs" file="apps\mobile\maestro\hindi-scroll-and-tabs.yaml" time="38.706" timestamp="2026-12-24T17:05:59" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

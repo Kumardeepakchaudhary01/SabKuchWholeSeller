@@ -1,0 +1,6 @@
+Allow Android Accessibility Suite to send you notifications?
+Allow. Button
+DEVELOPMENT FIXTURE — not production authentication
+SabKuch
+TalkBack off
+TalkBack on

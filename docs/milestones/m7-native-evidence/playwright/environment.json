@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-24",
+  "os": "Windows 10.0.26300",
+  "node": "v24.18.0",
+  "playwright": "1.66.1",
+  "browser": "Chromium / Chrome for Testing 161.0.8219.4 (Playwright chromium v1260)",
+  "adminServer": "next build && next start --port 3012",
+  "baseURL": "http://127.0.0.1:3012",
+  "head": "050738538743bff5164d1fbe04c62487b2cf4617",
+  "notes": [
+    "Production Next server was used so the existing Admin CSP stayed unchanged.",
+    "Development fixture authentication was not replaced with production auth.",
+    "Contrast checks are selected token samples only and are not WCAG 2.2 AA conformance."
+  ]
+}

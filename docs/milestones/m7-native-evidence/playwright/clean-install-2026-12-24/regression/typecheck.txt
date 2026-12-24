@@ -1,0 +1,30 @@
+﻿> pnpm typecheck
+
+> sabkuch-wholesaler@0.1.0 typecheck C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack
+> pnpm --filter @sabkuch/domain-kernel --filter @sabkuch/observability --filter @sabkuch/design-tokens --filter @sabkuch/backend build && pnpm -r typecheck
+
+Scope: 4 of 8 workspace projects
+packages/domain-kernel build$ tsc -p tsconfig.json
+packages/observability build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/observability build: Done
+packages/design-tokens build: Done
+packages/domain-kernel build: Done
+services/backend build$ tsc -p tsconfig.build.json
+services/backend build: Done
+Scope: 7 of 8 workspace projects
+packages/design-tokens typecheck$ tsc -p tsconfig.json --noEmit
+packages/domain-kernel typecheck$ tsc -p tsconfig.json --noEmit
+packages/observability typecheck$ tsc -p tsconfig.json --noEmit
+packages/domain-kernel typecheck: Done
+packages/design-tokens typecheck: Done
+packages/observability typecheck: Done
+apps/admin-web typecheck$ tsc -p tsconfig.json --noEmit
+apps/mobile typecheck$ tsc -p tsconfig.json --noEmit
+services/backend typecheck$ tsc -p tsconfig.json --noEmit
+apps/mobile typecheck: Done
+apps/admin-web typecheck: Done
+services/backend typecheck: Done
+apps/api typecheck$ tsc -p tsconfig.json --pretty false
+apps/api typecheck: Done
+EXIT_CODE=0

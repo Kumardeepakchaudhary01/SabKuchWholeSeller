@@ -1,0 +1,21 @@
+
+> @sabkuch/design-tokens@0.1.0 test:unit C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack\packages\design-tokens
+> jest --config jest.config.cjs --passWithNoTests
+
+PASS src/tokens.spec.ts
+  design tokens
+    √ keeps the package contract identical to contracts/design-tokens.json (8 ms)
+    √ exports brand, action, surface, text, border and status colors from the contract (3 ms)
+    √ exports spacing, radius and typography from the contract (2 ms)
+    √ records contract gaps instead of inventing replacement token values (2 ms)
+    √ produces deterministic CSS custom properties from the shared tokens (4 ms)
+    √ matches the exported token snapshot (3 ms)
+    √ keeps adopted palette pairs above WCAG AA contrast thresholds (2 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       7 passed, 7 total
+Snapshots:   2 passed, 2 total
+Time:        2.897 s, estimated 3 s
+Ran all test suites.
+
+EXIT_CODE=0

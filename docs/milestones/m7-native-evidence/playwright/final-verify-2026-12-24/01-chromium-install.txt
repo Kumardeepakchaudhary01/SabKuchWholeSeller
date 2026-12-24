@@ -1,0 +1,5 @@
+﻿> pnpm --filter @sabkuch/admin-web exec playwright install chromium
+PLAYWRIGHT_BROWSERS_PATH unset
+(no stdout; Chromium already present)
+EXIT_CODE=0
+finished 2026-12-24T20:46:18.7931157+05:30

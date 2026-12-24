@@ -1,0 +1,14 @@
+
+> @sabkuch/admin-web@0.1.0 test:unit C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack\apps\admin-web
+> jest --config jest.config.cjs --passWithNoTests
+
+PASS src/__tests__/primitives.spec.tsx (6.786 s)
+PASS src/__tests__/shell.spec.tsx (7.232 s)
+
+Test Suites: 2 passed, 2 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        9.971 s
+Ran all test suites.
+
+EXIT_CODE=0

@@ -1,0 +1,6 @@
+﻿> pnpm lint
+
+> sabkuch-wholesaler@0.1.0 lint C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack
+> eslint .
+
+EXIT_CODE=0

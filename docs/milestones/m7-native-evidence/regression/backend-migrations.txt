@@ -1,0 +1,19 @@
+
+> sabkuch-wholesaler@0.1.0 test:migrations C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack
+> pnpm --filter @sabkuch/backend test:migrations
+
+
+> @sabkuch/backend@0.1.0 test:migrations C:\Users\DeepakKumar\Downloads\SabKuch_Cursor_Starter_Pack\SabKuch_Cursor_Starter_Pack\services\backend
+> jest --config jest.migrations.config.cjs --runInBand
+
+PASS src/test/integration/migrations.migration.spec.ts (10.792 s)
+  TypeORM migrations
+    √ applies from empty, rolls back the last migration, and re-applies with synchronize disabled (993 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        11.533 s
+Ran all test suites.
+
+EXIT_CODE=0
