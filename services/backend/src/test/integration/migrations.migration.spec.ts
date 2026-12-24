@@ -9,6 +9,13 @@ async function resetDatabase(migrationUrl: string): Promise<void> {
   await client.connect();
   try {
     await client.query(`
+      DROP TABLE IF EXISTS compliance.compliance_decision CASCADE;
+      DROP TABLE IF EXISTS compliance.verification_document CASCADE;
+      DROP TABLE IF EXISTS compliance.verification_case CASCADE;
+      DROP TABLE IF EXISTS document.document_object CASCADE;
+      DROP TABLE IF EXISTS document.upload_session CASCADE;
+      DROP TABLE IF EXISTS seller.seller_beneficiary CASCADE;
+      DROP TABLE IF EXISTS seller.seller_onboarding_profile CASCADE;
       DROP TABLE IF EXISTS seller.seller_status_history CASCADE;
       DROP TABLE IF EXISTS seller.seller_profile CASCADE;
       DROP TABLE IF EXISTS buyer.buyer_profile CASCADE;
@@ -59,6 +66,9 @@ describe('TypeORM migrations', () => {
         'IdentityFoundation1730000000004',
         'ProfileRlsFoundation1730000000005',
         'ProfileProvisioningCorrection1730000000006',
+        'SellerOnboardingDocuments1730000000007',
+        'SellerLifecycleTransitionGuard1730000000008',
+        'DocumentEvidenceSupersession1730000000009',
       ]);
       expect(await dataSource.showMigrations()).toBe(false);
 
@@ -95,7 +105,7 @@ describe('TypeORM migrations', () => {
       const tables = await client.query<{ table_name: string }>(
         `SELECT table_schema || '.' || table_name AS table_name
          FROM information_schema.tables
-         WHERE table_schema IN ('platform', 'audit', 'identity', 'buyer', 'seller')
+         WHERE table_schema IN ('platform', 'audit', 'identity', 'buyer', 'seller', 'document', 'compliance')
          ORDER BY 1`,
       );
       expect(tables.rows.map((row) => row.table_name)).toEqual(
@@ -114,6 +124,9 @@ describe('TypeORM migrations', () => {
           'buyer.buyer_profile',
           'seller.seller_profile',
           'seller.seller_status_history',
+          'seller.seller_onboarding_profile',
+          'document.document_object',
+          'compliance.verification_case',
         ]),
       );
 

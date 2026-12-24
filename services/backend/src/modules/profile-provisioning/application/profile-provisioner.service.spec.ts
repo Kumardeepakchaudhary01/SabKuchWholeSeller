@@ -37,6 +37,9 @@ class MemorySellers implements SellerProfileRepository {
   async findByUserId(userId: string) {
     return this.rows.find((row) => row.userId === userId) ?? null;
   }
+  async findBySellerId(sellerId: string) {
+    return this.rows.find((row) => row.sellerId === sellerId) ?? null;
+  }
   async insert(profile: SellerProfileRecord) {
     this.rows.push(profile);
   }
@@ -48,6 +51,7 @@ class MemorySellers implements SellerProfileRepository {
     return true;
   }
   async update() {}
+  async updateLifecycle() {}
   async appendStatusHistory(input: { newState: string }) {
     this.history.push(input.newState);
   }

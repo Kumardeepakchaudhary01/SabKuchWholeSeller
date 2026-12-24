@@ -12,6 +12,8 @@ import { RedisModule } from './infrastructure/redis/redis.module';
 import { AdminBffModule } from './modules/admin-bff/admin-bff.module';
 import { AppConfigModule } from './modules/app-config/app-config.module';
 import { BuyerModule } from './modules/buyer/buyer.module';
+import { ComplianceModule } from './modules/compliance/compliance.module';
+import { DocumentModule } from './modules/document/document.module';
 import { HealthModule } from './modules/health/health.module';
 import { IdentityModule } from './modules/identity/identity.module';
 import { PlatformModule } from './modules/platform/platform.module';
@@ -29,6 +31,8 @@ import { SellerModule } from './modules/seller/seller.module';
     IdentityModule,
     BuyerModule,
     SellerModule,
+    DocumentModule,
+    ComplianceModule,
     AdminBffModule,
   ],
   providers: [

@@ -22,9 +22,11 @@ export interface SellerProfileRecord {
 
 export interface SellerProfileRepository {
   findByUserId(userId: string): Promise<SellerProfileRecord | null>;
+  findBySellerId(sellerId: string): Promise<SellerProfileRecord | null>;
   insert(profile: SellerProfileRecord): Promise<void>;
   insertIfAbsent(profile: SellerProfileRecord): Promise<boolean>;
   update(profile: SellerProfileRecord): Promise<void>;
+  updateLifecycle(profile: SellerProfileRecord): Promise<void>;
   appendStatusHistory(input: {
     sellerStatusHistoryId: string;
     sellerId: string;

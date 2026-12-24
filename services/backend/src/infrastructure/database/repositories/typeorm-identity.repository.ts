@@ -243,6 +243,15 @@ export class TypeOrmIdentityRepository implements IdentityRepository {
     );
   }
 
+  async clearSellerActiveRole(userId: string, updatedAt: Date): Promise<void> {
+    await this.query(
+      `UPDATE identity.session
+       SET active_role = NULL, updated_at = $2
+       WHERE user_id = $1 AND status = 'ACTIVE' AND active_role = 'SELLER'`,
+      [userId, updatedAt],
+    );
+  }
+
   async countProfiles(identityKind: 'MOBILE' | 'ADMIN', status?: IdentityStatus): Promise<number> {
     const rows = (await this.query(
       status

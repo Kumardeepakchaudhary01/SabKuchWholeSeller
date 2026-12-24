@@ -40,6 +40,14 @@ export const envSchema = z
     AUTH_CLOCK_TOLERANCE_SEC: z.coerce.number().int().min(0).max(30).default(5),
     S3_ENDPOINT: z.string().url().optional(),
     SQS_ENDPOINT: z.string().url().optional(),
+    S3_QUARANTINE_BUCKET: z.string().min(1).optional(),
+    S3_CLEAN_BUCKET: z.string().min(1).optional(),
+    AWS_ACCESS_KEY_ID: z.string().min(1).optional(),
+    AWS_SECRET_ACCESS_KEY: z.string().min(1).optional(),
+    DOCUMENT_STORAGE_ADAPTER: z.enum(['memory', 's3']).default('memory'),
+    DOCUMENT_KMS_ADAPTER: z.enum(['local']).default('local'),
+    DOCUMENT_SCANNER_ADAPTER: z.enum(['fixture']).default('fixture'),
+    DOCUMENT_LOCAL_MASTER_KEY: z.string().min(16).default('local-dev-only-m8-master-key'),
     IDEMPOTENCY_RETENTION_DAYS: z.coerce.number().int().positive().max(30).default(7),
     APP_ANDROID_MIN_VERSION: z.string().min(1).optional(),
     APP_ANDROID_RECOMMENDED_VERSION: z.string().min(1).optional(),
@@ -65,6 +73,19 @@ export const envSchema = z
       value.OBD_LIVE_ENABLED,
       value.AGORA_LIVE_ENABLED,
     ];
+
+    if (
+      (value.APP_ENV === 'staging' || value.APP_ENV === 'production') &&
+      (value.DOCUMENT_STORAGE_ADAPTER !== 's3' ||
+        value.DOCUMENT_SCANNER_ADAPTER === 'fixture' ||
+        value.DOCUMENT_KMS_ADAPTER === 'local')
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message:
+          'Local document storage, KMS or scanner simulators cannot be used in staging or production.',
+      });
+    }
 
     if (value.APP_ENV === 'production' && liveFlags.some(Boolean)) {
       ctx.addIssue({

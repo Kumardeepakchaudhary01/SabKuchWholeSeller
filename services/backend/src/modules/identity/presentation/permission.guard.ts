@@ -43,12 +43,37 @@ export class PermissionGuard implements CanActivate {
     ) {
       throw forbidden();
     }
+    const operationalSeller = required.some((permission) =>
+      isOperationalSellerPermission(permission),
+    );
+    if (operationalSeller && !principal.sellerOperationalAccess) {
+      throw forbidden();
+    }
+    const onboardingSeller = required.some(
+      (permission) =>
+        permission.startsWith('seller.onboarding.') || permission.startsWith('seller.document.'),
+    );
+    if (onboardingSeller && !principal.sellerGrantActive) {
+      throw forbidden();
+    }
     if (
-      required.some((permission) => permission.startsWith('seller.')) &&
-      !principal.sellerAccessApproved
+      onboardingSeller &&
+      (principal.sellerLifecycleState === 'BLOCKED' ||
+        principal.sellerLifecycleState === 'SUSPENDED') &&
+      required.some((permission) => permission !== 'seller.onboarding.read')
     ) {
       throw forbidden();
     }
     return true;
   }
+}
+
+function isOperationalSellerPermission(permission: string): boolean {
+  if (permission === 'seller.read') {
+    return false;
+  }
+  if (permission.startsWith('seller.onboarding.') || permission.startsWith('seller.document.')) {
+    return false;
+  }
+  return permission.startsWith('seller.');
 }

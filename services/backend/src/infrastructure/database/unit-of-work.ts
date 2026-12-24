@@ -5,6 +5,7 @@ export interface TenantContextInput {
   actorRef: string;
   buyerId?: string | null;
   sellerId?: string | null;
+  adminReview?: boolean;
 }
 
 export interface UnitOfWork {

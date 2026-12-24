@@ -43,3 +43,27 @@ erDiagram
     text target_id
     text event_hash
   }
+
+  seller_seller_onboarding_profile {
+    uuid seller_id PK
+    uuid user_id UK
+    text pan_masked
+    text gstin_masked
+    int version
+  }
+
+  document_document_object {
+    uuid document_id PK
+    uuid seller_id
+    text scan_state
+    text storage_state
+    text evidence_state
+    uuid replaces_document_id
+    uuid superseded_by_document_id
+  }
+
+  compliance_verification_case {
+    uuid case_id PK
+    uuid seller_id
+    text case_state
+  }

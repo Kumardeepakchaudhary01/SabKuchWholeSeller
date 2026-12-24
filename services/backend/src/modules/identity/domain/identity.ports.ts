@@ -28,6 +28,7 @@ export interface IdentityRepository {
   insertSession(session: SessionRecord): Promise<void>;
   updateSession(session: SessionRecord): Promise<void>;
   revokeSessionsForUser(userId: string, revokedAt: Date): Promise<void>;
+  clearSellerActiveRole(userId: string, updatedAt: Date): Promise<void>;
   appendSessionAudit(input: {
     sessionAuditId: string;
     sessionId: string;

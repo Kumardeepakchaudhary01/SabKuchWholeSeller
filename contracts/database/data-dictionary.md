@@ -1,4 +1,4 @@
-# M2/M3 data dictionary
+# M2/M3/M8 data dictionary
 
 Physical names follow LLD §8.2. Money is not stored on these foundation tables. Pending tax, markup, provider and retention decisions are not encoded as guessed columns.
 
@@ -94,3 +94,50 @@ Append-only. Runtime roles receive INSERT/SELECT only. UPDATE/DELETE are rejecte
 | manifest_id | uuid | yes | Daily manifest |
 
 PII class: audit rows must not store OTP, tokens, PAN, full bank values, raw KYC or full addresses.
+
+## M8 Seller onboarding and documents
+
+Pending AUTH-06, DEC-05, PRV-07, PRIV-01 and PAYOUT-03 are not encoded as guessed legal rules. Verification statuses remain `NOT_STARTED` or `UNVERIFIED` until approved providers exist. Retention/deletion remains PRIV-01 pending; these tables have no destructive KYC deletion workflow.
+
+### seller.seller_onboarding_profile
+
+Owner: Seller. PII: legal name, GSTIN, PAN and addresses are envelope-encrypted. Ordinary APIs return masked GSTIN/PAN only.
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| seller_id | uuid PK | no | FK to seller.seller_profile |
+| user_id | uuid unique | no | Owning principal |
+| legal_name_* / gstin_* / pan_* / address_* | text | yes | Ciphertext, nonce, tag |
+| gstin_masked / pan_masked | text | yes | Display-only masked values |
+| gstin_lookup_hash / pan_lookup_hash | text | yes | SHA-256 lookup, not reversible display |
+| fssai_number / fssai_expires_on | text / date | yes | Stored only when supplied |
+| gst/pan/fssai_verification_status | text | no | NOT_STARTED, UNVERIFIED, PENDING, VERIFIED, FAILED |
+| version | integer | no | Optimistic concurrency |
+| created_at / updated_at | timestamptz | no | UTC |
+
+### seller.seller_beneficiary
+
+Owner: Seller. Capture only. Payouts do not own this table. PAYOUT-03 cooling remains pending.
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| beneficiary_id | uuid PK | no | UUIDv7 |
+| seller_id / user_id | uuid | no | Tenant ownership |
+| version_number | integer | no | Unique per Seller |
+| account_holder_* / account_number_* | text | no | Envelope-encrypted |
+| account_suffix | text | no | Last 4 digits only |
+| ifsc / bank_name | text | no | Bank identifiers |
+| verification_status | text | no | Starts UNVERIFIED |
+| status | text | no | DRAFT or SUPERSEDED |
+
+### document.upload_session
+
+Owner: Document. Short-lived upload authorization. Object keys are generated server-side. Optional `replaces_document_id` targets an existing same-Seller, same-category document for non-destructive replacement.
+
+### document.document_object
+
+Owner: Document. Scan states: PENDING, SCANNING, CLEAN, REJECTED, FAILED. Storage states: QUARANTINED, CLEAN, REJECTED. Evidence states: INACTIVE, ACTIVE, SUPERSEDED. Unscanned or rejected objects cannot be treated as verified. At most one ACTIVE CLEAN document may exist per Seller and document category. Replacement never deletes or overwrites the original object. See ADR-M8-002.
+
+### compliance.verification_case / verification_document / compliance_decision
+
+Owner: Compliance. `verification_document` maps to LLD `seller_documents`. Decisions are append-only.

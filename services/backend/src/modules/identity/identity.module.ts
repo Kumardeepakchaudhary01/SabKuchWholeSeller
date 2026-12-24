@@ -4,6 +4,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { AppConfigService } from '../../config/app-config.service';
 import { DatabaseModule } from '../../infrastructure/database/database.module';
 import { TypeOrmIdentityRepository } from '../../infrastructure/database/repositories/typeorm-identity.repository';
+import { TypeOrmSellerProfileRepository } from '../../infrastructure/database/repositories/typeorm-seller-profile.repository';
 import { TypeOrmUnitOfWork } from '../../infrastructure/database/typeorm-unit-of-work';
 import { PlatformModule } from '../platform/platform.module';
 import { AuditWriter } from '../platform/application/audit-writer.service';
@@ -19,6 +20,7 @@ import { JwtVerifier } from './application/jwt-verifier.service';
 import { PrincipalResolver } from './application/principal-resolver.service';
 import { SessionService } from './application/session.service';
 import { IDENTITY_REPOSITORY, JWKS_PROVIDER } from './domain/identity.ports';
+import { SELLER_PROFILE_REPOSITORY } from '../seller/domain/seller.types';
 import { RemoteJwksProvider, UnavailableJwksProvider } from './infrastructure/jwks.providers';
 import { ActiveRoleGuard } from './presentation/active-role.guard';
 import { AdminIdentityGuard } from './presentation/admin-identity.guard';
@@ -33,10 +35,12 @@ import { SessionGuard } from './presentation/session.guard';
   controllers: [IdentityController],
   providers: [
     TypeOrmIdentityRepository,
+    TypeOrmSellerProfileRepository,
     {
       provide: IDENTITY_REPOSITORY,
       useExisting: TypeOrmIdentityRepository,
     },
+    { provide: SELLER_PROFILE_REPOSITORY, useExisting: TypeOrmSellerProfileRepository },
     {
       provide: JWKS_PROVIDER,
       inject: [AppConfigService],
@@ -66,9 +70,13 @@ import { SessionGuard } from './presentation/session.guard';
     },
     {
       provide: PrincipalResolver,
-      inject: [IDENTITY_REPOSITORY, SessionService],
-      useFactory: (identity: TypeOrmIdentityRepository, sessions: SessionService) =>
-        new PrincipalResolver(identity, sessions),
+      inject: [IDENTITY_REPOSITORY, SessionService, TypeOrmUnitOfWork, SELLER_PROFILE_REPOSITORY],
+      useFactory: (
+        identity: TypeOrmIdentityRepository,
+        sessions: SessionService,
+        unitOfWork: TypeOrmUnitOfWork,
+        sellers: TypeOrmSellerProfileRepository,
+      ) => new PrincipalResolver(identity, sessions, unitOfWork, sellers),
     },
     {
       provide: GetMeUseCase,

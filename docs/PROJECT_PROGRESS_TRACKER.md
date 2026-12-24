@@ -1,7 +1,7 @@
 # Project Progress Tracker
 
-**Updated:** 23 December 2026  
-**Current milestone:** M0 COMPLETED; M1 COMPLETED; M2 COMPLETED; M3 COMPLETED; M4 COMPLETED; M5 COMPLETED; M6 COMPLETED for local acceptance after architecture correction. Live Cognito is not verified.
+**Updated:** 24 December 2026  
+**Current milestone:** M0 COMPLETED; M1 COMPLETED; M2 COMPLETED; M3 COMPLETED; M4 COMPLETED; M5 COMPLETED; M6 COMPLETED for local acceptance after architecture correction; M7 COMPLETED for local native acceptance; M8 COMPLETED for local secure-upload and Seller onboarding acceptance. Live Cognito is not verified. Production readiness is not claimed.
 
 This tracker records actual repository status. A design statement or unchecked gate is not implementation evidence. Production readiness and live launch gates are not complete.
 
@@ -16,7 +16,9 @@ This tracker records actual repository status. A design statement or unchecked g
 | M4 | Security foundation and identity | COMPLETED | Cognito/local JWT verification, principal mapping, RBAC guards, session revocation, identity migration `IdentityFoundation1730000000004`, and local test evidence below |
 | M5 | Admin Backend-for-Frontend | COMPLETED | Private NestJS Admin API boundary, Admin identity guard, permission-aware navigation, supported overview read model, and local test evidence below |
 | M6 | Buyer/Seller profiles and PostgreSQL RLS | COMPLETED | Buyer/Seller profile tables, principal mapping, transaction-local tenant context, FORCE RLS, read-only profile GET, role-grant provisioning, and local PostgreSQL isolation evidence below |
-| M7–M22 | Later catalogue, commerce, finance, fulfilment and hardening | NOT STARTED | — |
+| M7 | Design tokens, Admin/mobile shells and native Android host | COMPLETED | Local M7 acceptance evidence in `docs/milestones/M7_NATIVE_DEVICE_ACCEPTANCE_REPORT.md`. Uncommitted. |
+| M8 | Secure uploads and Seller onboarding backend | COMPLETED | ADR-M8-001, ADR-M8-002, ADR-M8-003, migrations `SellerOnboardingDocuments1730000000007` and `DocumentEvidenceSupersession1730000000009`, local adapters, Admin review APIs, Seller blocking authorization, and `docs/milestones/M8_SECURE_UPLOADS_SELLER_ONBOARDING_REPORT.md` |
+| M9–M22 | Later catalogue, commerce, finance, fulfilment and hardening | NOT STARTED | — |
 
 ## M0 — Scope lock and decision log
 
@@ -240,6 +242,50 @@ Actual local results from the M3 completion run:
 
 Correction validation: `pnpm format` / `format:check` / `lint` / `typecheck` / `build` passed; `pnpm test:unit` domain-kernel 8, backend 34, observability 1; `pnpm test:migrations` 1 passed; `pnpm test:integration` 48 passed; `pnpm test:e2e` 8 passed; `pnpm secret:scan` passed.
 
+## M7 — Design tokens, UI shells and native Android host
+
+**Status:** COMPLETED for local M7 acceptance. Evidence remains in `docs/milestones/M7_NATIVE_DEVICE_ACCEPTANCE_REPORT.md`. This tracker update does not rewrite that report.
+
+## M8 — Secure uploads and Seller onboarding backend
+
+**Status:** COMPLETED for the M8 local acceptance criteria. This does not mark production readiness or live launch gates complete.
+
+### M8 tasks implemented and verified
+
+- [x] ADR-M8-001 records conflicts, pending-Seller exception, schema ownership, adapters and pending AUTH-05/AUTH-06/DEC-05/PRV-07/PRIV-01/PAYOUT-03
+- [x] ADR-M8-002 records non-destructive document supersession for failed or rejected onboarding evidence
+- [x] ADR-M8-003 records Seller blocking authorization, session role clearing, and pending AUTH-14 unblock
+- [x] Private upload sessions, quarantine/clean separation, checksum/MIME/magic-byte validation
+- [x] Local memory/LocalStack storage, local KMS envelope encryption and fixture scanner
+- [x] Seller onboarding capture with masked PAN/GSTIN/bank responses
+- [x] Stored lifecycle DRAFT through BLOCKED using LLD §3.3 names
+- [x] Admin review, correction, reject, block and short-lived CLEAN document view URLs
+- [x] FORCE RLS, audit and outbox on onboarding/document tables
+- [x] Same-category CLEAN replacement supersedes failed or rejected history without deleting the original object
+- [x] Blocked Sellers lose operational Seller access even if the historical grant remains APPROVED
+- [x] Production flags remain disabled
+
+### M8 validation performed
+
+- `pnpm format:check`: passed
+- `pnpm lint`: passed
+- `pnpm typecheck`: passed
+- `pnpm test:unit`: design-tokens 7, domain-kernel 8, observability 1, backend 53, mobile 20, admin-web 9
+- `pnpm test:migrations`: 1 passed
+- `pnpm test:integration`: 56 passed
+- `pnpm test:e2e`: 9 passed
+- `pnpm test`: passed
+- `pnpm secret:scan`: passed
+
+### M8 items deferred or not implemented
+
+- [ ] Live GST/PAN/FSSAI/bank verification — DEFERRED
+- [ ] Production S3, KMS and malware scanner — DEFERRED
+- [ ] Catalogue, listings, inventory and search — DEFERRED
+- [ ] Mobile onboarding UI and Admin review UI — DEFERRED
+- [ ] AUTH-05, AUTH-06, AUTH-14, DEC-05, PRV-07, PRIV-01, PAYOUT-03 — PENDING
+- [ ] Production readiness and live launch gates — NOT COMPLETE
+
 ## Next allowed work
 
-M7 may start only when explicitly requested. Profile and Admin work must not enable live financial flags or invent pending DEC/tax/provider facts. Production readiness and live launch gates remain incomplete.
+M9 may start only when explicitly requested. M8 work must not enable live financial flags, live document review, payouts or invented pending DEC/tax/provider facts. Production readiness and live launch gates remain incomplete.

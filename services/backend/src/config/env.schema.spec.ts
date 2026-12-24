@@ -50,4 +50,21 @@ describe('loadEnv', () => {
       }),
     ).toThrow(/Cognito|AUTH_MODE/);
   });
+
+  it('rejects local document simulators in staging and production', () => {
+    expect(() =>
+      loadEnv({
+        ...validEnv,
+        APP_ENV: 'production',
+        NODE_ENV: 'production',
+        AUTH_MODE: 'cognito',
+        COGNITO_USER_POOL_ID: 'ap-south-1_example',
+        COGNITO_ISSUER: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_example',
+        COGNITO_CLIENT_ID: 'mobile-client',
+        COGNITO_ADMIN_CLIENT_ID: 'admin-client',
+        COGNITO_JWKS_URI:
+          'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_example/.well-known/jwks.json',
+      }),
+    ).toThrow(/simulators cannot be used/);
+  });
 });

@@ -18,6 +18,8 @@ export class GetMeUseCase {
     availableRoles: string[];
     activeRole: string | null;
     roleVersion: number;
+    sellerLifecycleState: string | null;
+    sellerOperationalAccess: boolean;
   } {
     return {
       userId: principal.userId,
@@ -26,6 +28,8 @@ export class GetMeUseCase {
       availableRoles: principal.availableRoles,
       activeRole: principal.activeRole,
       roleVersion: principal.roleVersion,
+      sellerLifecycleState: principal.sellerLifecycleState,
+      sellerOperationalAccess: principal.sellerOperationalAccess,
     };
   }
 }
@@ -85,6 +89,9 @@ export class SetActiveRoleUseCase {
       throw roleNotGranted();
     }
     if (role === 'SELLER' && grant.sellerAccessStatus !== 'APPROVED') {
+      throw roleNotGranted();
+    }
+    if (role === 'SELLER' && !principal.sellerOperationalAccess) {
       throw roleNotGranted();
     }
     const roleVersion = await this.sessions.setActiveRole(principal, role);

@@ -54,6 +54,38 @@ export class AppConfigService {
     return this.env.REDIS_URL;
   }
 
+  get documentStorageAdapter(): 'memory' | 's3' {
+    return this.env.DOCUMENT_STORAGE_ADAPTER;
+  }
+
+  get documentLocalMasterKey(): string {
+    return this.env.DOCUMENT_LOCAL_MASTER_KEY;
+  }
+
+  get s3Endpoint(): string | undefined {
+    return this.env.S3_ENDPOINT;
+  }
+
+  get s3QuarantineBucket(): string | undefined {
+    return this.env.S3_QUARANTINE_BUCKET;
+  }
+
+  get s3CleanBucket(): string | undefined {
+    return this.env.S3_CLEAN_BUCKET;
+  }
+
+  get awsRegion(): string {
+    return this.env.AWS_REGION;
+  }
+
+  get awsAccessKeyId(): string | undefined {
+    return this.env.AWS_ACCESS_KEY_ID;
+  }
+
+  get awsSecretAccessKey(): string | undefined {
+    return this.env.AWS_SECRET_ACCESS_KEY;
+  }
+
   get meilisearchUrl(): string | undefined {
     return this.env.MEILISEARCH_URL;
   }

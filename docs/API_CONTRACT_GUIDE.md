@@ -68,7 +68,37 @@ Canonical M6 profile routes:
 - `GET /api/v1/sellers/me`
 - `PATCH /api/v1/sellers/me`
 
-These routes derive ownership from the authenticated principal. They do not accept `userId`, `buyerId`, `sellerId` or tenant identifiers from the client. Buyer routes require an active `BUYER` role. Seller routes require an active `SELLER` role and an approved Seller grant. `GET` is read-only: an existing profile is returned, and a missing profile returns `404` with code `PROFILE.NOT_PROVISIONED`. Profiles are created only by the authorized role-grant provisioning workflow. `PATCH` requires `Idempotency-Key` and the current `version`, and cannot change Buyer `profileStatus` or Seller `lifecycleState`. Do not publish aliases such as `/buyer/me/profile` or `/seller/me/profile`.
+These routes derive ownership from the authenticated principal. They do not accept `userId`, `buyerId`, `sellerId` or tenant identifiers from the client. Buyer routes require an active `BUYER` role. Seller profile routes require an active `SELLER` role, an approved Seller grant, and a lifecycle that is not `BLOCKED` or `SUSPENDED`.
+
+## M8 onboarding, upload and Admin review routes
+
+Pending Sellers with an active Seller grant may call only:
+
+- `GET/PATCH /api/v1/sellers/me/onboarding`
+- `POST /api/v1/sellers/me/onboarding/submit`
+- `POST /api/v1/sellers/me/bank-change-requests`
+- `POST /api/v1/uploads`
+- `POST /api/v1/uploads/{uploadId}/complete`
+- `GET /api/v1/uploads/{uploadId}`
+
+These routes do not require `activeRole=SELLER`. `GET/PATCH /api/v1/sellers/me` remain fail-closed until the Seller grant is approved. See ADR-M8-001.
+
+A blocked or suspended Seller loses operational Seller access even if the historical grant remains `APPROVED`. `GET /api/v1/me` returns `sellerLifecycleState` and `sellerOperationalAccess`. `GET /api/v1/sellers/me/onboarding` returns the current lifecycle, including `BLOCKED`. Unblock is not implemented. See ADR-M8-003.
+
+`POST /api/v1/uploads` accepts optional `replacesDocumentId` for a same-Seller, same-category replacement. The original document stays recorded. Only a CLEAN replacement can become ACTIVE evidence. Submit validates currently applicable ACTIVE CLEAN evidence, not every historical row. See ADR-M8-002.
+
+Admin review routes, named because the LLD listed capabilities rather than paths:
+
+- `GET /api/v1/admin/sellers`
+- `GET /api/v1/admin/sellers/{sellerId}`
+- `POST /api/v1/admin/sellers/{sellerId}/review/start`
+- `POST /api/v1/admin/sellers/{sellerId}/review/approve`
+- `POST /api/v1/admin/sellers/{sellerId}/review/reject`
+- `POST /api/v1/admin/sellers/{sellerId}/review/request-correction`
+- `POST /api/v1/admin/sellers/{sellerId}/block`
+- `POST /api/v1/admin/documents/{documentId}/view-url`
+
+Ordinary responses mask PAN, GSTIN and bank account numbers. Upload and view URLs are short-lived. `GET` is read-only: an existing profile is returned, and a missing profile returns `404` with code `PROFILE.NOT_PROVISIONED`. Profiles are created only by the authorized role-grant provisioning workflow. `PATCH` requires `Idempotency-Key` and the current `version`, and cannot change Buyer `profileStatus` or Seller `lifecycleState`. Do not publish aliases such as `/buyer/me/profile` or `/seller/me/profile`.
 
 ## Admin API boundary
 

@@ -20,6 +20,7 @@ export class TypeOrmUnitOfWork implements UnitOfWork {
     actorRef: string;
     buyerId?: string | null;
     sellerId?: string | null;
+    adminReview?: boolean;
   }): Promise<void> {
     const runner = queryRunnerStore.getStore();
     if (!runner) {
@@ -36,6 +37,9 @@ export class TypeOrmUnitOfWork implements UnitOfWork {
     await runner.query(`SELECT set_config('app.actor_ref', $1, true)`, [input.actorRef]);
     await runner.query(`SELECT set_config('app.buyer_id', $1, true)`, [input.buyerId ?? '']);
     await runner.query(`SELECT set_config('app.seller_id', $1, true)`, [input.sellerId ?? '']);
+    await runner.query(`SELECT set_config('app.admin_review', $1, true)`, [
+      input.adminReview ? 'true' : '',
+    ]);
   }
 
   isInTransaction(): boolean {

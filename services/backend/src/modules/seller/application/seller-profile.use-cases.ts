@@ -38,7 +38,7 @@ export class GetSellerProfileUseCase {
         actorRef: principal.userId,
         sellerId: profile.sellerId,
       });
-      return toSellerResponse(profile, principal.sellerAccessApproved);
+      return toSellerResponse(profile, principal.sellerOperationalAccess);
     });
   }
 }
@@ -108,7 +108,7 @@ export class UpdateSellerProfileUseCase {
         traceId: context.traceId,
         outcome: 'SUCCESS',
       });
-      return toSellerResponse(next, principal.sellerAccessApproved);
+      return toSellerResponse(next, principal.sellerOperationalAccess);
     });
   }
 }
@@ -127,14 +127,14 @@ function assertSellerProfileUsable(profile: SellerProfileRecord): void {
 
 function toSellerResponse(
   profile: SellerProfileRecord,
-  sellerAccessApproved: boolean,
+  sellerOperationalAccess: boolean,
 ): SellerProfileResponse {
   return {
     sellerId: profile.sellerId,
     displayName: profile.displayName,
     entityType: profile.entityType,
     lifecycleState: profile.lifecycleState,
-    sellerAccessApproved,
+    sellerAccessApproved: sellerOperationalAccess,
     version: profile.version,
   };
 }

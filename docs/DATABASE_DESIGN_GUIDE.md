@@ -48,6 +48,12 @@ M6 adds `buyer.buyer_profile`, `seller.seller_profile` and `seller.seller_status
 
 Migration `ProfileProvisioningCorrection1730000000006` revokes all worker privileges on the profile tables, because M6 has no worker profile operation. `sabkuch_api` keeps `SELECT`/`INSERT` and column-level `UPDATE` on display fields, `version` and `updated_at` only. Buyer `profile_status` is constrained to `INCOMPLETE | ACTIVE | SUSPENDED`. Seller lifecycle and status-history states are constrained to the LLD Seller lifecycle values. `seller.seller_status_history` remains append-only for runtime roles through revoked `UPDATE`/`DELETE` plus a database trigger. Profile rows are inserted only by the role-grant provisioning transaction.
 
+M8 adds `document.upload_session`, `document.document_object`, `compliance.verification_case`, `compliance.verification_document`, `compliance.compliance_decision`, `seller.seller_onboarding_profile` and `seller.seller_beneficiary` through migration `SellerOnboardingDocuments1730000000007`. Document owns bytes and storage state. Compliance owns review state. Seller owns onboarding fields and lifecycle. `sabkuch_api` still cannot directly `UPDATE seller.seller_profile.lifecycle_state`; lifecycle changes go through `SECURITY DEFINER` `seller.transition_lifecycle`. KYC values are envelope-encrypted. AUTH-06, DEC-05, PRV-07, PRIV-01 and PAYOUT-03 remain pending and are not encoded as guessed legal rules.
+
+Migration `DocumentEvidenceSupersession1730000000009` adds `evidence_state`, `replaces_document_id` and `superseded_by_document_id`. A CLEAN replacement becomes the only ACTIVE evidence for that Seller and category. The original object, scan result and audit history remain. PRIV-01 still forbids destructive deletion. See ADR-M8-002.
+
+Seller blocking uses the existing `seller.seller_profile.lifecycle_state`. No new table is required. Operational Seller authorization reads the current lifecycle on each request. AUTH-14 unblock remains pending. See ADR-M8-003.
+
 ## High-risk constraints to implement explicitly
 
 - One quote may be consumed by at most one parent order.

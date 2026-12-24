@@ -17,6 +17,9 @@ function sellerPrincipal(overrides: Partial<RequestPrincipal> = {}): RequestPrin
     roleVersion: 1,
     permissions: ['seller.profile.read', 'seller.profile.update'],
     sellerAccessApproved: true,
+    sellerGrantActive: true,
+    sellerLifecycleState: 'APPROVED',
+    sellerOperationalAccess: true,
     createdAt: new Date(),
     lastAuthenticatedAt: new Date(),
     ...overrides,
@@ -29,6 +32,10 @@ class MemorySellerProfiles implements SellerProfileRepository {
 
   async findByUserId(userId: string): Promise<SellerProfileRecord | null> {
     return [...this.rows.values()].find((row) => row.userId === userId) ?? null;
+  }
+
+  async findBySellerId(sellerId: string): Promise<SellerProfileRecord | null> {
+    return this.rows.get(sellerId) ?? null;
   }
 
   async insert(profile: SellerProfileRecord): Promise<void> {
@@ -44,6 +51,10 @@ class MemorySellerProfiles implements SellerProfileRepository {
   }
 
   async update(profile: SellerProfileRecord): Promise<void> {
+    this.rows.set(profile.sellerId, profile);
+  }
+
+  async updateLifecycle(profile: SellerProfileRecord): Promise<void> {
     this.rows.set(profile.sellerId, profile);
   }
 
@@ -96,7 +107,13 @@ describe('Seller profile use cases', () => {
   it('rejects Buyer principals', async () => {
     const useCase = new GetSellerProfileUseCase(new MemorySellerProfiles(), unitOfWork() as never);
     await expect(
-      useCase.execute(sellerPrincipal({ availableRoles: ['BUYER'], sellerAccessApproved: false })),
+      useCase.execute(
+        sellerPrincipal({
+          availableRoles: ['BUYER'],
+          sellerAccessApproved: false,
+          sellerOperationalAccess: false,
+        }),
+      ),
     ).rejects.toEqual(forbidden());
   });
 

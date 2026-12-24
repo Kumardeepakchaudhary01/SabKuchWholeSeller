@@ -24,6 +24,9 @@ import { ApiFoundation1730000000003 } from './migrations/1730000000003-ApiFounda
 import { IdentityFoundation1730000000004 } from './migrations/1730000000004-IdentityFoundation';
 import { ProfileRlsFoundation1730000000005 } from './migrations/1730000000005-ProfileRlsFoundation';
 import { ProfileProvisioningCorrection1730000000006 } from './migrations/1730000000006-ProfileProvisioningCorrection';
+import { SellerOnboardingDocuments1730000000007 } from './migrations/1730000000007-SellerOnboardingDocuments';
+import { SellerLifecycleTransitionGuard1730000000008 } from './migrations/1730000000008-SellerLifecycleTransitionGuard';
+import { DocumentEvidenceSupersession1730000000009 } from './migrations/1730000000009-DocumentEvidenceSupersession';
 
 export interface TypeOrmConnectionConfig {
   databaseUrl: string;
@@ -79,6 +82,9 @@ export function createTypeOrmOptions(
       IdentityFoundation1730000000004,
       ProfileRlsFoundation1730000000005,
       ProfileProvisioningCorrection1730000000006,
+      SellerOnboardingDocuments1730000000007,
+      SellerLifecycleTransitionGuard1730000000008,
+      DocumentEvidenceSupersession1730000000009,
     ],
     migrationsTableName: 'typeorm_migrations',
     extra: {

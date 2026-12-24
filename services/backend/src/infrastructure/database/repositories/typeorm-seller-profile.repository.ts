@@ -30,6 +30,14 @@ export class TypeOrmSellerProfileRepository implements SellerProfileRepository {
     return rows[0] ? mapSeller(rows[0]) : null;
   }
 
+  async findBySellerId(sellerId: string): Promise<SellerProfileRecord | null> {
+    const rows = (await this.query(
+      `SELECT * FROM seller.seller_profile WHERE seller_id = $1 LIMIT 1`,
+      [sellerId],
+    )) as SellerProfileRow[];
+    return rows[0] ? mapSeller(rows[0]) : null;
+  }
+
   async insert(profile: SellerProfileRecord): Promise<void> {
     const inserted = await this.insertIfAbsent(profile);
     if (!inserted) {
@@ -82,6 +90,16 @@ export class TypeOrmSellerProfileRepository implements SellerProfileRepository {
       ),
     ) as Array<{ seller_id: string }>;
     if (rows.length !== 1) {
+      throw new Error('SELLER_PROFILE_VERSION_CONFLICT');
+    }
+  }
+
+  async updateLifecycle(profile: SellerProfileRecord): Promise<void> {
+    const rows = (await this.query(
+      `SELECT seller.transition_lifecycle($1, $2, $3, $4) AS updated`,
+      [profile.sellerId, profile.version - 1, profile.lifecycleState, profile.updatedAt],
+    )) as Array<{ updated: number }>;
+    if (Number(rows[0]?.updated ?? 0) !== 1) {
       throw new Error('SELLER_PROFILE_VERSION_CONFLICT');
     }
   }

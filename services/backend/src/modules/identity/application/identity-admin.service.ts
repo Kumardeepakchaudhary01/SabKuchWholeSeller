@@ -221,6 +221,39 @@ export class IdentityAdminService {
     });
   }
 
+  async clearSellerOperationalRole(input: {
+    actor: RequestPrincipal | { userId: string; permissions: string[] };
+    targetUserId: string;
+    context: IdentityAuditContext;
+  }): Promise<void> {
+    if (
+      !input.actor.permissions.includes('admin.seller.review') &&
+      !input.actor.permissions.includes('compliance.case.update')
+    ) {
+      throw forbidden();
+    }
+    const now = new Date();
+    await this.unitOfWork.runInTransaction(async () => {
+      await this.identity.clearSellerActiveRole(input.targetUserId, now);
+      await this.identity.incrementRoleVersion(input.targetUserId, now);
+      await this.audit.append({
+        eventType: 'identity.seller_role.cleared',
+        actorId: input.context.actorId,
+        actorRole: input.context.actorRole,
+        action: 'REVOKE',
+        targetType: 'identity.session',
+        targetId: input.targetUserId,
+        purposeCode: 'SELLER_ONBOARDING',
+        reasonCode: 'SELLER_BLOCKED',
+        requestId: input.context.requestId,
+        correlationId: input.context.correlationId,
+        traceId: input.context.traceId ?? null,
+        outcome: 'SUCCESS',
+        metadata: { targetUserId: input.targetUserId },
+      });
+    });
+  }
+
   async approveSellerAccess(input: {
     actor: RequestPrincipal | { userId: string; permissions: string[] };
     targetUserId: string;
@@ -233,6 +266,26 @@ export class IdentityAdminService {
     if (!grant) {
       throw forbidden();
     }
-    await this.identity.updateSellerAccess(grant.roleGrantId, 'APPROVED');
+    if (grant.sellerAccessStatus === 'APPROVED') {
+      return;
+    }
+    await this.unitOfWork.runInTransaction(async () => {
+      await this.identity.updateSellerAccess(grant.roleGrantId, 'APPROVED');
+      await this.audit.append({
+        eventType: 'identity.seller_access.approved',
+        actorId: input.context.actorId,
+        actorRole: input.context.actorRole,
+        action: 'APPROVE',
+        targetType: 'identity.role_grant',
+        targetId: grant.roleGrantId,
+        purposeCode: 'SELLER_ONBOARDING',
+        reasonCode: 'SELLER_ACCESS_APPROVED',
+        requestId: input.context.requestId,
+        correlationId: input.context.correlationId,
+        traceId: input.context.traceId ?? null,
+        outcome: 'SUCCESS',
+        metadata: { targetUserId: input.targetUserId },
+      });
+    });
   }
 }

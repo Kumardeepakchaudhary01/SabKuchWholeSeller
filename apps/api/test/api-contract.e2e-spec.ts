@@ -57,6 +57,26 @@ describe('API contract foundation', () => {
     expect(response.body.code).toBe('AUTH.TOKEN_INVALID');
   });
 
+  it('returns 401 problem+json for M8 onboarding, upload and Admin review routes without a bearer token', async () => {
+    const onboarding = await request(app.getHttpServer())
+      .get('/api/v1/sellers/me/onboarding')
+      .expect(401);
+    expect(onboarding.body.code).toBe('AUTH.TOKEN_INVALID');
+    const uploads = await request(app.getHttpServer()).post('/api/v1/uploads').expect(401);
+    expect(uploads.body.code).toBe('AUTH.TOKEN_INVALID');
+    const replacement = await request(app.getHttpServer())
+      .post('/api/v1/uploads')
+      .send({ replacesDocumentId: '01900000-0000-7000-8000-00000000d001' })
+      .expect(401);
+    expect(replacement.body.code).toBe('AUTH.TOKEN_INVALID');
+    const queue = await request(app.getHttpServer()).get('/api/v1/admin/sellers').expect(401);
+    expect(queue.body.code).toBe('AUTH.TOKEN_INVALID');
+    const block = await request(app.getHttpServer())
+      .post('/api/v1/admin/sellers/01900000-0000-7000-8000-00000000sel1/block')
+      .expect(401);
+    expect(block.body.code).toBe('AUTH.TOKEN_INVALID');
+  });
+
   it('returns RFC 7807 problem+json for unknown API routes', async () => {
     const response = await request(app.getHttpServer()).get('/api/v1/not-implemented').expect(404);
     expect(response.headers['content-type']).toMatch(/problem\+json/);

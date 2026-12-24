@@ -73,6 +73,9 @@ export interface RequestPrincipal {
   roleVersion: number;
   permissions: string[];
   sellerAccessApproved: boolean;
+  sellerGrantActive: boolean;
+  sellerLifecycleState: string | null;
+  sellerOperationalAccess: boolean;
   createdAt: Date;
   lastAuthenticatedAt: Date | null;
 }

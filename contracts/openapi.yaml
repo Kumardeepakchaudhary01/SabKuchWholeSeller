@@ -21,6 +21,9 @@ tags:
   - name: Admin
   - name: Buyer
   - name: Seller
+  - name: Document
+  - name: Onboarding
+  - name: Compliance
 paths:
   /health/live:
     get:
@@ -109,12 +112,27 @@ paths:
     get:
       tags: [Identity]
       operationId: getCurrentUser
-      summary: Get safe current-user profile and role grants
+      summary: Get safe current-user profile, role grants and Seller lifecycle status
       security:
         - CognitoBearer: []
       responses:
         '200':
-          description: Current user metadata
+          description: Current user metadata, including Seller lifecycle and operational access
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      sellerLifecycleState:
+                        type: string
+                        nullable: true
+                        description: Current Seller lifecycle. BLOCKED is returned even if the historical grant remains APPROVED.
+                      sellerOperationalAccess:
+                        type: boolean
+                        description: True only when the Seller grant is APPROVED and lifecycle is not BLOCKED or SUSPENDED.
         '401':
           $ref: '#/components/responses/Unauthorized'
   /auth/logout:
@@ -341,6 +359,394 @@ paths:
           $ref: '#/components/responses/ProfileNotProvisioned'
         '409':
           description: Stale profile version
+  /sellers/me/onboarding:
+    get:
+      tags: [Onboarding]
+      operationId: getSellerOnboarding
+      summary: Get the caller's Seller onboarding draft
+      description: >-
+        Narrow pending-Seller exception. Requires an active Seller grant, including PENDING.
+        Does not require activeRole=SELLER. Operational GET /sellers/me remains fail-closed until approval.
+      security:
+        - CognitoBearer: []
+      responses:
+        '200':
+          description: Masked onboarding status for the authenticated Seller
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SellerOnboardingSuccess'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    patch:
+      tags: [Onboarding]
+      operationId: updateSellerOnboarding
+      summary: Update the caller's Seller onboarding draft
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSellerOnboardingRequest'
+      responses:
+        '200':
+          description: Updated masked onboarding draft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SellerOnboardingSuccess'
+        '400':
+          description: Invalid request body
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          description: Stale version or onboarding not editable
+  /sellers/me/onboarding/submit:
+    post:
+      tags: [Onboarding]
+      operationId: submitSellerOnboarding
+      summary: Submit Seller onboarding for Admin review
+      description: Requires every attached document to be CLEAN. Does not perform external GST/PAN/FSSAI/bank verification.
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitOnboardingRequest'
+      responses:
+        '201':
+          description: Onboarding submitted
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          description: Invalid state, stale version, or documents not clean
+  /sellers/me/bank-change-requests:
+    post:
+      tags: [Onboarding]
+      operationId: createSellerBankChangeRequest
+      summary: Capture an encrypted Seller beneficiary version
+      description: Stores masked suffix only in ordinary responses. Does not verify the account or activate payouts.
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BankChangeRequest'
+      responses:
+        '201':
+          description: Beneficiary captured as UNVERIFIED
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /uploads:
+    post:
+      tags: [Document]
+      operationId: createUploadSession
+      summary: Create a short-lived Seller document upload or same-category replacement session
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUploadSessionRequest'
+      responses:
+        '201':
+          description: Upload authorization created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadSessionSuccess'
+        '400':
+          description: Invalid or unsafe upload declaration
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Replacement target is missing or belongs to another Seller
+        '409':
+          description: Replacement required, category mismatch, or target already superseded
+  /uploads/{uploadId}/complete:
+    post:
+      tags: [Document]
+      operationId: completeUploadSession
+      summary: Complete, validate and scan an uploaded document
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - name: uploadId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '201':
+          description: Document metadata after validation and scan
+        '400':
+          description: File validation failed
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Unknown or inaccessible upload
+        '409':
+          description: Expired session or unverified storage
+  /uploads/{uploadId}:
+    get:
+      tags: [Document]
+      operationId: getUploadStatus
+      summary: Get the caller's upload and scan status
+      security:
+        - CognitoBearer: []
+      parameters:
+        - name: uploadId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Upload status for the owning Seller
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Unknown or inaccessible upload
+  /admin/sellers:
+    get:
+      tags: [Compliance]
+      operationId: listAdminSellers
+      summary: List Seller onboarding cases for Admin review
+      security:
+        - CognitoBearer: []
+      responses:
+        '200':
+          description: Safe Seller queue summaries
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/sellers/{sellerId}:
+    get:
+      tags: [Compliance]
+      operationId: getAdminSeller
+      summary: Get masked Seller onboarding detail for Admin review
+      security:
+        - CognitoBearer: []
+      parameters:
+        - name: sellerId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Masked Seller review detail
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Unknown Seller
+  /admin/sellers/{sellerId}/review/start:
+    post:
+      tags: [Compliance]
+      operationId: startAdminSellerReview
+      summary: Move a submitted Seller case to UNDER_REVIEW
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - name: sellerId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewDecisionRequest'
+      responses:
+        '201':
+          description: Review started
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          description: Invalid transition or stale version
+  /admin/sellers/{sellerId}/review/approve:
+    post:
+      tags: [Compliance]
+      operationId: approveAdminSellerReview
+      summary: Approve a Seller after Admin review
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - name: sellerId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewDecisionRequest'
+      responses:
+        '201':
+          description: Seller lifecycle approved and grant approved
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/sellers/{sellerId}/review/reject:
+    post:
+      tags: [Compliance]
+      operationId: rejectAdminSellerReview
+      summary: Reject a Seller onboarding case
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - name: sellerId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewDecisionRequest'
+      responses:
+        '201':
+          description: Seller rejected
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/sellers/{sellerId}/review/request-correction:
+    post:
+      tags: [Compliance]
+      operationId: requestAdminSellerCorrection
+      summary: Request Seller onboarding corrections
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - name: sellerId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewDecisionRequest'
+      responses:
+        '201':
+          description: Correction requested
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/sellers/{sellerId}/block:
+    post:
+      tags: [Compliance]
+      operationId: blockAdminSeller
+      summary: Block a Seller where the lifecycle permits. Unblock is not implemented.
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - name: sellerId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewDecisionRequest'
+      responses:
+        '201':
+          description: Seller blocked
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/documents/{documentId}/view-url:
+    post:
+      tags: [Compliance]
+      operationId: createAdminDocumentViewUrl
+      summary: Issue a short-lived view URL for a CLEAN review document
+      security:
+        - CognitoBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - name: documentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentViewRequest'
+      responses:
+        '201':
+          description: Short-lived view URL
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Unknown document or Seller mismatch
 components:
   securitySchemes:
     CognitoBearer:
@@ -583,6 +989,86 @@ components:
         displayName: { type: string, minLength: 1, maxLength: 120 }
         entityType: { type: string, minLength: 1, maxLength: 64 }
         version: { type: integer, minimum: 1 }
+    SellerOnboardingSuccess:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          $ref: '#/components/schemas/SuccessMeta'
+    UpdateSellerOnboardingRequest:
+      type: object
+      additionalProperties: false
+      required: [version]
+      properties:
+        legalName: { type: string, minLength: 1, maxLength: 180 }
+        tradeName: { type: string, minLength: 1, maxLength: 180 }
+        entityType: { type: string, minLength: 1, maxLength: 64 }
+        contactName: { type: string, minLength: 1, maxLength: 120 }
+        gstin: { type: string, pattern: '^[0-9A-Z]{15}$' }
+        pan: { type: string, pattern: '^[A-Z]{5}[0-9]{4}[A-Z]$' }
+        fssaiNumber: { type: string, maxLength: 32 }
+        fssaiExpiresOn: { type: string }
+        registeredAddress: { type: string, maxLength: 500 }
+        pickupAddress: { type: string, maxLength: 500 }
+        agreementsVersion: { type: string, maxLength: 64 }
+        version: { type: integer, minimum: 1 }
+    SubmitOnboardingRequest:
+      type: object
+      additionalProperties: false
+      required: [version]
+      properties:
+        version: { type: integer, minimum: 1 }
+    BankChangeRequest:
+      type: object
+      additionalProperties: false
+      required: [accountHolderName, bankName, accountNumber, ifsc]
+      properties:
+        accountHolderName: { type: string, minLength: 1, maxLength: 120 }
+        bankName: { type: string, minLength: 1, maxLength: 120 }
+        accountNumber: { type: string, pattern: '^[0-9]{9,18}$' }
+        ifsc: { type: string, pattern: '^[A-Z]{4}0[A-Z0-9]{6}$' }
+    CreateUploadSessionRequest:
+      type: object
+      additionalProperties: false
+      required: [documentType, originalFilename, declaredMime, declaredSizeBytes, declaredChecksumSha256]
+      properties:
+        documentType:
+          type: string
+          enum: [GST_CERTIFICATE, PAN_CARD, FSSAI_CERTIFICATE, BANK_PROOF, BUSINESS_PROOF, ADDRESS_PROOF, OTHER]
+        originalFilename: { type: string, minLength: 1, maxLength: 180 }
+        declaredMime: { type: string, enum: [application/pdf, image/jpeg, image/png] }
+        declaredSizeBytes: { type: integer, minimum: 1, maximum: 10485760 }
+        declaredChecksumSha256: { type: string, pattern: '^[a-fA-F0-9]{64}$' }
+        replacesDocumentId: { type: string, format: uuid }
+    UploadSessionSuccess:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          $ref: '#/components/schemas/SuccessMeta'
+    ReviewDecisionRequest:
+      type: object
+      additionalProperties: false
+      required: [reasonCode, version]
+      properties:
+        reasonCode: { type: string, minLength: 1, maxLength: 64 }
+        sellerVisibleMessage: { type: string, maxLength: 500 }
+        internalNote: { type: string, maxLength: 500 }
+        version: { type: integer, minimum: 1 }
+    DocumentViewRequest:
+      type: object
+      additionalProperties: false
+      required: [sellerId]
+      properties:
+        sellerId: { type: string, format: uuid }
     AdminOverviewSuccess:
       type: object
       additionalProperties: false

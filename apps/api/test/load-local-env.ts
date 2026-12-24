@@ -28,4 +28,7 @@ export function loadLocalEnv(): void {
 
   process.env.NODE_ENV ??= 'test';
   process.env.APP_ENV ??= 'local';
+  process.env.DOCUMENT_STORAGE_ADAPTER ??= 'memory';
+  process.env.DOCUMENT_KMS_ADAPTER ??= 'local';
+  process.env.DOCUMENT_SCANNER_ADAPTER ??= 'fixture';
 }
